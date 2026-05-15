@@ -1,0 +1,852 @@
+[
+  {
+    "name": "anthropic-skills:docx",
+    "category": "office",
+    "kind": "skill",
+    "description": "Официальный навык от Anthropic для создания, чтения и редактирования файлов Word (.docx): оглавления, таблицы, изображения, поиск-замена. Идеален для конспектов, отчётов, бланков.",
+    "url": "https://github.com/anthropics/skills/tree/main/skills/docx",
+    "install": "/plugin marketplace add anthropics/skills && /plugin install document-skills@anthropic-skills",
+    "official": true,
+    "stars": 126742
+  },
+  {
+    "name": "anthropic-skills:xlsx",
+    "category": "office",
+    "kind": "skill",
+    "description": "Официальный навык от Anthropic для работы с Excel/CSV: формулы, графики, форматирование, очистка таблиц с журналами/оценками.",
+    "url": "https://github.com/anthropics/skills/tree/main/skills/xlsx",
+    "install": "/plugin marketplace add anthropics/skills && /plugin install document-skills@anthropic-skills",
+    "official": true,
+    "stars": 126742
+  },
+  {
+    "name": "anthropic-skills:pdf",
+    "category": "office",
+    "kind": "skill",
+    "description": "Официальный навык от Anthropic для работы с PDF: чтение, объединение, разделение, OCR, заполнение форм, извлечение текста и изображений из учебников.",
+    "url": "https://github.com/anthropics/skills/tree/main/skills/pdf",
+    "install": "/plugin marketplace add anthropics/skills && /plugin install document-skills@anthropic-skills",
+    "official": true,
+    "stars": 126742
+  },
+  {
+    "name": "anthropic-skills:pptx",
+    "category": "presentations",
+    "kind": "skill",
+    "description": "Официальный навык от Anthropic для создания и редактирования PowerPoint (.pptx): слайды, макеты, заметки докладчика, шаблоны для уроков.",
+    "url": "https://github.com/anthropics/skills/tree/main/skills/pptx",
+    "install": "/plugin marketplace add anthropics/skills && /plugin install document-skills@anthropic-skills",
+    "official": true,
+    "stars": 126742
+  },
+  {
+    "name": "Office-Word-MCP-Server",
+    "category": "office",
+    "kind": "mcp",
+    "description": "MCP-сервер на python-docx: создаёт и правит .docx-файлы, поддерживает стили, таблицы, изображения. Удобно для пакетной генерации раздаточных материалов.",
+    "url": "https://github.com/GongRzhe/Office-Word-MCP-Server",
+    "install": "claude mcp add word -- uvx --from office-word-mcp-server word_mcp_server",
+    "official": false,
+    "stars": 1908
+  },
+  {
+    "name": "haris-musa/excel-mcp-server",
+    "category": "office",
+    "kind": "mcp",
+    "description": "Самый популярный Excel MCP — работает без установленного MS Excel: формулы, графики, форматирование, сводные таблицы. Подходит для электронных журналов и аналитики.",
+    "url": "https://github.com/haris-musa/excel-mcp-server",
+    "install": "claude mcp add excel -- uvx excel-mcp-server stdio",
+    "official": false,
+    "stars": 3777
+  },
+  {
+    "name": "mcp-pandoc",
+    "category": "office",
+    "kind": "mcp",
+    "description": "Универсальная конвертация документов через Pandoc: Markdown <-> DOCX <-> PDF <-> HTML <-> EPUB. Для подготовки одного и того же урока в разных форматах.",
+    "url": "https://github.com/vivekVells/mcp-pandoc",
+    "install": "claude mcp add pandoc -- uvx mcp-pandoc",
+    "official": false,
+    "stars": 533
+  },
+  {
+    "name": "markdownify-mcp",
+    "category": "office",
+    "kind": "mcp",
+    "description": "Превращает любой источник (PDF, DOCX, аудио, веб-страницы, изображения) в чистый Markdown. Полезно, чтобы быстро вытаскивать содержимое учебника в текст.",
+    "url": "https://github.com/zcaceres/markdownify-mcp",
+    "install": "claude mcp add markdownify -- npx -y @zcaceres/markdownify-mcp",
+    "official": false,
+    "stars": 2621
+  },
+  {
+    "name": "mcp_pdf_reader (rsp2k/mcp-pdf)",
+    "category": "office",
+    "kind": "mcp",
+    "description": "FastMCP-сервер для PDF: текст, OCR, таблицы, формы, аннотации. Помогает извлекать вопросы и материалы из старых сканов учебников.",
+    "url": "https://github.com/rsp2k/mcp-pdf",
+    "install": "claude mcp add pdf -- uvx mcp-pdf",
+    "official": false,
+    "stars": 7
+  },
+  {
+    "name": "google_workspace_mcp (taylorwilsdon)",
+    "category": "office",
+    "kind": "mcp",
+    "description": "Полный пакет Google Workspace через MCP: Gmail, Calendar, Docs, Sheets, Slides, Forms, Drive. Подходит для классного руководителя.",
+    "url": "https://github.com/taylorwilsdon/google_workspace_mcp",
+    "install": "claude mcp add gworkspace -- uvx workspace-mcp",
+    "official": false,
+    "stars": 2258
+  },
+  {
+    "name": "mcp-google-sheets (xing5)",
+    "category": "office",
+    "kind": "mcp",
+    "description": "Лёгкий MCP только для Google Sheets — создание и редактирование таблиц через сервисный аккаунт. Удобно для отчётов и журналов оценок.",
+    "url": "https://github.com/xing5/mcp-google-sheets",
+    "install": "claude mcp add gsheets -- uvx mcp-google-sheets",
+    "official": false,
+    "stars": 833
+  },
+  {
+    "name": "isaacphi/mcp-gdrive",
+    "category": "office",
+    "kind": "mcp",
+    "description": "MCP-сервер для Google Drive (поиск/чтение файлов) + редактирование Google Sheets. Часть кода восходит к официальной реализации Anthropic.",
+    "url": "https://github.com/isaacphi/mcp-gdrive",
+    "install": "claude mcp add gdrive -- npx -y @isaacphi/mcp-gdrive",
+    "official": false,
+    "stars": 273
+  },
+  {
+    "name": "MicrosoftDocs/mcp (Microsoft Learn)",
+    "category": "office",
+    "kind": "mcp",
+    "description": "Официальный сервер от Microsoft для поиска и чтения документации Microsoft Learn — пригодится при подготовке уроков по информатике и MS Office.",
+    "url": "https://github.com/microsoftdocs/mcp",
+    "install": "claude mcp add ms-learn --transport http https://learn.microsoft.com/api/mcp",
+    "official": true,
+    "stars": 1599
+  },
+  {
+    "name": "ms-365-mcp-server (softeria)",
+    "category": "office",
+    "kind": "mcp",
+    "description": "MCP-сервер к Microsoft 365 через Graph API: Outlook, OneDrive, Teams, Excel/Word/PowerPoint в облаке.",
+    "url": "https://github.com/softeria/ms-365-mcp-server",
+    "install": "claude mcp add ms365 -- npx -y @softeria/ms-365-mcp-server",
+    "official": false,
+    "stars": 668
+  },
+  {
+    "name": "GongRzhe/Office-PowerPoint-MCP-Server",
+    "category": "presentations",
+    "kind": "mcp",
+    "description": "MCP-сервер на python-pptx: 32 инструмента в 11 модулях для генерации презентаций к уроку (слайды, шаблоны, диаграммы).",
+    "url": "https://github.com/GongRzhe/Office-PowerPoint-MCP-Server",
+    "install": "claude mcp add pptx -- uvx --from office-powerpoint-mcp-server ppt_mcp_server",
+    "official": false,
+    "stars": 1677
+  },
+  {
+    "name": "mcp-pandoc-md2pptx",
+    "category": "presentations",
+    "kind": "mcp",
+    "description": "Конвертирует Markdown в .pptx через pandoc — самый быстрый способ собрать слайды из плана урока, написанного в текстовом редакторе.",
+    "url": "https://github.com/maekawataiki/mcp-pandoc-md2pptx",
+    "install": "claude mcp add md2pptx -- uvx mcp-pandoc-md2pptx",
+    "official": false,
+    "stars": 6
+  },
+  {
+    "name": "google-slides-mcp (matteoantoci)",
+    "category": "presentations",
+    "kind": "mcp",
+    "description": "MCP-сервер к Google Slides API — создание и редактирование облачных презентаций для удалённых уроков.",
+    "url": "https://github.com/matteoantoci/google-slides-mcp",
+    "install": "claude mcp add gslides -- npx -y @matteoantoci/google-slides-mcp",
+    "official": false,
+    "stars": 176
+  },
+  {
+    "name": "md2googleslides",
+    "category": "presentations",
+    "kind": "cli",
+    "description": "Утилита Google Workspace: превращает Markdown с разделителем --- в готовую Google-презентацию. Без MCP, но Claude легко её запустит.",
+    "url": "https://github.com/googleworkspace/md2googleslides",
+    "install": "npm install -g md2gslides",
+    "official": true,
+    "stars": 4718
+  },
+  {
+    "name": "marp-cli",
+    "category": "presentations",
+    "kind": "cli",
+    "description": "Marp — Markdown → HTML/PDF/PPTX: профессиональные слайды из текстового файла, темы, заметки докладчика. Стандарт для технических уроков.",
+    "url": "https://github.com/marp-team/marp-cli",
+    "install": "npm install -g @marp-team/marp-cli",
+    "official": true,
+    "stars": 3501
+  },
+  {
+    "name": "reveal-md",
+    "category": "presentations",
+    "kind": "cli",
+    "description": "Превращает любой Markdown-файл в красивую презентацию reveal.js — открывается в браузере, можно показывать на интерактивной доске.",
+    "url": "https://github.com/webpro/reveal-md",
+    "install": "npm install -g reveal-md",
+    "official": false,
+    "stars": 3915
+  },
+  {
+    "name": "slidev-mcp",
+    "category": "presentations",
+    "kind": "mcp",
+    "description": "MCP к Slidev — Markdown-фреймворку для красивых веб-слайдов с подсветкой кода. Идеально для уроков информатики.",
+    "url": "https://github.com/LSTM-Kirigaya/slidev-mcp",
+    "install": "claude mcp add slidev -- uvx slidev-mcp",
+    "official": false,
+    "stars": 89
+  },
+  {
+    "name": "mkslides",
+    "category": "presentations",
+    "kind": "cli",
+    "description": "mkdocs-подобный генератор слайдов на reveal.js из Markdown. Лёгкая альтернатива Marp.",
+    "url": "https://github.com/MartenBE/mkslides",
+    "install": "pip install mkslides",
+    "official": false,
+    "stars": 450
+  },
+  {
+    "name": "Canva Dev MCP Server",
+    "category": "presentations",
+    "kind": "mcp",
+    "description": "Официальный Canva Dev MCP — справочник по Canva SDK и API; полезен, если методист делает Canva-приложения или массово генерирует материалы.",
+    "url": "https://www.canva.dev/docs/connect/mcp-server/",
+    "install": "claude mcp add canva --transport http https://mcp.canva.com/mcp",
+    "official": true,
+    "stars": null
+  },
+  {
+    "name": "GongRzhe/opencv-mcp-server",
+    "category": "images-edit",
+    "kind": "mcp",
+    "description": "MCP с OpenCV: ресайз, кроп, повороты, фильтры, детекция объектов и трекинг. Для пакетной обработки фото для пособий.",
+    "url": "https://github.com/GongRzhe/opencv-mcp-server",
+    "install": "claude mcp add opencv -- uvx opencv-mcp-server",
+    "official": false,
+    "stars": 100
+  },
+  {
+    "name": "imagesorcery-mcp",
+    "category": "images-edit",
+    "kind": "mcp",
+    "description": "Полный набор инструментов работы с картинкой: blur, crop, draw, overlay, OCR. Удобен для подготовки иллюстраций.",
+    "url": "https://github.com/sunriseapps/imagesorcery-mcp",
+    "install": "claude mcp add imagesorcery -- uvx imagesorcery-mcp",
+    "official": false,
+    "stars": 307
+  },
+  {
+    "name": "AeyeOps/mcp-imagemagick",
+    "category": "images-edit",
+    "kind": "mcp",
+    "description": "MCP-обёртка над ImageMagick + darktable: конвертация форматов, пакетная обработка, RAW→WebP.",
+    "url": "https://github.com/AeyeOps/mcp-imagemagick",
+    "install": "claude mcp add imagemagick -- uvx mcp-imagemagick",
+    "official": false,
+    "stars": 14
+  },
+  {
+    "name": "rembg",
+    "category": "images-edit",
+    "kind": "library",
+    "description": "Самая популярная Python-библиотека удаления фона у фото — Claude может вызывать через bash. Для подготовки портретов учеников и иллюстраций.",
+    "url": "https://github.com/danielgatis/rembg",
+    "install": "pip install rembg[cli]",
+    "official": false,
+    "stars": 22771
+  },
+  {
+    "name": "croef/rembg-mcp",
+    "category": "images-edit",
+    "kind": "mcp",
+    "description": "MCP-обёртка над rembg: одной командой убирает фон у фото. Поддерживает batch (папка) и переиспользует загруженную модель.",
+    "url": "https://github.com/croef/rembg-mcp",
+    "install": "claude mcp add rembg -- uvx rembg-mcp",
+    "official": false,
+    "stars": 3
+  },
+  {
+    "name": "mcp-media-processor",
+    "category": "images-edit",
+    "kind": "mcp",
+    "description": "Node.js MCP для медиа: работа с изображениями и видео в одной обёртке (sharp + ffmpeg).",
+    "url": "https://github.com/maoxiaoke/mcp-media-processor",
+    "install": "claude mcp add media -- npx -y @maoxiaoke/mcp-media-processor",
+    "official": false,
+    "stars": 28
+  },
+  {
+    "name": "tesseract-mcp-server",
+    "category": "images-edit",
+    "kind": "mcp",
+    "description": "OCR через Tesseract: распознавание текста на сканах, в том числе на русском. Полезно для оцифровки старых учебников и тетрадей.",
+    "url": "https://github.com/maximdx/tesseract-mcp-server",
+    "install": "claude mcp add tesseract -- uvx tesseract-mcp-server",
+    "official": false,
+    "stars": null
+  },
+  {
+    "name": "GongRzhe/Image-Generation-MCP-Server",
+    "category": "images-ai",
+    "kind": "mcp",
+    "description": "MCP к Replicate Flux: генерация иллюстраций к уроку по текстовому описанию. Простой запуск, дешёвая модель.",
+    "url": "https://github.com/GongRzhe/Image-Generation-MCP-Server",
+    "install": "claude mcp add fluxgen -- npx -y @gongrzhe/image-gen-server",
+    "official": false,
+    "stars": 51
+  },
+  {
+    "name": "awkoy/replicate-flux-mcp",
+    "category": "images-ai",
+    "kind": "mcp",
+    "description": "Расширенный MCP к Replicate: Flux Schnell для растровых картинок и Recraft V3 для SVG-векторов. Можно делать иконки и рисунки для презентаций.",
+    "url": "https://github.com/awkoy/replicate-flux-mcp",
+    "install": "claude mcp add flux -- npx -y replicate-flux-mcp",
+    "official": false,
+    "stars": 100
+  },
+  {
+    "name": "recraft-ai/mcp-recraft-server",
+    "category": "images-ai",
+    "kind": "mcp",
+    "description": "Официальный MCP от Recraft.ai — генерация растровых и векторных (SVG) иллюстраций, перекрашивание в фирменные цвета школы.",
+    "url": "https://github.com/recraft-ai/mcp-recraft-server",
+    "install": "claude mcp add recraft -- npx -y @recraft-ai/mcp-recraft-server",
+    "official": true,
+    "stars": 54
+  },
+  {
+    "name": "qhdrl12/mcp-server-gemini-image-generator",
+    "category": "images-ai",
+    "kind": "mcp",
+    "description": "MCP к Google Gemini Flash для генерации/редактирования картинок (text-to-image). Хорош для бесплатной квоты Google.",
+    "url": "https://github.com/qhdrl12/mcp-server-gemini-image-generator",
+    "install": "claude mcp add gemini-img -- uvx mcp-server-gemini-image-generator",
+    "official": false,
+    "stars": 33
+  },
+  {
+    "name": "Ichigo3766/image-gen-mcp (SD WebUI)",
+    "category": "images-ai",
+    "kind": "mcp",
+    "description": "MCP к локальному Stable Diffusion (AUTOMATIC1111/Forge) — бесплатная и приватная генерация на своём ПК.",
+    "url": "https://github.com/Ichigo3766/image-gen-mcp",
+    "install": "claude mcp add sdwebui -- node /path/to/image-gen-mcp/build/index.js",
+    "official": false,
+    "stars": 36
+  },
+  {
+    "name": "abhiemj/manim-mcp-server",
+    "category": "mathviz",
+    "kind": "mcp",
+    "description": "Запускает Manim-скрипты и возвращает готовое видео — анимации формул, графиков, геометрии в стиле 3Blue1Brown.",
+    "url": "https://github.com/abhiemj/manim-mcp-server",
+    "install": "claude mcp add manim -- uvx manim-mcp-server",
+    "official": false,
+    "stars": 590
+  },
+  {
+    "name": "FallenAngels520/geogebra-mcp",
+    "category": "mathviz",
+    "kind": "mcp",
+    "description": "MCP к GeoGebra: построение графиков, фигур, динамическая геометрия. Полезно для уроков математики и физики.",
+    "url": "https://github.com/FallenAngels520/geogebra-mcp",
+    "install": "claude mcp add geogebra -- uvx geogebra-mcp",
+    "official": false,
+    "stars": 6
+  },
+  {
+    "name": "akalaric/mcp-wolframalpha",
+    "category": "mathviz",
+    "kind": "mcp",
+    "description": "MCP к Wolfram Alpha API — точные вычисления, решения уравнений, графики, проверка задач.",
+    "url": "https://github.com/akalaric/mcp-wolframalpha",
+    "install": "claude mcp add wolfram -- uvx mcp-wolframalpha",
+    "official": false,
+    "stars": 80
+  },
+  {
+    "name": "hustcc/mcp-mermaid",
+    "category": "mathviz",
+    "kind": "mcp",
+    "description": "Генерирует Mermaid-диаграммы и сразу рендерит в PNG/SVG: блок-схемы, mind-карты, временные шкалы для уроков.",
+    "url": "https://github.com/hustcc/mcp-mermaid",
+    "install": "claude mcp add mermaid -- npx -y mcp-mermaid",
+    "official": false,
+    "stars": 539
+  },
+  {
+    "name": "veelenga/claude-mermaid",
+    "category": "mathviz",
+    "kind": "mcp",
+    "description": "MCP с live-предпросмотром Mermaid-диаграмм — обновление в браузере при каждом изменении.",
+    "url": "https://github.com/veelenga/claude-mermaid",
+    "install": "claude mcp add mermaid-live -- npx -y claude-mermaid",
+    "official": false,
+    "stars": 136
+  },
+  {
+    "name": "jgraph/drawio-mcp",
+    "category": "mathviz",
+    "kind": "mcp",
+    "description": "Официальный MCP от draw.io: открывает диаграммы прямо в редакторе draw.io, поддерживает Mermaid и CSV.",
+    "url": "https://github.com/jgraph/drawio-mcp",
+    "install": "claude mcp add drawio -- npx -y @drawio/mcp",
+    "official": true,
+    "stars": 3390
+  },
+  {
+    "name": "yctimlin/mcp_excalidraw",
+    "category": "mathviz",
+    "kind": "mcp",
+    "description": "MCP+skill для Excalidraw — рисование в стиле «от руки», идеально для схем и пояснений на уроке.",
+    "url": "https://github.com/yctimlin/mcp_excalidraw",
+    "install": "claude mcp add excalidraw -- npx -y excalidraw-mcp",
+    "official": false,
+    "stars": 1844
+  },
+  {
+    "name": "antvis/mcp-server-chart",
+    "category": "mathviz",
+    "kind": "mcp",
+    "description": "AntV MCP: 25+ типов диаграмм (столбики, круги, линии, ящик с усами) для статистики и аналитики класса.",
+    "url": "https://github.com/antvis/mcp-server-chart",
+    "install": "claude mcp add antv-chart -- npx -y @antv/mcp-server-chart",
+    "official": true,
+    "stars": 4026
+  },
+  {
+    "name": "omri10007/desmos-mcp",
+    "category": "mathviz",
+    "kind": "mcp",
+    "description": "Генерирует встраиваемые Desmos-графики и локальный HTML-предпросмотр. Бывает удобнее GeoGebra на уроках алгебры.",
+    "url": "https://github.com/omri10007/desmos-mcp",
+    "install": null,
+    "official": false,
+    "stars": null
+  },
+  {
+    "name": "misbahsy/video-audio-mcp",
+    "category": "video",
+    "kind": "mcp",
+    "description": "FFmpeg-сервер: обрезка, конвертация, наложение, монтаж аудио. Подходит для подготовки фрагментов фильмов и обучающих роликов.",
+    "url": "https://github.com/misbahsy/video-audio-mcp",
+    "install": "claude mcp add ffmpeg -- uvx video-audio-mcp",
+    "official": false,
+    "stars": 71
+  },
+  {
+    "name": "jkawamoto/mcp-youtube-transcript",
+    "category": "video",
+    "kind": "mcp",
+    "description": "Скачивает транскрипт YouTube-видео (с пагинацией для длинных). Используйте, чтобы быстро превратить лекцию в конспект.",
+    "url": "https://github.com/jkawamoto/mcp-youtube-transcript",
+    "install": "claude mcp add yt-transcript -- uvx mcp-youtube-transcript",
+    "official": false,
+    "stars": 377
+  },
+  {
+    "name": "kimtaeyoon83/mcp-server-youtube-transcript",
+    "category": "video",
+    "kind": "mcp",
+    "description": "Альтернативный сервер субтитров YouTube — простой и популярный. Подходит для конспектирования образовательных видео.",
+    "url": "https://github.com/kimtaeyoon83/mcp-server-youtube-transcript",
+    "install": "claude mcp add yt-trans -- npx -y @kimtaeyoon83/mcp-server-youtube-transcript",
+    "official": false,
+    "stars": 531
+  },
+  {
+    "name": "tomoima525/vid-subtitle",
+    "category": "video",
+    "kind": "mcp",
+    "description": "FFmpeg + Whisper: автоматически добавляет субтитры в видео (можно русские). Полезно для инклюзивного обучения.",
+    "url": "https://github.com/tomoima525/vid-subtitle",
+    "install": "claude mcp add vid-subtitle -- uvx vid-subtitle-mcp",
+    "official": false,
+    "stars": 1
+  },
+  {
+    "name": "nhatvu148/video-transcriber-mcp",
+    "category": "video",
+    "kind": "mcp",
+    "description": "Транскрипция видео из 1000+ платформ (YouTube, Vimeo, TikTok) через локальный Whisper.",
+    "url": "https://github.com/nhatvu148/video-transcriber-mcp",
+    "install": "claude mcp add video-trans -- npx -y video-transcriber-mcp",
+    "official": false,
+    "stars": 1
+  },
+  {
+    "name": "elevenlabs/elevenlabs-mcp",
+    "category": "voice",
+    "kind": "mcp",
+    "description": "Официальный MCP от ElevenLabs: высококачественная озвучка (русский поддерживается), клонирование голоса, транскрипция. Бесплатно 10k символов/мес.",
+    "url": "https://github.com/elevenlabs/elevenlabs-mcp",
+    "install": "claude mcp add elevenlabs -- uvx elevenlabs-mcp",
+    "official": true,
+    "stars": 1336
+  },
+  {
+    "name": "kristofferv98/MCP_tts_server",
+    "category": "voice",
+    "kind": "mcp",
+    "description": "MCP-обёртка одновременно к Kokoro TTS (локально) и OpenAI TTS (облако). Гибкий выбор скорости и стоимости.",
+    "url": "https://github.com/kristofferv98/MCP_tts_server",
+    "install": "claude mcp add tts-mcp -- uvx mcp-tts-server",
+    "official": false,
+    "stars": 7
+  },
+  {
+    "name": "openedai-speech",
+    "category": "voice",
+    "kind": "library",
+    "description": "OpenAI-совместимый локальный TTS (Coqui XTTS-v2 и piper). Бесплатно, оффлайн, Claude может обращаться через HTTP.",
+    "url": "https://github.com/matatonic/openedai-speech",
+    "install": "docker run -p 8000:8000 ghcr.io/matatonic/openedai-speech",
+    "official": false,
+    "stars": 859
+  },
+  {
+    "name": "remsky/Kokoro-FastAPI",
+    "category": "voice",
+    "kind": "library",
+    "description": "Dockerized FastAPI для Kokoro-82M — лёгкая локальная модель TTS с OpenAI-совместимым endpoint. Подходит для оффлайн-озвучки.",
+    "url": "https://github.com/remsky/Kokoro-FastAPI",
+    "install": "docker run -p 8880:8880 ghcr.io/remsky/kokoro-fastapi-cpu",
+    "official": false,
+    "stars": 4785
+  },
+  {
+    "name": "whisper.cpp",
+    "category": "voice",
+    "kind": "library",
+    "description": "Локальная транскрипция Whisper на C/C++ — работает быстро на CPU/GPU. Делает текст из записи урока.",
+    "url": "https://github.com/ggml-org/whisper.cpp",
+    "install": "git clone https://github.com/ggml-org/whisper.cpp && cd whisper.cpp && make",
+    "official": false,
+    "stars": 49235
+  },
+  {
+    "name": "arcaputo3/mcp-server-whisper",
+    "category": "voice",
+    "kind": "mcp",
+    "description": "MCP к OpenAI Whisper API — транскрипция аудио прямо в Claude. Удобно для перевода устных опросов и записей в текст.",
+    "url": "https://github.com/arcaputo3/mcp-server-whisper",
+    "install": "claude mcp add whisper -- uvx mcp-server-whisper",
+    "official": false,
+    "stars": 52
+  },
+  {
+    "name": "SmartLittleApps/local-stt-mcp",
+    "category": "voice",
+    "kind": "mcp",
+    "description": "Локальная транскрипция (whisper.cpp) через MCP. Полная приватность — ничего не уходит в облако.",
+    "url": "https://github.com/SmartLittleApps/local-stt-mcp",
+    "install": "claude mcp add local-stt -- uvx local-stt-mcp",
+    "official": false,
+    "stars": 14
+  },
+  {
+    "name": "Roblox/studio-rust-mcp-server",
+    "category": "roblox",
+    "kind": "mcp",
+    "description": "Официальный MCP от Roblox: подключает Claude к Roblox Studio для уроков по геймдеву (run_code, insert_model). Лучший выбор для учителя.",
+    "url": "https://github.com/Roblox/studio-rust-mcp-server",
+    "install": "cargo install --git https://github.com/Roblox/studio-rust-mcp-server",
+    "official": true,
+    "stars": 467
+  },
+  {
+    "name": "boshyxd/robloxstudio-mcp",
+    "category": "roblox",
+    "kind": "mcp",
+    "description": "Альтернативный MCP к Roblox Studio: исследование структуры игры, чтение/правка скриптов, безопасные локальные изменения.",
+    "url": "https://github.com/boshyxd/robloxstudio-mcp",
+    "install": "claude mcp add roblox-alt -- npx -y robloxstudio-mcp",
+    "official": false,
+    "stars": 403
+  },
+  {
+    "name": "yuniko-software/minecraft-mcp-server",
+    "category": "minecraft",
+    "kind": "mcp",
+    "description": "MCP-бот на Mineflayer: Claude управляет персонажем в Minecraft Java (1.21.x) — строит, исследует, реагирует. Подходит для проектов по математике и программированию через игру.",
+    "url": "https://github.com/yuniko-software/minecraft-mcp-server",
+    "install": "claude mcp add minecraft -- npx -y github:yuniko-software/minecraft-mcp-server",
+    "official": false,
+    "stars": 558
+  },
+  {
+    "name": "PrismarineJS/mineflayer",
+    "category": "minecraft",
+    "kind": "library",
+    "description": "Базовая JS-библиотека для написания Minecraft-ботов — основа для всех Minecraft MCP. Можно делать собственные сценарии для уроков.",
+    "url": "https://github.com/PrismarineJS/mineflayer",
+    "install": "npm install mineflayer",
+    "official": false,
+    "stars": 6951
+  },
+  {
+    "name": "PrismarineJS/bedrock-protocol",
+    "category": "minecraft",
+    "kind": "library",
+    "description": "Поддержка Minecraft Bedrock (включая Education Edition по факту) — авторизация и протокол. Для интеграции через ботов в школах с Bedrock.",
+    "url": "https://github.com/PrismarineJS/bedrock-protocol",
+    "install": "npm install bedrock-protocol",
+    "official": false,
+    "stars": 410
+  },
+  {
+    "name": "TurboWarp/sb3fix",
+    "category": "scratch",
+    "kind": "library",
+    "description": "Официальный TurboWarp-инструмент для починки повреждённых .sb3 проектов Scratch — спасает работы учеников.",
+    "url": "https://github.com/TurboWarp/sb3fix",
+    "install": "npm install -g sb3fix",
+    "official": false,
+    "stars": 8
+  },
+  {
+    "name": "TurboWarp/packager",
+    "category": "scratch",
+    "kind": "cli",
+    "description": "Превращает Scratch-проекты в HTML, ZIP или EXE/Mac/Linux — учитель может раздать готовые офлайн-приложения родителям.",
+    "url": "https://github.com/TurboWarp/packager",
+    "install": "npm install -g @turbowarp/packager",
+    "official": false,
+    "stars": 331
+  },
+  {
+    "name": "Sid72020123/scratchconnect",
+    "category": "scratch",
+    "kind": "library",
+    "description": "Python-библиотека для работы со Scratch API + TurboWarp: загрузка и анализ проектов учеников. Старая, но единственная стабильная.",
+    "url": "https://github.com/Sid72020123/scratchconnect",
+    "install": "pip install scratchconnect",
+    "official": false,
+    "stars": 27
+  },
+  {
+    "name": "h5p/h5p-cli",
+    "category": "quizzes",
+    "kind": "cli",
+    "description": "Официальный H5P CLI: создание интерактивных упражнений (тесты, drag-and-drop, игры) — стандарт в школах для веб-уроков.",
+    "url": "https://github.com/h5p/h5p-cli",
+    "install": "npm install -g h5p",
+    "official": true,
+    "stars": 75
+  },
+  {
+    "name": "lumieducation/H5P-Nodejs-library",
+    "category": "quizzes",
+    "kind": "library",
+    "description": "Современный Node.js-стек для встраивания H5P-контента в свои сайты и LMS. Активно поддерживается.",
+    "url": "https://github.com/lumieducation/H5P-Nodejs-library",
+    "install": "npm install @lumieducation/h5p-server",
+    "official": false,
+    "stars": 196
+  },
+  {
+    "name": "kkjzio/mcp-quiz-generator",
+    "category": "quizzes",
+    "kind": "mcp",
+    "description": "Генератор тестов через MCP: вопросы в Markdown, экспорт в HTML и Word. Быстро собирает контрольную из материалов урока.",
+    "url": "https://github.com/kkjzio/mcp-quiz-generator",
+    "install": "claude mcp add quiz-gen -- uvx mcp-quiz-generator",
+    "official": false,
+    "stars": 6
+  },
+  {
+    "name": "ankimcp/anki-mcp-server",
+    "category": "quizzes",
+    "kind": "mcp",
+    "description": "MCP к Anki через AnkiConnect: создание и пополнение колод флэш-карточек естественным языком. Для словарей, тестов, повторения.",
+    "url": "https://github.com/ankimcp/anki-mcp-server",
+    "install": "claude mcp add anki -- uvx anki-mcp-server",
+    "official": false,
+    "stars": 246
+  },
+  {
+    "name": "jasperket/clanki",
+    "category": "quizzes",
+    "kind": "mcp",
+    "description": "MCP-сервер для Anki — поддерживает basic и cloze-deletion карточки. Простая установка, понятный API.",
+    "url": "https://github.com/jasperket/clanki",
+    "install": "claude mcp add clanki -- npx -y clanki",
+    "official": false,
+    "stars": 29
+  },
+  {
+    "name": "vishalsachdev/canvas-mcp",
+    "category": "quizzes",
+    "kind": "mcp",
+    "description": "80+ инструментов для Canvas LMS: оценки, задания, форумы, выгрузка работ. Если школа использует Canvas — must-have.",
+    "url": "https://github.com/vishalsachdev/canvas-mcp",
+    "install": "claude mcp add canvas -- uvx canvas-mcp",
+    "official": false,
+    "stars": 118
+  },
+  {
+    "name": "GarethManning/claude-education-skills",
+    "category": "productivity",
+    "kind": "plugin",
+    "description": "Открытая библиотека Claude-навыков для учителей: планы уроков, формирующее оценивание, последовательность с интервальным повторением, доказательная педагогика.",
+    "url": "https://github.com/GarethManning/claude-education-skills",
+    "install": "/plugin marketplace add GarethManning/claude-education-skills && /plugin install education-skills",
+    "official": false,
+    "stars": 198
+  },
+  {
+    "name": "makenotion/notion-mcp-server",
+    "category": "productivity",
+    "kind": "mcp",
+    "description": "Официальный MCP от Notion: управление страницами, базами, поиск, Markdown-редактирование. Подходит для базы знаний по предмету.",
+    "url": "https://github.com/makenotion/notion-mcp-server",
+    "install": "claude mcp add notion -- npx -y @notionhq/notion-mcp-server",
+    "official": true,
+    "stars": 4283
+  },
+  {
+    "name": "MarkusPfundstein/mcp-obsidian",
+    "category": "productivity",
+    "kind": "mcp",
+    "description": "MCP к Obsidian (через Local REST API plugin) — лучший Markdown-редактор для накопления конспектов и каталога уроков.",
+    "url": "https://github.com/MarkusPfundstein/mcp-obsidian",
+    "install": "claude mcp add obsidian -- uvx mcp-obsidian",
+    "official": false,
+    "stars": 3536
+  },
+  {
+    "name": "cyanheads/obsidian-mcp-server",
+    "category": "productivity",
+    "kind": "mcp",
+    "description": "Альтернативный Obsidian MCP: точечная правка заметок, тегов, frontmatter, поиск. Свежий и активно развивается.",
+    "url": "https://github.com/cyanheads/obsidian-mcp-server",
+    "install": "claude mcp add obsidian-c -- npx -y @cyanheads/obsidian-mcp-server",
+    "official": false,
+    "stars": 482
+  },
+  {
+    "name": "tavily-ai/tavily-mcp",
+    "category": "productivity",
+    "kind": "mcp",
+    "description": "Официальный MCP от Tavily: умный веб-поиск, извлечение, обход страниц для подготовки уроков и проверки источников.",
+    "url": "https://github.com/tavily-ai/tavily-mcp",
+    "install": "claude mcp add tavily -- npx -y tavily-mcp",
+    "official": true,
+    "stars": 1881
+  },
+  {
+    "name": "brave/brave-search-mcp-server",
+    "category": "productivity",
+    "kind": "mcp",
+    "description": "Официальный поисковик Brave через MCP: web/новости/изображения/видео — без сторонних API ключей бесплатно.",
+    "url": "https://github.com/brave/brave-search-mcp-server",
+    "install": "claude mcp add brave -- npx -y @brave/brave-search-mcp-server",
+    "official": true,
+    "stars": 957
+  },
+  {
+    "name": "spences10/mcp-omnisearch",
+    "category": "productivity",
+    "kind": "mcp",
+    "description": "Объединяет Tavily, Brave, Kagi, Exa и Firecrawl в одном MCP. Удобно держать все ключи в одном месте.",
+    "url": "https://github.com/spences10/mcp-omnisearch",
+    "install": "claude mcp add omnisearch -- npx -y mcp-omnisearch",
+    "official": false,
+    "stars": 301
+  },
+  {
+    "name": "modelcontextprotocol/servers",
+    "category": "productivity",
+    "kind": "mcp",
+    "description": "Эталонные MCP от команды протокола: работа с файлами, веб-fetch, время. Базовая инфраструктура для любых сценариев.",
+    "url": "https://github.com/modelcontextprotocol/servers",
+    "install": "claude mcp add fs -- npx -y @modelcontextprotocol/server-filesystem ~",
+    "official": true,
+    "stars": 84863
+  },
+  {
+    "name": "lackeyjb/playwright-skill",
+    "category": "productivity",
+    "kind": "skill",
+    "description": "Skill для Playwright: Claude автоматически делает скриншоты сайтов, заполняет формы, проверяет верстку. Полезно для электронных дневников и сбора материалов.",
+    "url": "https://github.com/lackeyjb/playwright-skill",
+    "install": "/plugin marketplace add lackeyjb/playwright-skill && /plugin install playwright-skill",
+    "official": false,
+    "stars": 2535
+  },
+  {
+    "name": "hesreallyhim/awesome-claude-code",
+    "category": "productivity",
+    "kind": "library",
+    "description": "Курируемый список навыков, хуков, slash-команд, плагинов Claude Code — стартовая точка для поиска новых инструментов.",
+    "url": "https://github.com/hesreallyhim/awesome-claude-code",
+    "install": null,
+    "official": false,
+    "stars": 42097
+  },
+  {
+    "name": "VoltAgent/awesome-agent-skills",
+    "category": "productivity",
+    "kind": "library",
+    "description": "1000+ агентских навыков от dev-команд и сообщества для Claude Code, Codex, Gemini CLI. Огромный каталог.",
+    "url": "https://github.com/VoltAgent/awesome-agent-skills",
+    "install": null,
+    "official": false,
+    "stars": 19726
+  },
+  {
+    "name": "wong2/awesome-mcp-servers",
+    "category": "productivity",
+    "kind": "library",
+    "description": "Главный курируемый список MCP-серверов — для исследования экосистемы под конкретные задачи.",
+    "url": "https://github.com/wong2/awesome-mcp-servers",
+    "install": null,
+    "official": false,
+    "stars": 4028
+  },
+  {
+    "name": "anthropics/claude-plugins-official",
+    "category": "productivity",
+    "kind": "plugin",
+    "description": "Официальный маркетплейс плагинов Anthropic — около 200 проверенных плагинов для Claude Code (включая Notion, GitHub, Figma и др.).",
+    "url": "https://github.com/anthropics/claude-plugins-official",
+    "install": "/plugin marketplace add anthropics/claude-plugins-official",
+    "official": true,
+    "stars": 18333
+  },
+  {
+    "name": "anthropics/skills:mcp-builder",
+    "category": "productivity",
+    "kind": "skill",
+    "description": "Официальный навык для написания собственных MCP-серверов — пригодится, чтобы упаковать любую API школы в MCP.",
+    "url": "https://github.com/anthropics/skills/tree/main/skills/mcp-builder",
+    "install": "/plugin marketplace add anthropics/skills && /plugin install agent-skills@anthropic-skills",
+    "official": true,
+    "stars": 126742
+  },
+  {
+    "name": "anthropics/skills:skill-creator",
+    "category": "productivity",
+    "kind": "skill",
+    "description": "Официальный навык для создания и оптимизации новых Claude-навыков — основа для своих учительских автоматизаций.",
+    "url": "https://github.com/anthropics/skills/tree/main/skills/skill-creator",
+    "install": "/plugin marketplace add anthropics/skills && /plugin install agent-skills@anthropic-skills",
+    "official": true,
+    "stars": 126742
+  }
+]

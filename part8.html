@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Инструменты для методиста — Учебник для методиста</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Nunito:wght@400;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="static/css/style.css">
+</head>
+<body data-part="8">
+
+    <!-- Header -->
+    <header class="header">
+        <div class="header-content">
+            <div class="header-left">
+                <button class="menu-toggle" id="menuToggle">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+                </button>
+                <a href="index.html" class="logo" style="text-decoration:none">AI Toolkit</a>
+            </div>
+
+            <div class="header-center">
+                
+                <a href="part1.html" class="part-tab ">
+                    🧭 Стратегия
+                </a>
+                
+                <a href="part2.html" class="part-tab ">
+                    📝 Задания
+                </a>
+                
+                <a href="part3.html" class="part-tab ">
+                    ⚡ Скрипты
+                </a>
+                
+                <a href="part4.html" class="part-tab ">
+                    🔧 Новые скрипты
+                </a>
+                
+                <a href="part5.html" class="part-tab ">
+                    🎨 Презентации
+                </a>
+                
+                <a href="part6.html" class="part-tab ">
+                    🧮 Математика
+                </a>
+                
+                <a href="part7.html" class="part-tab ">
+                    ✨ Skills
+                </a>
+                
+                <a href="part8.html" class="part-tab active">
+                    🧰 Инструменты
+                </a>
+                
+            </div>
+
+            <div class="header-right">
+                
+            </div>
+        </div>
+    </header>
+
+    <!-- Sidebar overlay (mobile) -->
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <div class="main-container">
+        <!-- Sidebar -->
+        <nav class="sidebar" id="sidebar">
+            
+<div class="sidebar-section">
+    <div class="sidebar-title">Инструменты</div>
+    <a href="#intro" class="nav-link"><span class="step-num">★</span> О каталоге</a>
+    <a href="#filters" class="nav-link"><span class="step-num">▼</span> Категории</a>
+    <a href="#tools" class="nav-link"><span class="step-num">▤</span> Все инструменты</a>
+</div>
+
+        </nav>
+
+        <!-- Content -->
+        <main class="content">
+            
+
+<section id="intro" class="section">
+    <div class="hero">
+        <div class="hero-emoji">🧰</div>
+        <div class="hero-text">
+            <h1>Инструменты для методиста</h1>
+            <p>Каталог Claude Code skills, plugins и MCP-серверов для образования</p>
+        </div>
+    </div>
+
+    <p>Здесь собраны инструменты, которые расширяют Claude Code на типовые задачи методиста: документы, презентации, картинки, видео, математика, LMS, Roblox/Minecraft/Scratch и так далее.</p>
+
+    <p>У каждого — описание, ссылка на репозиторий и готовая команда установки. Карточки кликаются на источник, кнопка <strong>📋</strong> копирует команду в буфер.</p>
+
+    <div class="info-box info">
+        <div class="info-box-icon">ℹ️</div>
+        <div class="info-box-content">
+            <div class="info-box-title">Виды инструментов</div>
+            <p><strong>skill</strong> — пакет инструкций для Claude. <strong>plugin</strong> — расширение Claude Code. <strong>mcp</strong> — серверный коннектор к внешнему сервису. <strong>library</strong> — обычная Python/Node-библиотека. <strong>cli</strong> — консольная программа.</p>
+        </div>
+    </div>
+</section>
+
+<section id="filters" class="section">
+    <div class="section-header">
+        <span class="section-number">filter</span>
+        <h2>Найдите свой инструмент</h2>
+    </div>
+
+    <div class="tools-toolbar">
+        <input type="search" id="toolsSearch" class="tools-search" placeholder="Поиск по названию или описанию…" autocomplete="off">
+        <button type="button" id="toolsReset" class="tools-reset">Сбросить</button>
+    </div>
+
+    <div id="toolsCategories" class="tools-cats"></div>
+</section>
+
+<section id="tools" class="section">
+    <div class="section-header">
+        <span class="section-number" id="toolsCount">…</span>
+        <h2 id="toolsHeading">Все инструменты</h2>
+    </div>
+
+    <div id="toolsGrid" class="tools-grid"></div>
+    <div id="toolsEmpty" class="tools-empty" hidden>
+        <div class="tools-empty-icon">🔍</div>
+        <p>Ничего не нашлось. Попробуйте другой запрос или сбросьте фильтры.</p>
+    </div>
+</section>
+
+<script>
+const TOOLS_URL = 'static/data/methodist_tools.json';
+
+const CATEGORIES = {
+    'office':        { ru: 'Документы',         icon: '📄', hint: 'Word, Excel, PDF, Google Docs' },
+    'presentations': { ru: 'Презентации',       icon: '🎬', hint: 'PowerPoint, слайды, Canva' },
+    'images-edit':   { ru: 'Обработка картинок', icon: '🖼️', hint: 'ресайз, удаление фона, OCR' },
+    'images-ai':     { ru: 'ИИ-картинки',       icon: '✨', hint: 'генерация изображений нейросетями' },
+    'mathviz':       { ru: 'Математика и схемы', icon: '📐', hint: 'Manim, GeoGebra, диаграммы' },
+    'video':         { ru: 'Видео',             icon: '🎥', hint: 'монтаж, субтитры, транскрипция' },
+    'voice':         { ru: 'Голос и аудио',     icon: '🎙️', hint: 'озвучка, распознавание речи' },
+    'roblox':        { ru: 'Roblox',            icon: '🟥', hint: 'уроки геймдева в Roblox Studio' },
+    'minecraft':     { ru: 'Minecraft',         icon: '⛏️', hint: 'боты, миры, программирование' },
+    'scratch':       { ru: 'Scratch',           icon: '🐱', hint: 'анализ и упаковка проектов' },
+    'quizzes':       { ru: 'Тесты и LMS',       icon: '✅', hint: 'H5P, Anki, Canvas, флэш-карточки' },
+    'productivity':  { ru: 'Помощники',         icon: '🧰', hint: 'Notion, Obsidian, поиск, заметки' },
+};
+
+const KINDS = {
+    'skill':   { ru: 'навык',       cls: 'kind-skill' },
+    'plugin':  { ru: 'плагин',      cls: 'kind-plugin' },
+    'mcp':     { ru: 'MCP',         cls: 'kind-mcp' },
+    'library': { ru: 'библиотека',  cls: 'kind-library' },
+    'cli':     { ru: 'CLI',         cls: 'kind-cli' },
+};
+
+const state = { q: '', cat: null, tools: [] };
+
+function escapeHtml(s) {
+    return String(s).replace(/[&<>"']/g, c => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+    }[c]));
+}
+
+function formatStars(n) {
+    if (!n) return '';
+    if (n >= 1000) return (n / 1000).toFixed(n >= 10000 ? 0 : 1) + 'k';
+    return String(n);
+}
+
+function renderCategories(counts) {
+    const root = document.getElementById('toolsCategories');
+    const items = Object.entries(CATEGORIES)
+        .filter(([key]) => counts[key])
+        .map(([key, meta]) => `
+            <button type="button" class="tools-cat${state.cat === key ? ' active' : ''}" data-cat="${key}">
+                <span class="tools-cat-ico">${meta.icon}</span>
+                <span class="tools-cat-text">
+                    <span class="tools-cat-name">${escapeHtml(meta.ru)}</span>
+                    <span class="tools-cat-hint">${escapeHtml(meta.hint)}</span>
+                </span>
+                <span class="tools-cat-count">${counts[key]}</span>
+            </button>
+        `).join('');
+    root.innerHTML = items;
+}
+
+function renderTools(visible) {
+    const grid = document.getElementById('toolsGrid');
+    const empty = document.getElementById('toolsEmpty');
+    const headingNum = document.getElementById('toolsCount');
+    const heading = document.getElementById('toolsHeading');
+
+    headingNum.textContent = String(visible.length).padStart(2, '0');
+
+    if (state.cat) {
+        heading.textContent = CATEGORIES[state.cat].ru;
+    } else if (state.q) {
+        heading.textContent = 'Результаты поиска';
+    } else {
+        heading.textContent = 'Все инструменты';
+    }
+
+    if (!visible.length) {
+        grid.innerHTML = '';
+        empty.hidden = false;
+        return;
+    }
+    empty.hidden = true;
+
+    grid.innerHTML = visible.map(t => {
+        const catMeta = CATEGORIES[t.category] || { ru: t.category, icon: '•' };
+        const kindMeta = KINDS[t.kind] || { ru: t.kind, cls: '' };
+        const installId = 'install-' + Math.random().toString(36).slice(2, 10);
+        return `
+        <article class="tool-card">
+            <header class="tool-head">
+                <span class="tool-ico">${catMeta.icon}</span>
+                <div class="tool-title">
+                    <h3>${escapeHtml(t.name)}</h3>
+                    <div class="tool-badges">
+                        <span class="tag tool-kind ${kindMeta.cls}">${escapeHtml(kindMeta.ru)}</span>
+                        <span class="tag tool-cat">${escapeHtml(catMeta.ru)}</span>
+                        ${t.official ? '<span class="tag tool-official">✓ official</span>' : ''}
+                        ${t.stars ? `<span class="tool-stars">★ ${formatStars(t.stars)}</span>` : ''}
+                    </div>
+                </div>
+            </header>
+            <p class="tool-desc">${escapeHtml(t.description)}</p>
+            ${t.install ? `
+            <div class="code-block tool-install">
+                <div class="code-header">
+                    <span class="code-label">install</span>
+                    <button class="copy-btn" onclick="copyCode('${installId}', this)">📋 Копировать</button>
+                </div>
+                <div class="code-content"><pre id="${installId}">${escapeHtml(t.install)}</pre></div>
+            </div>` : ''}
+            <footer class="tool-foot">
+                <a href="${escapeHtml(t.url)}" target="_blank" rel="noopener">Открыть источник →</a>
+            </footer>
+        </article>`;
+    }).join('');
+}
+
+function applyFilters() {
+    const q = state.q.toLowerCase().trim();
+    const visible = state.tools.filter(t => {
+        if (state.cat && t.category !== state.cat) return false;
+        if (!q) return true;
+        return (
+            t.name.toLowerCase().includes(q) ||
+            t.description.toLowerCase().includes(q) ||
+            (t.install || '').toLowerCase().includes(q)
+        );
+    });
+    renderTools(visible);
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+    fetch(TOOLS_URL)
+        .then(r => r.json())
+        .then(tools => {
+            state.tools = tools;
+            const counts = {};
+            for (const t of tools) counts[t.category] = (counts[t.category] || 0) + 1;
+            renderCategories(counts);
+            applyFilters();
+
+            document.getElementById('toolsCategories').addEventListener('click', e => {
+                const btn = e.target.closest('.tools-cat');
+                if (!btn) return;
+                const cat = btn.dataset.cat;
+                state.cat = state.cat === cat ? null : cat;
+                renderCategories(counts);
+                applyFilters();
+            });
+
+            document.getElementById('toolsSearch').addEventListener('input', e => {
+                state.q = e.target.value;
+                applyFilters();
+            });
+
+            document.getElementById('toolsReset').addEventListener('click', () => {
+                state.q = '';
+                state.cat = null;
+                document.getElementById('toolsSearch').value = '';
+                renderCategories(counts);
+                applyFilters();
+            });
+        })
+        .catch(err => {
+            document.getElementById('toolsGrid').innerHTML =
+                '<p style="color: var(--danger-fg)">Не удалось загрузить каталог: ' + escapeHtml(err.message) + '</p>';
+        });
+});
+</script>
+
+
+
+            
+            
+            <div class="page-nav">
+                
+                <a href="part7.html">&#8592; Skills</a>
+                
+
+                
+                <a href="index.html">Оглавление &#8594;</a>
+                
+            </div>
+            
+            
+        </main>
+    </div>
+
+    <script src="static/js/main.js"></script>
+</body>
+</html>
