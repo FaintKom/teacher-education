@@ -1,0 +1,710 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Скрипты автозаполнения LMS — Учебник для методиста</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;500;600;700&family=Source+Sans+3:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="static/css/style.css">
+</head>
+<body data-part="3">
+
+    <!-- Header -->
+    <header class="header">
+        <div class="header-content">
+            <div class="header-left">
+                <button class="menu-toggle" id="menuToggle">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+                </button>
+                <a href="index.html" class="logo" style="text-decoration:none">AI Toolkit</a>
+            </div>
+
+            <div class="header-center">
+                
+                <a href="part1.html" class="part-tab ">
+                    🧭 Стратегия
+                </a>
+                
+                <a href="part2.html" class="part-tab ">
+                    📝 Задания
+                </a>
+                
+                <a href="part3.html" class="part-tab active">
+                    ⚡ Скрипты
+                </a>
+                
+                <a href="part4.html" class="part-tab ">
+                    🔧 Новые скрипты
+                </a>
+                
+                <a href="part5.html" class="part-tab ">
+                    🎨 Презентации
+                </a>
+                
+                <a href="part6.html" class="part-tab ">
+                    🧮 Математика
+                </a>
+                
+            </div>
+
+            <div class="header-right">
+                
+<div class="nav-dots">
+    <div class="nav-dot active"></div>
+    <div class="nav-dot"></div>
+    <div class="nav-dot"></div>
+    <div class="nav-dot"></div>
+    <div class="nav-dot"></div>
+    <div class="nav-dot"></div>
+    <div class="nav-dot"></div>
+    <div class="nav-dot"></div>
+</div>
+
+                <div class="theme-toggle">
+                    <button class="theme-btn" data-theme="light">☀️</button>
+                    <button class="theme-btn" data-theme="dark">🌙</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Sidebar overlay (mobile) -->
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <div class="main-container">
+        <!-- Sidebar -->
+        <nav class="sidebar" id="sidebar">
+            
+<div class="sidebar-section">
+    <div class="sidebar-title">Скрипты</div>
+    <a href="#overview" class="nav-link">
+        <span class="step-num">1</span> Обзор
+    </a>
+    <a href="#content" class="nav-link">
+        <span class="step-num">2</span> Подготовка контента
+    </a>
+    <a href="#format-quiz" class="nav-link">
+        <span class="step-num">3</span> Формат: Quiz
+    </a>
+    <a href="#format-categorization" class="nav-link">
+        <span class="step-num">4</span> Формат: Categorization
+    </a>
+    <a href="#lms-setup" class="nav-link">
+        <span class="step-num">5</span> Подготовка в LMS
+    </a>
+    <a href="#launch" class="nav-link">
+        <span class="step-num">6</span> Запуск скрипта
+    </a>
+    <a href="#checklist" class="nav-link">
+        <span class="step-num">7</span> Чек-лист
+    </a>
+    <a href="#faq" class="nav-link">
+        <span class="step-num">8</span> FAQ и ошибки
+    </a>
+</div>
+<div class="sidebar-section">
+    <div class="sidebar-title">Быстрые ссылки</div>
+    <a href="#prompt-quiz" class="nav-link">
+        <span class="step-num">💬</span> Промпт для Quiz
+    </a>
+    <a href="#prompt-categorization" class="nav-link">
+        <span class="step-num">💬</span> Промпт для Categorization
+    </a>
+    <a href="#fields-table" class="nav-link">
+        <span class="step-num">📋</span> Таблица полей
+    </a>
+</div>
+
+        </nav>
+
+        <!-- Content -->
+        <main class="content">
+            
+
+<!-- Hero -->
+<div class="hero">
+    <span class="hero-emoji">⚡</span>
+    <div class="hero-text">
+        <h1>Скрипты автозаполнения LMS</h1>
+        <p>Автоматическое создание заданий в lms.alg.academy через Tampermonkey</p>
+    </div>
+</div>
+
+<!-- Section 1: Overview -->
+<section class="section" id="overview">
+    <div class="section-header">
+        <span class="section-number">01</span>
+        <h2>Что делают скрипты</h2>
+    </div>
+    <p>Скрипты автоматизируют создание заданий в LMS-платформе <strong>lms.alg.academy</strong>. Вместо ручного заполнения каждого вопроса — вы описываете контент в определённом формате, а скрипт сам заполняет все формы, сохраняет и копирует уровни.</p>
+    <div class="card">
+        <div class="card-header">
+            <span class="card-icon">🔄</span>
+            <span class="card-title">Как это работает</span>
+        </div>
+        <div class="steps">
+            <div class="step">
+                <div class="step-title">Оформляете вопросы через ИИ</div>
+                <p>Вставляете свои готовые вопросы в промпт — ИИ возвращает их в нужном JavaScript-формате</p>
+            </div>
+            <div class="step">
+                <div class="step-title">Вставляете контент в скрипт</div>
+                <p>Заменяете массив <code>questions</code> в шаблоне Tampermonkey-скрипта</p>
+            </div>
+            <div class="step">
+                <div class="step-title">Готовите уровень в LMS</div>
+                <p>Создаёте задание с типом «Математика» и один пустой вопрос на вкладке Math</p>
+            </div>
+            <div class="step">
+                <div class="step-title">Запускаете скрипт</div>
+                <p>Обновляете страницу → нажимаете кнопку → скрипт всё делает сам</p>
+            </div>
+        </div>
+    </div>
+    <div class="card">
+        <div class="card-header">
+            <span class="card-icon">📦</span>
+            <span class="card-title">Два типа заданий</span>
+        </div>
+        <div class="table-container" style="margin: 0; border: none; box-shadow: none;">
+            <table>
+                <thead>
+                    <tr><th>Тип</th><th>Описание</th><th>Пример</th></tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><span class="tag quiz">Quiz</span></td>
+                        <td>Тест с вариантами ответа (одиночный / множественный выбор / опрос)</td>
+                        <td>«Что такое Digital Literacy?» — 4 варианта</td>
+                    </tr>
+                    <tr>
+                        <td><span class="tag categorization">Categorization</span></td>
+                        <td>Распределение элементов по категориям (drag & drop)</td>
+                        <td>«Разложи по коробкам: элементы квеста / не элементы»</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</section>
+
+<!-- Section 2: Content -->
+<section class="section" id="content">
+    <div class="section-header">
+        <span class="section-number">02</span>
+        <h2>Подготовка контента через ИИ</h2>
+    </div>
+    <p>У вас уже есть готовые вопросы и задания — осталось оформить их в формат, который понимает скрипт. Для этого вставьте свои вопросы в промпт и отправьте ИИ — он вернёт готовый JavaScript-код.</p>
+    <div class="info-box tip">
+        <span class="info-box-icon">💡</span>
+        <div class="info-box-content">
+            <div class="info-box-title">Подойдёт любой ИИ</div>
+            <p>ChatGPT, Claude, Gemini — все умеют оформлять данные в JavaScript. Вставляйте вопросы в любом виде: текст, таблица, список — ИИ разберётся.</p>
+        </div>
+    </div>
+    <div class="info-box warning">
+        <span class="info-box-icon">⚠️</span>
+        <div class="info-box-content">
+            <div class="info-box-title">Проверяйте результат</div>
+            <p>Всегда проверяйте сгенерированный код на синтаксические ошибки (запятые, кавычки, скобки) перед вставкой в скрипт.</p>
+        </div>
+    </div>
+</section>
+
+<!-- Section 3: Quiz -->
+<section class="section" id="format-quiz">
+    <div class="section-header">
+        <span class="section-number">03</span>
+        <h2>Формат: Quiz (тест)</h2>
+    </div>
+    <p>Используется для создания тестов с вариантами ответа. Поддерживает одиночный выбор, множественный выбор и опросы.</p>
+
+    <h3 id="fields-table">Описание полей</h3>
+    <div class="table-container">
+        <table>
+            <thead><tr><th>Поле</th><th>Тип</th><th>Описание</th></tr></thead>
+            <tbody>
+                <tr><td><code>title</code></td><td><span class="tag required">string</span></td><td>Короткое название вопроса — станет заголовком уровня</td></tr>
+                <tr><td><code>description</code></td><td><span class="tag required">string</span></td><td>Полный текст вопроса, который увидит ученик</td></tr>
+                <tr><td><code>answers</code></td><td><span class="tag required">array</span></td><td>Массив вариантов ответа (обычно 3–4)</td></tr>
+                <tr><td><code>answers[].text</code></td><td><span class="tag required">string</span></td><td>Текст варианта ответа</td></tr>
+                <tr><td><code>answers[].correct</code></td><td><span class="tag required">boolean</span></td><td><code>true</code> — правильный, <code>false</code> — неправильный</td></tr>
+                <tr><td><code>isBonus</code></td><td><span class="tag optional">boolean</span></td><td>Бонусный вопрос (<code>true</code> / <code>false</code>)</td></tr>
+                <tr><td><code>isSurvey</code></td><td><span class="tag optional">boolean</span></td><td>Если <code>true</code> — все ответы считаются верными (опрос)</td></tr>
+            </tbody>
+        </table>
+    </div>
+
+    <h3>Полный пример кода</h3>
+    <div class="code-block">
+        <div class="code-header">
+            <span class="code-label">JavaScript — формат Quiz</span>
+            <button class="copy-btn" onclick="copyCode('quizExample', this)">📋 Копировать</button>
+        </div>
+        <div class="code-content">
+            <pre id="quizExample">const questions = [
+    {
+        title: "Вопрос 1: Что такое цифровая грамотность?",
+        description: "Выбери правильный ответ: Что такое цифровая грамотность?",
+        answers: [
+            { text: "Курс продвинутого программирования для подростков", correct: false },
+            { text: "Базовые навыки использования компьютера и интернета", correct: true },
+            { text: "Развлекательная программа для детей", correct: false },
+            { text: "Курс исключительно по безопасности в интернете", correct: false }
+        ],
+        isBonus: false,
+        isSurvey: false
+    }
+];</pre>
+        </div>
+    </div>
+
+    <h3 id="prompt-quiz">Промпт для ИИ</h3>
+    <p>У вас уже есть готовые вопросы — нужно только оформить их в правильный формат. Скопируйте промпт, вставьте свои вопросы и отправьте ИИ:</p>
+    <div class="accordion">
+        <div class="accordion-item">
+            <div class="accordion-header" onclick="toggleAccordion(this)">
+                <span class="accordion-title">
+                    <span>💬</span>
+                    Промпт для оформления Quiz (нажмите, чтобы развернуть)
+                </span>
+                <span class="accordion-icon">▼</span>
+            </div>
+            <div class="accordion-content">
+                <div class="accordion-body">
+    <div class="code-block editable">
+        <div class="code-header">
+            <span class="code-label">Промпт для оформления Quiz <span class="edit-badge">редактируемый</span></span>
+            <div style="display: flex; gap: 0.5rem;">
+                <button class="copy-btn" onclick="copyCode('quizPrompt', this)">📋 Копировать</button>
+                <button class="copy-btn" onclick="resetPrompt('quizPrompt')">↩️ Сбросить</button>
+            </div>
+        </div>
+        <textarea class="prompt-editor" id="quizPrompt">Оформи мои вопросы в JavaScript-формат для скрипта автозаполнения LMS.
+
+Вот мои вопросы:
+---
+[ВСТАВЬ СЮДА СВОИ ВОПРОСЫ В ЛЮБОМ ВИДЕ — текст, таблица, список и т.д.]
+---
+
+Преобразуй их строго в такую структуру:
+
+const questions = [
+    {
+        title: "Короткое название вопроса",
+        description: "Полный текст вопроса для ученика",
+        answers: [
+            { text: "Вариант ответа", correct: false },
+            { text: "Правильный ответ", correct: true },
+            { text: "Вариант ответа", correct: false },
+            { text: "Вариант ответа", correct: false }
+        ],
+        isBonus: false,
+        isSurvey: false
+    }
+];
+
+Требования:
+- Сохрани все мои вопросы и ответы без изменений
+- Правильные ответы отметь correct: true, остальные — correct: false
+- isBonus и isSurvey оставь false (если я не указал иначе)
+- Верни ТОЛЬКО готовый JavaScript-код, без пояснений</textarea>
+    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="info-box info">
+        <span class="info-box-icon">📝</span>
+        <div class="info-box-content">
+            <div class="info-box-title">Множественный выбор</div>
+            <p>Для вопросов с несколькими правильными ответами — просто поставьте <code>correct: true</code> у нескольких вариантов. Для опроса — установите <code>isSurvey: true</code>.</p>
+        </div>
+    </div>
+</section>
+
+<!-- Section 4: Categorization -->
+<section class="section" id="format-categorization">
+    <div class="section-header">
+        <span class="section-number">04</span>
+        <h2>Формат: Categorization</h2>
+    </div>
+    <p>Используется для заданий на распределение элементов по категориям (drag & drop). Ученик перетаскивает слова/фразы в нужные «коробки».</p>
+
+    <h3>Описание полей</h3>
+    <div class="table-container">
+        <table>
+            <thead><tr><th>Поле</th><th>Тип</th><th>Описание</th></tr></thead>
+            <tbody>
+                <tr><td><code>title</code></td><td><span class="tag required">string</span></td><td>Название задания — станет заголовком уровня</td></tr>
+                <tr><td><code>description</code></td><td><span class="tag required">string</span></td><td>Инструкция для ученика</td></tr>
+                <tr><td><code>categories</code></td><td><span class="tag required">array</span></td><td>Список категорий (коробок)</td></tr>
+                <tr><td><code>categories[].name</code></td><td><span class="tag required">string</span></td><td>Название категории</td></tr>
+                <tr><td><code>items</code></td><td><span class="tag required">array</span></td><td>Элементы для распределения</td></tr>
+                <tr><td><code>items[].text</code></td><td><span class="tag required">string</span></td><td>Текст элемента</td></tr>
+                <tr><td><code>items[].categories</code></td><td><span class="tag required">array</span></td><td>В какую категорию попадает</td></tr>
+            </tbody>
+        </table>
+    </div>
+
+    <h3>Полный пример кода</h3>
+    <div class="code-block">
+        <div class="code-header">
+            <span class="code-label">JavaScript — формат Categorization</span>
+            <button class="copy-btn" onclick="copyCode('categorizationExample', this)">📋 Копировать</button>
+        </div>
+        <div class="code-content">
+            <pre id="categorizationExample">const questions = [
+    {
+        title: "Задание: Элементы квеста",
+        description: "Помоги разложить слова по правильным коробкам!",
+        categories: [
+            { name: "Элементы квеста" },
+            { name: "Не элементы квеста" }
+        ],
+        items: [
+            { text: "Герой", categories: ["Элементы квеста"] },
+            { text: "Локация", categories: ["Элементы квеста"] },
+            { text: "Выбор", categories: ["Элементы квеста"] },
+            { text: "Погода", categories: ["Не элементы квеста"] },
+            { text: "Домашнее задание", categories: ["Не элементы квеста"] }
+        ]
+    }
+];</pre>
+        </div>
+    </div>
+
+    <h3 id="prompt-categorization">Промпт для ИИ</h3>
+    <p>Вставьте свои категории и элементы — ИИ оформит их в нужный формат:</p>
+    <div class="accordion">
+        <div class="accordion-item">
+            <div class="accordion-header" onclick="toggleAccordion(this)">
+                <span class="accordion-title">
+                    <span>💬</span>
+                    Промпт для оформления Categorization (нажмите, чтобы развернуть)
+                </span>
+                <span class="accordion-icon">▼</span>
+            </div>
+            <div class="accordion-content">
+                <div class="accordion-body">
+    <div class="code-block editable">
+        <div class="code-header">
+            <span class="code-label">Промпт для оформления Categorization <span class="edit-badge">редактируемый</span></span>
+            <div style="display: flex; gap: 0.5rem;">
+                <button class="copy-btn" onclick="copyCode('categorizationPrompt', this)">📋 Копировать</button>
+                <button class="copy-btn" onclick="resetPrompt('categorizationPrompt')">↩️ Сбросить</button>
+            </div>
+        </div>
+        <textarea class="prompt-editor" id="categorizationPrompt">Оформи моё задание на категоризацию в JavaScript-формат для скрипта автозаполнения LMS.
+
+Вот моё задание:
+---
+[ВСТАВЬ СЮДА СВОИ КАТЕГОРИИ И ЭЛЕМЕНТЫ]
+---
+
+Преобразуй строго в такую структуру:
+
+const questions = [
+    {
+        title: "Название задания",
+        description: "Инструкция для ученика",
+        categories: [
+            { name: "Категория 1" },
+            { name: "Категория 2" }
+        ],
+        items: [
+            { text: "Элемент 1", categories: ["Категория 1"] },
+            { text: "Элемент 2", categories: ["Категория 2"] }
+        ]
+    }
+];
+
+Требования:
+- Сохрани все мои категории и элементы без изменений
+- Значения в items[].categories должны ТОЧНО совпадать с names в categories
+- Верни ТОЛЬКО готовый JavaScript-код, без пояснений</textarea>
+    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="info-box warning">
+        <span class="info-box-icon">⚠️</span>
+        <div class="info-box-content">
+            <div class="info-box-title">Названия категорий должны совпадать!</div>
+            <p>Значения в <code>items[].categories</code> должны <strong>точно</strong> совпадать с <code>categories[].name</code>, включая эмодзи и пробелы. Иначе чекбоксы не отметятся правильно.</p>
+        </div>
+    </div>
+</section>
+
+<!-- Section 5: LMS Setup -->
+<section class="section" id="lms-setup">
+    <div class="section-header">
+        <span class="section-number">05</span>
+        <h2>Подготовка задания в LMS</h2>
+    </div>
+    <p>Перед запуском скрипта нужно вручную подготовить платформу. Это занимает меньше минуты.</p>
+    <div class="card">
+        <div class="card-header">
+            <span class="card-icon">🏗️</span>
+            <span class="card-title">Что нужно сделать в LMS</span>
+        </div>
+        <div class="steps">
+            <div class="step">
+                <div class="step-title">Создайте новый уровень</div>
+                <p>Или откройте существующий в нужном курсе</p>
+            </div>
+            <div class="step">
+                <div class="step-title">Установите тип: Математика (Math)</div>
+                <p>На вкладке <strong>General</strong> выберите тип задания</p>
+            </div>
+            <div class="step">
+                <div class="step-title">Перейдите на вкладку Math</div>
+                <p>Создайте хотя бы <strong>один пустой вопрос</strong> — нажмите «Add item»</p>
+            </div>
+            <div class="step">
+                <div class="step-title">Не закрывайте страницу</div>
+                <p>Скрипт работает на текущей открытой странице уровня</p>
+            </div>
+        </div>
+    </div>
+    <div class="info-box tip">
+        <span class="info-box-icon">💡</span>
+        <div class="info-box-content">
+            <div class="info-box-title">Для Quiz — механика по умолчанию</div>
+            <p>Quiz обычно стоит по умолчанию, так что достаточно просто добавить пустой вопрос. Для Categorization скрипт сам переключит тип механики.</p>
+        </div>
+    </div>
+    <div class="info-box error">
+        <span class="info-box-icon">🚫</span>
+        <div class="info-box-content">
+            <div class="info-box-title">Без пустого вопроса — скрипт не найдёт форму</div>
+            <p>Если на вкладке Math нет ни одного блока механики, скрипту не во что будет вписывать данные, и кнопка Save не появится.</p>
+        </div>
+    </div>
+</section>
+
+<!-- Section 6: Launch -->
+<section class="section" id="launch">
+    <div class="section-header">
+        <span class="section-number">06</span>
+        <h2>Запуск скрипта</h2>
+    </div>
+    <div class="info-box warning">
+        <span class="info-box-icon">⚠️</span>
+        <div class="info-box-content">
+            <div class="info-box-title">Язык платформы — английский</div>
+            <p>Скрипт написан для <strong>английской версии</strong> LMS — он ищет кнопки и поля по англоязычным названиям (Save, Title, Math и т.д.). Перед началом работы <strong>переключите язык интерфейса LMS на English</strong>.</p>
+        </div>
+    </div>
+
+    <h3 id="install">Шаг 0: Разрешите User Scripts в Chrome</h3>
+    <p>Начиная с Chrome Manifest V3, пользовательские скрипты отключены по умолчанию:</p>
+    <div class="card">
+        <div class="card-header">
+            <span class="card-icon">🔓</span>
+            <span class="card-title">Включение User Scripts в Chrome</span>
+        </div>
+        <div class="steps">
+            <div class="step">
+                <div class="step-title">Найдите иконку Tampermonkey в панели расширений Chrome</div>
+                <p>Если иконка скрыта — нажмите значок «пазла» и найдите Tampermonkey</p>
+            </div>
+            <div class="step">
+                <div class="step-title">ПКМ на иконку Tampermonkey → «Manage extension»</div>
+                <p>Откроется страница настроек расширения</p>
+            </div>
+            <div class="step">
+                <div class="step-title">Включите «Allow User Scripts»</div>
+                <p>Активируйте переключатель и подтвердите предупреждение Chrome</p>
+            </div>
+        </div>
+    </div>
+
+    <h3>Шаг 1: Вставьте скрипт в Tampermonkey</h3>
+    <div class="steps">
+        <div class="step">
+            <div class="step-title">Откройте Tampermonkey → Создать новый скрипт</div>
+            <p>Или отредактируйте существующий</p>
+        </div>
+        <div class="step">
+            <div class="step-title">Скопируйте шаблон скрипта</div>
+            <p>Используйте готовый шаблон для Quiz или Categorization</p>
+        </div>
+        <div class="step">
+            <div class="step-title">Замените массив <code>questions</code></div>
+            <p>Вставьте сгенерированный ИИ контент вместо примера</p>
+        </div>
+        <div class="step">
+            <div class="step-title">Измените настройки</div>
+            <p>Обновите <code>LESSON_TITLE</code> и <code>STORAGE_KEY</code> (уникальный для каждого урока)</p>
+        </div>
+    </div>
+
+    <h3>Шаг 2: Запустите</h3>
+    <div class="steps">
+        <div class="step">
+            <div class="step-title">Обновите страницу уровня (<kbd class="kbd">F5</kbd>)</div>
+            <p>Скрипт загрузится автоматически — в правом верхнем углу появится цветная панель</p>
+        </div>
+        <div class="step">
+            <div class="step-title">Нажмите кнопку на панели</div>
+            <p>«Заполнить задание» — скрипт заполнит текущий вопрос, сохранит и покажет результат</p>
+        </div>
+    </div>
+
+    <h3>Кнопки панели управления</h3>
+    <div class="table-container">
+        <table>
+            <thead><tr><th>Кнопка</th><th>Действие</th></tr></thead>
+            <tbody>
+                <tr><td><strong>📝 Заполнить задание</strong></td><td>Заполняет текущий вопрос: ставит название, вписывает текст и ответы, сохраняет</td></tr>
+                <tr><td><strong>⬅️ Назад / Вперёд ➡️</strong></td><td>Переключение между вопросами для просмотра</td></tr>
+                <tr><td><strong>💾 Сохранить форму</strong></td><td>Принудительное сохранение вкладки Math</td></tr>
+            </tbody>
+        </table>
+    </div>
+</section>
+
+<!-- Section 7: Checklist -->
+<section class="section" id="checklist">
+    <div class="section-header">
+        <span class="section-number">07</span>
+        <h2>Чек-лист</h2>
+    </div>
+    <p>Используйте этот чек-лист, чтобы ничего не пропустить:</p>
+    <div class="card">
+        <div class="card-header">
+            <span class="card-icon">✅</span>
+            <span class="card-title">Перед запуском</span>
+        </div>
+        <ul class="checklist">
+            <li><div class="checkbox" onclick="toggleCheck(this)"></div><span>Язык платформы LMS переключён на <strong>English</strong></span></li>
+            <li><div class="checkbox" onclick="toggleCheck(this)"></div><span>В Chrome разрешены User Scripts для Tampermonkey</span></li>
+            <li><div class="checkbox" onclick="toggleCheck(this)"></div><span>Контент сгенерирован через ИИ в правильном формате</span></li>
+            <li><div class="checkbox" onclick="toggleCheck(this)"></div><span>Код проверен на синтаксические ошибки</span></li>
+            <li><div class="checkbox" onclick="toggleCheck(this)"></div><span>Массив <code>questions</code> вставлен в скрипт Tampermonkey</span></li>
+            <li><div class="checkbox" onclick="toggleCheck(this)"></div><span><code>LESSON_TITLE</code> и <code>STORAGE_KEY</code> обновлены</span></li>
+            <li><div class="checkbox" onclick="toggleCheck(this)"></div><span>В LMS создан уровень с типом «Математика»</span></li>
+            <li><div class="checkbox" onclick="toggleCheck(this)"></div><span>На вкладке Math создан хотя бы один пустой вопрос</span></li>
+            <li><div class="checkbox" onclick="toggleCheck(this)"></div><span>Tampermonkey включён, скрипт активен</span></li>
+            <li><div class="checkbox" onclick="toggleCheck(this)"></div><span>Страница обновлена (<kbd class="kbd">F5</kbd>) — панель управления видна</span></li>
+        </ul>
+    </div>
+</section>
+
+<!-- Section 8: FAQ -->
+<section class="section" id="faq">
+    <div class="section-header">
+        <span class="section-number">08</span>
+        <h2>FAQ и решение проблем</h2>
+    </div>
+    <div class="accordion">
+        <div class="accordion-item">
+            <div class="accordion-header" onclick="toggleAccordion(this)">
+                <span class="accordion-title"><span>❓</span> Tampermonkey не запускает скрипт / панель не появляется</span>
+                <span class="accordion-icon">▼</span>
+            </div>
+            <div class="accordion-content"><div class="accordion-body">
+                <p><strong>Причина:</strong> В Chrome не разрешены User Scripts для Tampermonkey.</p>
+                <p><strong>Решение:</strong> ПКМ на иконку Tampermonkey → <strong>Manage extension</strong> → включите <strong>«Allow User Scripts»</strong>. Подтвердите предупреждение. Обновите страницу.</p>
+            </div></div>
+        </div>
+        <div class="accordion-item">
+            <div class="accordion-header" onclick="toggleAccordion(this)">
+                <span class="accordion-title"><span>❓</span> Скрипт не находит кнопки (Save, Title и т.д.)</span>
+                <span class="accordion-icon">▼</span>
+            </div>
+            <div class="accordion-content"><div class="accordion-body">
+                <p><strong>Причина:</strong> Платформа LMS работает не на английском языке.</p>
+                <p><strong>Решение:</strong> Переключите язык LMS на <strong>English</strong>. Русская и английская версии — это разные страницы.</p>
+            </div></div>
+        </div>
+        <div class="accordion-item">
+            <div class="accordion-header" onclick="toggleAccordion(this)">
+                <span class="accordion-title"><span>❓</span> Панель не появилась на странице</span>
+                <span class="accordion-icon">▼</span>
+            </div>
+            <div class="accordion-content"><div class="accordion-body">
+                <p><strong>Причина:</strong> Скрипт не активен или URL не совпадает с <code>@match</code>.</p>
+                <p><strong>Решение:</strong> Проверьте, что скрипт включён (зелёная иконка) и что вы на <code>https://lms.alg.academy/level/*</code>.</p>
+            </div></div>
+        </div>
+        <div class="accordion-item">
+            <div class="accordion-header" onclick="toggleAccordion(this)">
+                <span class="accordion-title"><span>❓</span> Кнопка Save не найдена</span>
+                <span class="accordion-icon">▼</span>
+            </div>
+            <div class="accordion-content"><div class="accordion-body">
+                <p><strong>Причина:</strong> На вкладке Math нет блоков механики.</p>
+                <p><strong>Решение:</strong> Создайте хотя бы один пустой вопрос вручную, затем обновите страницу.</p>
+            </div></div>
+        </div>
+        <div class="accordion-item">
+            <div class="accordion-header" onclick="toggleAccordion(this)">
+                <span class="accordion-title"><span>❓</span> Прогресс потерялся после перезагрузки</span>
+                <span class="accordion-icon">▼</span>
+            </div>
+            <div class="accordion-content"><div class="accordion-body">
+                <p><strong>Причина:</strong> Очищен localStorage или другой браузер.</p>
+                <p><strong>Решение:</strong> Нажмите «Начать заново» и пройдите процесс с первого вопроса.</p>
+            </div></div>
+        </div>
+        <div class="accordion-item">
+            <div class="accordion-header" onclick="toggleAccordion(this)">
+                <span class="accordion-title"><span>❓</span> Ответы не отмечаются как правильные</span>
+                <span class="accordion-icon">▼</span>
+            </div>
+            <div class="accordion-content"><div class="accordion-body">
+                <p><strong>Причина:</strong> Формат <code>answers</code> содержит ошибки.</p>
+                <p><strong>Решение:</strong> Проверьте, что у каждого ответа есть <code>correct</code> с булевым значением. Вставьте код в консоль (<kbd class="kbd">F12</kbd>) для проверки.</p>
+            </div></div>
+        </div>
+        <div class="accordion-item">
+            <div class="accordion-header" onclick="toggleAccordion(this)">
+                <span class="accordion-title"><span>❓</span> Чекбоксы категорий не отмечаются</span>
+                <span class="accordion-icon">▼</span>
+            </div>
+            <div class="accordion-content"><div class="accordion-body">
+                <p><strong>Причина:</strong> Названия в <code>items[].categories</code> не совпадают с <code>categories[].name</code>.</p>
+                <p><strong>Решение:</strong> Строки должны совпадать <strong>точно</strong>, включая эмодзи, пробелы и регистр.</p>
+            </div></div>
+        </div>
+        <div class="accordion-item">
+            <div class="accordion-header" onclick="toggleAccordion(this)">
+                <span class="accordion-title"><span>❓</span> Copy Level не работает</span>
+                <span class="accordion-icon">▼</span>
+            </div>
+            <div class="accordion-content"><div class="accordion-body">
+                <p><strong>Причина:</strong> Кнопка «Copy level» не видна.</p>
+                <p><strong>Решение:</strong> Прокрутите страницу вверх. Убедитесь, что задание сохранено.</p>
+            </div></div>
+        </div>
+    </div>
+</section>
+
+
+
+            
+            
+            <div class="page-nav">
+                
+                <a href="part2.html">&#8592; Задания</a>
+                
+
+                
+                <a href="part4.html">Новые скрипты &#8594;</a>
+                
+            </div>
+            
+            
+        </main>
+    </div>
+
+    <script src="static/js/main.js"></script>
+</body>
+</html>

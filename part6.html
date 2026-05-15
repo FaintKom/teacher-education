@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Математика для слайдов — Учебник для методиста</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;500;600;700&family=Source+Sans+3:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="static/css/style.css">
+</head>
+<body data-part="6">
+
+    <!-- Header -->
+    <header class="header">
+        <div class="header-content">
+            <div class="header-left">
+                <button class="menu-toggle" id="menuToggle">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+                </button>
+                <a href="index.html" class="logo" style="text-decoration:none">AI Toolkit</a>
+            </div>
+
+            <div class="header-center">
+                
+                <a href="part1.html" class="part-tab ">
+                    🧭 Стратегия
+                </a>
+                
+                <a href="part2.html" class="part-tab ">
+                    📝 Задания
+                </a>
+                
+                <a href="part3.html" class="part-tab ">
+                    ⚡ Скрипты
+                </a>
+                
+                <a href="part4.html" class="part-tab ">
+                    🔧 Новые скрипты
+                </a>
+                
+                <a href="part5.html" class="part-tab ">
+                    🎨 Презентации
+                </a>
+                
+                <a href="part6.html" class="part-tab active">
+                    🧮 Математика
+                </a>
+                
+            </div>
+
+            <div class="header-right">
+                
+<div class="nav-dots">
+    <div class="nav-dot active"></div>
+    <div class="nav-dot"></div>
+    <div class="nav-dot"></div>
+    <div class="nav-dot"></div>
+    <div class="nav-dot"></div>
+    <div class="nav-dot"></div>
+</div>
+
+                <div class="theme-toggle">
+                    <button class="theme-btn" data-theme="light">☀️</button>
+                    <button class="theme-btn" data-theme="dark">🌙</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Sidebar overlay (mobile) -->
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <div class="main-container">
+        <!-- Sidebar -->
+        <nav class="sidebar" id="sidebar">
+            
+<div class="sidebar-section">
+    <div class="sidebar-title">Математика</div>
+    <a href="#intro" class="nav-link">
+        <span class="step-num">1</span> Зачем это нужно
+    </a>
+    <a href="#install" class="nav-link">
+        <span class="step-num">2</span> Установка
+    </a>
+    <a href="#tools" class="nav-link">
+        <span class="step-num">3</span> Инструменты
+    </a>
+    <a href="#settings" class="nav-link">
+        <span class="step-num">4</span> Настройки
+    </a>
+    <a href="#workflow" class="nav-link">
+        <span class="step-num">5</span> Как работать
+    </a>
+    <a href="#faq" class="nav-link">
+        <span class="step-num">6</span> FAQ
+    </a>
+</div>
+
+        </nav>
+
+        <!-- Content -->
+        <main class="content">
+            
+
+<!-- Hero -->
+<div class="hero">
+    <span class="hero-emoji">🧮</span>
+    <div class="hero-text">
+        <h1>Математика для Google Slides</h1>
+        <p>Генератор примеров, числовых прямых и таблиц умножения прямо в презентации</p>
+    </div>
+</div>
+
+<!-- Section 1: Why -->
+<section class="section" id="intro">
+    <div class="section-header">
+        <span class="section-number">01</span>
+        <h2>Зачем это нужно</h2>
+    </div>
+
+    <div class="key-thought">
+        <strong>Проблема:</strong> Чтобы вставить в слайд один пример «в столбик», нужно вручную создать десятки текстовых блоков, выровнять каждую цифру по клеткам и повторить это для каждого слайда. На один урок уходят часы.
+    </div>
+
+    <p>Этот инструмент решает проблему: вы вводите числа, нажимаете кнопку — и готовая картинка с ровными клетками, красивым шрифтом и пошаговой анимацией появляется в вашем слайде за секунды.</p>
+
+    <div class="card">
+        <div class="card-header">
+            <span class="card-icon">✅</span>
+            <span class="card-title">Что умеет инструмент</span>
+        </div>
+        <div class="steps">
+            <div class="step">
+                <div class="step-title">Примеры и выражения</div>
+                <p>Любые числовые выражения: <code>125 + 378 = 503</code>, порядок действий с цветовой нумерацией, пропуски для учеников</p>
+            </div>
+            <div class="step">
+                <div class="step-title">Сложение и вычитание в столбик</div>
+                <p>Автоматический перенос (carry), пошаговое решение на отдельных слайдах</p>
+            </div>
+            <div class="step">
+                <div class="step-title">Умножение в столбик</div>
+                <p>Многозначное умножение с промежуточными результатами</p>
+            </div>
+            <div class="step">
+                <div class="step-title">Деление уголком</div>
+                <p>Классический формат с остатком, пошаговый разбор</p>
+            </div>
+            <div class="step">
+                <div class="step-title">Числовая прямая</div>
+                <p>С отмеченными точками и дугами-прыжками (удобно для объяснения сложения на прямой)</p>
+            </div>
+            <div class="step">
+                <div class="step-title">Таблица умножения</div>
+                <p>Полная, пустая или с частичными пропусками для тренировки</p>
+            </div>
+            <div class="step">
+                <div class="step-title">Рабочие листы</div>
+                <p>Автогенерация набора примеров (сложение, вычитание, умножение, деление) с ответами или без</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="info-box tip">
+        <span class="info-box-icon">🎯</span>
+        <div class="info-box-content">
+            <p><strong>Главное преимущество:</strong> Пошаговый режим — каждый шаг решения на отдельном слайде. Идеально для показа на уроке: «Сначала складываем единицы... потом десятки...»</p>
+        </div>
+    </div>
+</section>
+
+<!-- Section 2: Install -->
+<section class="section" id="install">
+    <div class="section-header">
+        <span class="section-number">02</span>
+        <h2>Установка</h2>
+    </div>
+
+    <p>Инструмент уже установлен в рабочей презентации. Откройте её и начните работать:</p>
+
+    <div class="card">
+        <div class="card-header">
+            <span class="card-icon">🔗</span>
+            <span class="card-title">Открыть презентацию</span>
+        </div>
+        <p style="margin-top: 0.5rem;">
+            <a href="https://docs.google.com/presentation/d/1BzV3Ye6NCpADBpzK8-17QMpPiyeiY3LtMeQix2X1Pug/edit" target="_blank" style="font-size: 1.1rem; font-weight: 600; color: var(--accent);">
+                Открыть Google Slides с инструментом
+            </a>
+        </p>
+    </div>
+
+    <div class="card">
+        <div class="card-header">
+            <span class="card-icon">📋</span>
+            <span class="card-title">Как открыть панель</span>
+        </div>
+        <div class="steps">
+            <div class="step">
+                <div class="step-title">Откройте презентацию по ссылке выше</div>
+                <p>Она откроется в Google Slides</p>
+            </div>
+            <div class="step">
+                <div class="step-title">Меню: Расширения → Math Teacher Tools → Открыть панель инструментов</div>
+                <p>Справа появится боковая панель с инструментами</p>
+            </div>
+            <div class="step">
+                <div class="step-title">Выберите инструмент в верхней панели</div>
+                <p>Четыре вкладки: Примеры, Прямая, Таблица, Листы</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="info-box info">
+        <span class="info-box-icon">💡</span>
+        <div class="info-box-content">
+            <p>При первом запуске Google попросит разрешение на работу скрипта. Нажмите «Разрешить» — это стандартная процедура для всех дополнений Google Slides.</p>
+        </div>
+    </div>
+</section>
+
+<!-- Section 3: Tools -->
+<section class="section" id="tools">
+    <div class="section-header">
+        <span class="section-number">03</span>
+        <h2>Инструменты</h2>
+    </div>
+
+    <p>В панели четыре вкладки. Каждый инструмент показывает предпросмотр — вы видите результат до вставки в слайд.</p>
+
+    <!-- Tool: Examples -->
+    <div class="card">
+        <div class="card-header">
+            <span class="card-icon">📝</span>
+            <span class="card-title">Примеры</span>
+        </div>
+        <p>Основной инструмент. Выберите режим:</p>
+        <div class="table-container" style="margin: 0.5rem 0 0; border: none; box-shadow: none;">
+            <table>
+                <thead>
+                    <tr><th>Режим</th><th>Что делает</th><th>Что вводить</th></tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Выражение</strong></td>
+                        <td>Любое математическое выражение</td>
+                        <td>Текст, например: <code>25 + 17 = 42</code></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Столбик +/−</strong></td>
+                        <td>Сложение или вычитание в столбик</td>
+                        <td>Два числа</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Столбик ×</strong></td>
+                        <td>Умножение в столбик</td>
+                        <td>Множимое и множитель</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Деление</strong></td>
+                        <td>Деление уголком с остатком</td>
+                        <td>Делимое и делитель</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Разряды</strong></td>
+                        <td>Разложение числа по разрядам</td>
+                        <td>Одно число</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="info-box tip" style="margin-top: 1rem;">
+            <span class="info-box-icon">💡</span>
+            <div class="info-box-content">
+                <p><strong>Пошаговый режим:</strong> Включите галочку «Пошагово» — инструмент создаст серию слайдов, где каждый шаг решения появляется по очереди. Кнопка «Вставить» покажет количество слайдов.</p>
+            </div>
+        </div>
+
+        <div class="info-box info" style="margin-top: 0.5rem;">
+            <span class="info-box-icon">🎨</span>
+            <div class="info-box-content">
+                <p><strong>Порядок действий:</strong> В режиме «Выражение» можно включить показ порядка действий — каждое действие получит цветной номер и промежуточный результат.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Tool: Number Line -->
+    <div class="card">
+        <div class="card-header">
+            <span class="card-icon">📏</span>
+            <span class="card-title">Числовая прямая</span>
+        </div>
+        <p>Создаёт числовую прямую с отметками и дугами-прыжками.</p>
+        <div class="table-container" style="margin: 0.5rem 0 0; border: none; box-shadow: none;">
+            <table>
+                <thead>
+                    <tr><th>Поле</th><th>Что вводить</th><th>Пример</th></tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>От / До / Шаг</strong></td>
+                        <td>Диапазон и интервал</td>
+                        <td>0, 10, 1</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Точки</strong></td>
+                        <td>Числа через запятую</td>
+                        <td><code>3, 7</code></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Прыжки</strong></td>
+                        <td>Дуги в формате «от→до»</td>
+                        <td><code>0→3, 3→7</code></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- Tool: Multiplication Table -->
+    <div class="card">
+        <div class="card-header">
+            <span class="card-icon">🔢</span>
+            <span class="card-title">Таблица умножения</span>
+        </div>
+        <p>Генерирует таблицу умножения в трёх вариантах:</p>
+        <div class="steps">
+            <div class="step">
+                <div class="step-title">Полная (с ответами)</div>
+                <p>Готовая таблица для справки или наглядности</p>
+            </div>
+            <div class="step">
+                <div class="step-title">Пустая (без ответов)</div>
+                <p>Для заполнения учениками</p>
+            </div>
+            <div class="step">
+                <div class="step-title">Частичная (случайные пропуски)</div>
+                <p>Часть ответов видна, часть нужно вписать — для тренировки</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Tool: Worksheets -->
+    <div class="card">
+        <div class="card-header">
+            <span class="card-icon">📄</span>
+            <span class="card-title">Рабочие листы</span>
+        </div>
+        <p>Автоматически генерирует набор примеров для самостоятельной работы.</p>
+        <div class="table-container" style="margin: 0.5rem 0 0; border: none; box-shadow: none;">
+            <table>
+                <thead>
+                    <tr><th>Настройка</th><th>Варианты</th></tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Тип</strong></td>
+                        <td>Сложение, вычитание, умножение, деление или всё вместе</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Диапазон чисел</strong></td>
+                        <td>От 1 до 100 (настраивается)</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Количество</strong></td>
+                        <td>От 1 до 100 примеров</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Формат</strong></td>
+                        <td>Столбик (в одну колонку) или сетка (в две колонки)</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Ответы</strong></td>
+                        <td>С ответами (для проверки) или без (для учеников)</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</section>
+
+<!-- Section 4: Settings -->
+<section class="section" id="settings">
+    <div class="section-header">
+        <span class="section-number">04</span>
+        <h2>Настройки</h2>
+    </div>
+
+    <p>Внизу панели есть блок «Настройки» (нажмите на него, чтобы развернуть). Эти настройки действуют на все инструменты.</p>
+
+    <div class="table-container">
+        <table>
+            <thead>
+                <tr><th>Настройка</th><th>Что делает</th><th>По умолчанию</th></tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>Шрифт</strong></td>
+                    <td>Прописи (рукописный) или Montserrat (печатный)</td>
+                    <td>Прописи</td>
+                </tr>
+                <tr>
+                    <td><strong>Размер</strong></td>
+                    <td>Размер цифр (ползунок)</td>
+                    <td>44px</td>
+                </tr>
+                <tr>
+                    <td><strong>Клетка</strong></td>
+                    <td>Размер клетки сетки</td>
+                    <td>50px</td>
+                </tr>
+                <tr>
+                    <td><strong>Буквы</strong></td>
+                    <td>Ширина букв (для текста в выражениях)</td>
+                    <td>1.0</td>
+                </tr>
+                <tr>
+                    <td><strong>Клетка (галочка)</strong></td>
+                    <td>Показать/скрыть сетку клеток</td>
+                    <td>Включена</td>
+                </tr>
+                <tr>
+                    <td><strong>Цвет</strong></td>
+                    <td>Цвет цифр и текста</td>
+                    <td>Тёмно-синий</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</section>
+
+<!-- Section 5: Workflow -->
+<section class="section" id="workflow">
+    <div class="section-header">
+        <span class="section-number">05</span>
+        <h2>Как работать</h2>
+    </div>
+
+    <div class="card">
+        <div class="card-header">
+            <span class="card-icon">🚀</span>
+            <span class="card-title">Пример: вставить сложение в столбик</span>
+        </div>
+        <div class="steps">
+            <div class="step">
+                <div class="step-title">Откройте панель: Расширения → Math Teacher Tools</div>
+                <p>Справа появится панель инструментов</p>
+            </div>
+            <div class="step">
+                <div class="step-title">Вкладка «Примеры» → режим «Столбик +/−»</div>
+                <p>Выберите нужный режим</p>
+            </div>
+            <div class="step">
+                <div class="step-title">Введите числа: 356 и 478</div>
+                <p>В предпросмотре сразу увидите результат</p>
+            </div>
+            <div class="step">
+                <div class="step-title">Включите «Пошагово» (если нужна анимация)</div>
+                <p>Кнопка покажет: «Вставить пошагово (5 слайдов)»</p>
+            </div>
+            <div class="step">
+                <div class="step-title">Нажмите «Вставить в слайд»</div>
+                <p>Картинка (или серия слайдов) появится в презентации</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-header">
+            <span class="card-icon">💡</span>
+            <span class="card-title">Советы</span>
+        </div>
+        <div class="steps">
+            <div class="step">
+                <div class="step-title">Используйте пошаговый режим для объяснений</div>
+                <p>Каждый шаг на отдельном слайде — переключайте при показе как анимацию</p>
+            </div>
+            <div class="step">
+                <div class="step-title">Генерируйте рабочие листы для самостоятельной работы</div>
+                <p>20-30 примеров за один клик — без ответов для учеников, с ответами для себя</p>
+            </div>
+            <div class="step">
+                <div class="step-title">Числовая прямая + прыжки — для визуализации сложения</div>
+                <p>Покажите, как «прыгнуть» от 3 на 5 шагов вперёд, чтобы получить 8</p>
+            </div>
+            <div class="step">
+                <div class="step-title">Порядок действий — для сложных выражений</div>
+                <p>Каждое действие получает цветной номер: ученики видят, что вычислять первым</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Section 6: FAQ -->
+<section class="section" id="faq">
+    <div class="section-header">
+        <span class="section-number">06</span>
+        <h2>FAQ</h2>
+    </div>
+
+    <div class="accordion">
+        <div class="accordion-item">
+            <div class="accordion-header" onclick="toggleAccordion(this)">
+                <span class="accordion-title">
+                    <span>❓</span>
+                    Панель не появляется после нажатия «Открыть панель инструментов»
+                </span>
+                <span class="accordion-icon">▼</span>
+            </div>
+            <div class="accordion-content">
+                <div class="accordion-body">
+                    <p>Google Slides иногда блокирует сайдбар. Попробуйте:</p>
+                    <ul>
+                        <li>Обновить страницу (F5)</li>
+                        <li>Проверить, что всплывающие окна разрешены для docs.google.com</li>
+                        <li>Попробовать вариант «Открыть в окне» — он откроет панель в отдельном модальном окне</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        <div class="accordion-item">
+            <div class="accordion-header" onclick="toggleAccordion(this)">
+                <span class="accordion-title">
+                    <span>❓</span>
+                    Картинка вставляется слишком маленькой / большой
+                </span>
+                <span class="accordion-icon">▼</span>
+            </div>
+            <div class="accordion-content">
+                <div class="accordion-body">
+                    <p>Откройте «Настройки» и измените:</p>
+                    <ul>
+                        <li><strong>Размер</strong> — увеличьте или уменьшите размер цифр</li>
+                        <li><strong>Клетка</strong> — увеличьте размер клетки для более крупной картинки</li>
+                    </ul>
+                    <p>После изменения предпросмотр обновится мгновенно — подберите нужный размер до вставки.</p>
+                </div>
+            </div>
+        </div>
+        <div class="accordion-item">
+            <div class="accordion-header" onclick="toggleAccordion(this)">
+                <span class="accordion-title">
+                    <span>❓</span>
+                    Google просит разрешение при первом запуске — это безопасно?
+                </span>
+                <span class="accordion-icon">▼</span>
+            </div>
+            <div class="accordion-content">
+                <div class="accordion-body">
+                    <p>Да. Это стандартная процедура для всех дополнений Google Slides. Скрипт запрашивает доступ только к текущей презентации, чтобы вставлять в неё картинки.</p>
+                </div>
+            </div>
+        </div>
+        <div class="accordion-item">
+            <div class="accordion-header" onclick="toggleAccordion(this)">
+                <span class="accordion-title">
+                    <span>❓</span>
+                    Можно ли использовать инструмент в другой презентации?
+                </span>
+                <span class="accordion-icon">▼</span>
+            </div>
+            <div class="accordion-content">
+                <div class="accordion-body">
+                    <p>Инструмент привязан к конкретной презентации. Чтобы использовать в другой — скопируйте презентацию (Файл → Создать копию) и работайте в копии.</p>
+                </div>
+            </div>
+        </div>
+        <div class="accordion-item">
+            <div class="accordion-header" onclick="toggleAccordion(this)">
+                <span class="accordion-title">
+                    <span>❓</span>
+                    Как использовать специальные символы в выражениях?
+                </span>
+                <span class="accordion-icon">▼</span>
+            </div>
+            <div class="accordion-content">
+                <div class="accordion-body">
+                    <p>Под полем ввода есть панель символов: <code>+ − × ÷ = ≠ &lt; &gt; ≤ ≥ ² ³ √ ° %</code> и другие. Нажмите на символ — он вставится в выражение. Символ <code>☐</code> создаёт пустое поле для ответа ученика.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+
+            
+            
+            <div class="page-nav">
+                
+                <a href="part5.html">&#8592; Презентации</a>
+                
+
+                
+                <a href="index.html">Оглавление &#8594;</a>
+                
+            </div>
+            
+            
+        </main>
+    </div>
+
+    <script src="static/js/main.js"></script>
+</body>
+</html>

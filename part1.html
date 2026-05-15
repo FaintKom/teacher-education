@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Стратегия работы с ИИ — Учебник для методиста</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;500;600;700&family=Source+Sans+3:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="static/css/style.css">
+</head>
+<body data-part="1">
+
+    <!-- Header -->
+    <header class="header">
+        <div class="header-content">
+            <div class="header-left">
+                <button class="menu-toggle" id="menuToggle">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+                </button>
+                <a href="index.html" class="logo" style="text-decoration:none">AI Toolkit</a>
+            </div>
+
+            <div class="header-center">
+                
+                <a href="part1.html" class="part-tab active">
+                    🧭 Стратегия
+                </a>
+                
+                <a href="part2.html" class="part-tab ">
+                    📝 Задания
+                </a>
+                
+                <a href="part3.html" class="part-tab ">
+                    ⚡ Скрипты
+                </a>
+                
+                <a href="part4.html" class="part-tab ">
+                    🔧 Новые скрипты
+                </a>
+                
+                <a href="part5.html" class="part-tab ">
+                    🎨 Презентации
+                </a>
+                
+                <a href="part6.html" class="part-tab ">
+                    🧮 Математика
+                </a>
+                
+            </div>
+
+            <div class="header-right">
+                
+<div class="nav-dots">
+    <div class="nav-dot active"></div>
+    <div class="nav-dot"></div>
+    <div class="nav-dot"></div>
+    <div class="nav-dot"></div>
+    <div class="nav-dot"></div>
+    <div class="nav-dot"></div>
+</div>
+
+                <div class="theme-toggle">
+                    <button class="theme-btn" data-theme="light">☀️</button>
+                    <button class="theme-btn" data-theme="dark">🌙</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Sidebar overlay (mobile) -->
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <div class="main-container">
+        <!-- Sidebar -->
+        <nav class="sidebar" id="sidebar">
+            
+<div class="sidebar-section">
+    <div class="sidebar-title">Стратегия</div>
+    <a href="#intro" class="nav-link">
+        <span class="step-num">0</span> Введение
+    </a>
+    <a href="#block0" class="nav-link">
+        <span class="step-num">1</span> Контекст
+    </a>
+    <a href="#block1" class="nav-link">
+        <span class="step-num">2</span> Анализ
+    </a>
+    <a href="#block2" class="nav-link">
+        <span class="step-num">3</span> Лаборатория
+    </a>
+    <a href="#block3" class="nav-link">
+        <span class="step-num">4</span> Драфт
+    </a>
+    <a href="#block4" class="nav-link">
+        <span class="step-num">5</span> Производство
+    </a>
+</div>
+
+        </nav>
+
+        <!-- Content -->
+        <main class="content">
+            
+
+<!-- Hero -->
+<section id="intro" class="section">
+    <div class="hero">
+        <div class="hero-emoji">🧭</div>
+        <div class="hero-text">
+            <h1>ИИ как второй пилот</h1>
+            <p>Методический гид по стратегии взаимодействия с ИИ</p>
+        </div>
+    </div>
+
+    <p>Принципы, описанные здесь (Контекст → Задача → Критика), работают не только для уроков, но и для <strong>написания писем, ТЗ, отчётов и стратегического планирования</strong>.</p>
+
+    <div class="key-thought">
+        <strong>Главный принцип:</strong> «ИИ — это мощный двигатель, но руль находится в руках человека. Мы не отдаём ИИ проектирование, мы делегируем ему производство вариантов. Вы — Архитектор, ИИ — Стажер-строитель».
+    </div>
+
+    <p style="font-size: 0.9rem; opacity: 0.8;">
+        <em>*Этот гид — ваша база. Любой промпт здесь можно и нужно адаптировать под ваши конкретные задачи. Не бойтесь менять условия!</em>
+    </p>
+</section>
+
+<!-- БЛОК 0: Подготовка -->
+<section id="block0" class="section">
+    <div class="section-header">
+        <span class="section-number">0</span>
+        <h2>Подготовка (Context Loading)</h2>
+    </div>
+
+    <p>Фундамент работы. Прежде чем ставить задачи, мы настраиваем ИИ на стиль компании. Используем технику <strong>One-Shot Learning</strong> (обучение на примере).</p>
+
+    <table class="matrix-table">
+        <thead>
+            <tr><th>👤 Человек (Архитектор)</th><th>🤖 ИИ (Ассистент)</th></tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>Выбирает эталон. Выбор референса — это стратегическое решение.</td>
+                <td>Анализирует паттерны, структуру и Tone of Voice из файла.</td>
+            </tr>
+            <tr>
+                <td>Устанавливает правила и роль.</td>
+                <td>Фиксирует настройки и подтверждает готовность.</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <div class="code-block">
+        <div class="code-header">
+            <span class="code-label">ПРОМПТ №0: ЗАГРУЗКА КОНТЕКСТА</span>
+            <button class="copy-btn" onclick="copyCode('p1-prompt0', this)">📋 Копировать</button>
+        </div>
+        <div class="code-content">
+            <pre id="p1-prompt0">Ты — методист нашей образовательной команды. Мы работаем над курсом [НАЗВАНИЕ КУРСА].
+Перед тем как мы начнём создавать новые уроки, я хочу загрузить в тебя контекст и стиль нашего продукта.
+
+Вот пример готового урока из этого модуля (наш Эталон):
+[ВСТАВИТЬ ТЕКСТ ПРИМЕРА УРОКА ИЛИ ПРИКРЕПИТЬ ФАЙЛ]
+
+Твоя задача сейчас:
+1. Проанализируй этот пример: выдели структуру (чередование теории и практики), стиль общения, типы заданий и сложность.
+2. Зафиксируй это как "Золотой стандарт" для всех следующих задач в этом чате.
+3. Не генерируй ничего нового. Просто подтверди, что ты понял стиль.
+
+Жду твой анализ.</pre>
+        </div>
+    </div>
+</section>
+
+<!-- БЛОК 1: Планирование -->
+<section id="block1" class="section">
+    <div class="section-header">
+        <span class="section-number">1</span>
+        <h2>Планирование и Анализ</h2>
+    </div>
+
+    <p>Генерация идей через критику. Техника <strong>«Методологический оппонент»</strong>: сначала ищем риски, потом решения.</p>
+
+    <table class="matrix-table">
+        <thead>
+            <tr><th>👤 Человек (Архитектор)</th><th>🤖 ИИ (Ассистент)</th></tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>Задаёт вектор (Тема + Возраст + Компетенции).</td>
+                <td>Проводит краш-тест (ищет слепые зоны).</td>
+            </tr>
+            <tr>
+                <td>Принимает решение и выбирает лучшую механику.</td>
+                <td>Генерирует гипотезы и варианты (Brainstorming).</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <div class="code-block">
+        <div class="code-header">
+            <span class="code-label">ПРОМПТ №1: АНАЛИЗ И ИДЕИ</span>
+            <button class="copy-btn" onclick="copyCode('p1-prompt1', this)">📋 Копировать</button>
+        </div>
+        <div class="code-content">
+            <pre id="p1-prompt1">Контекст принят. Теперь давай разработаем концепцию нового урока.
+
+Вводные данные:
+1. Название урока: [ВСТАВИТЬ НАЗВАНИЕ]
+2. Возраст учеников: [ВСТАВИТЬ ВОЗРАСТ]
+3. Образовательные результаты: [ВСТАВИТЬ КОМПЕТЕНЦИИ]
+
+Задание:
+1. Анализ трендов: Изучи мировой опыт и актуальные практики по этой теме. Как это преподают в лучших школах мира? Что сейчас в тренде?
+2. Критика: Сначала выступи как строгий критик. Напиши 3 главных риска для этой темы и возраста: где может быть скучно, слишком сложно или непонятно?
+3. Идеи: Предложи 3 разные концепции проведения этого урока, которые закрывают эти риски. (Например: через проблемный вопрос, симуляцию или творческий проект).
+
+Не пиши пока план, только анализ и идеи.</pre>
+        </div>
+    </div>
+</section>
+
+<!-- БЛОК 2: Лаборатория -->
+<section id="block2" class="section">
+    <div class="section-header">
+        <span class="section-number">2</span>
+        <h2>Лаборатория идей (Refining)</h2>
+    </div>
+
+    <p>Тонкая настройка. Превращаем сырую идею в методику через итерации. Человек управляет фокусом, ИИ исполняет правки.</p>
+
+    <div class="info-box info">
+        <span class="info-box-icon">💡</span>
+        <div class="info-box-content">
+            <p><strong>Важно:</strong> Первый ответ ИИ — это всегда черновик. Используйте уточняющие команды, чтобы докрутить идею до идеала. Например: «Сделай проще», «Добавь примеры», «Разбей на шаги».</p>
+        </div>
+    </div>
+</section>
+
+<!-- БЛОК 3: Драфт -->
+<section id="block3" class="section">
+    <div class="section-header">
+        <span class="section-number">3</span>
+        <h2>Создание драфта (Drafting)</h2>
+    </div>
+
+    <p>Сборка финального документа. Переход от идей к структуре. Мы требуем от ИИ модульности (такты).</p>
+
+    <table class="matrix-table">
+        <thead>
+            <tr><th>👤 Человек (Архитектор)</th><th>🤖 ИИ (Ассистент)</th></tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>Валидирует логику и модульность.</td>
+                <td>Оформляет документ в Markdown.</td>
+            </tr>
+            <tr>
+                <td>Принимает работу.</td>
+                <td>Детализирует инструкции и тайминги.</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <div class="code-block">
+        <div class="code-header">
+            <span class="code-label">ПРОМПТ №3: СБОРКА ДРАФТА</span>
+            <button class="copy-btn" onclick="copyCode('p1-prompt3', this)">📋 Копировать</button>
+        </div>
+        <div class="code-content">
+            <pre id="p1-prompt3">На основе утверждённой идеи составь финальный план-драфт урока.
+Оформи ответ строго по структуре ниже. Используй Markdown.
+
+СТРУКТУРА ДРАФТА:
+
+1. Название урока:
+(Финальное, продающее название)
+
+2. Цель урока:
+(Одним предложением через глагол)
+
+3. Задачи ученика:
+(Список из 3-4 пунктов от первого лица: "Я узнаю...", "Я создам...", "Я научусь...")
+
+4. Проблематизация (Вводная дискуссия):
+(Какой вопрос или парадокс мы обсуждаем в начале? Например: "Как нарисовать ветер, если он невидимый?")
+
+5. Сценарий урока (Модульная структура):
+Важно: Не пиши теорию сплошным текстом. Разбей урок на 2-3 логических такта (цикла "Теория + Практика").
+
+— Такт 1. [Название подтемы]
+* Теория (Тезисы): Что рассказывает учитель? Ключевые термины.
+* Практика (Задание): Что конкретно делают ученики? (механика, инструменты, индивидуально/группа).
+
+— Такт 2. [Название подтемы]
+* Теория (Тезисы): Усложнение материала / новая функция.
+* Практика (Задание): Развитие проекта или новый элемент.
+
+6. Итоговый результат (Артефакт):
+(Опиши, что именно получится у ученика в конце урока. Например: "Видеоролик с анимацией огня").</pre>
+        </div>
+    </div>
+</section>
+
+<!-- БЛОК 4: Производство -->
+<section id="block4" class="section">
+    <div class="section-header">
+        <span class="section-number">4</span>
+        <h2>Производство (Production)</h2>
+    </div>
+
+    <p><strong>Автоматизация рутины.</strong> Генерация контента по образцу. Методология «Клонирование стиля».</p>
+
+    <table class="matrix-table">
+        <thead>
+            <tr><th>👤 Человек (Архитектор)</th><th>🤖 ИИ (Ассистент)</th></tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>Предоставляет стандарт (загружает PDF/DOCX).</td>
+                <td>Копирует структуру и наполняет контентом.</td>
+            </tr>
+            <tr>
+                <td>Копирует и проверяет.</td>
+                <td>Считает тайминг и превращает сухие пункты в живую речь.</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <div class="code-block">
+        <div class="code-header">
+            <span class="code-label">ПРОМПТ №4: КЛОНИРОВАНИЕ МЕТОДИЧКИ</span>
+            <button class="copy-btn" onclick="copyCode('p1-prompt4', this)">📋 Копировать</button>
+        </div>
+        <div class="code-content">
+            <pre id="p1-prompt4">Ты — профессиональный методист и технический писатель.
+У нас есть утверждённый ДРАФТ нового урока (я пришлю текст ниже).
+Ориентируйся на ФАЙЛ-ЭТАЛОН (PDF/DOC), который я загрузил.
+
+ТВОЯ ЗАДАЧА:
+Написать полный текст методички для НОВОГО урока.
+Ты должен строго следовать структуре и стилю оформления из файла-ЭТАЛОНА.
+
+ИНСТРУКЦИЯ ПО ГЕНЕРАЦИИ:
+1. Структура и Рубрики:
+   - Просканируй эталон. Какие там есть заголовки? ("Введение", "Ход урока"?).
+   - Есть ли таблица с таймингом? Воспроизведи её структуру.
+   - Есть ли специальные блоки ("Teacher says", "Типичные ошибки")? Используй их.
+
+2. Наполнение контентом (из Драфта):
+   - Возьми тему, цели и сценарий из нашего ДРАФТА.
+   - Если в драфте написано кратко "Рассказать теорию", ты должен написать полную прямую речь учителя, сохраняя дружелюбный тон эталона.
+   - Инструкции к заданиям распиши по шагам (1, 2, 3...).
+
+3. Оформление (Markdown):
+   - Используй жирный шрифт, заголовки и списки.
+   - Используй эмодзи, чтобы выделить смысловые блоки, как в эталоне.
+
+4. Тайминг:
+   - Рассчитай время этапов так, чтобы общая сумма была ровно 90 минут.
+
+ВВОДНЫЕ ДАННЫЕ (ДРАФТ):
+[ВСТАВИТЬ СЮДА ТЕКСТ ДРАФТА ИЗ БЛОКА 3]
+
+Выведи полный текст методических указаний.</pre>
+        </div>
+    </div>
+</section>
+
+
+
+            
+            
+            <div class="page-nav">
+                
+                <a href="index.html">&#8592; Оглавление</a>
+                
+
+                
+                <a href="part2.html">Задания &#8594;</a>
+                
+            </div>
+            
+            
+        </main>
+    </div>
+
+    <script src="static/js/main.js"></script>
+</body>
+</html>

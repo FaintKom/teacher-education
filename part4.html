@@ -1,0 +1,1023 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Создание новых скриптов — Учебник для методиста</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;500;600;700&family=Source+Sans+3:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="static/css/style.css">
+</head>
+<body data-part="4">
+
+    <!-- Header -->
+    <header class="header">
+        <div class="header-content">
+            <div class="header-left">
+                <button class="menu-toggle" id="menuToggle">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+                </button>
+                <a href="index.html" class="logo" style="text-decoration:none">AI Toolkit</a>
+            </div>
+
+            <div class="header-center">
+                
+                <a href="part1.html" class="part-tab ">
+                    🧭 Стратегия
+                </a>
+                
+                <a href="part2.html" class="part-tab ">
+                    📝 Задания
+                </a>
+                
+                <a href="part3.html" class="part-tab ">
+                    ⚡ Скрипты
+                </a>
+                
+                <a href="part4.html" class="part-tab active">
+                    🔧 Новые скрипты
+                </a>
+                
+                <a href="part5.html" class="part-tab ">
+                    🎨 Презентации
+                </a>
+                
+                <a href="part6.html" class="part-tab ">
+                    🧮 Математика
+                </a>
+                
+            </div>
+
+            <div class="header-right">
+                
+<div class="nav-dots">
+    <div class="nav-dot active" title="Создать задание"></div>
+    <div class="nav-dot" title="DevTools"></div>
+    <div class="nav-dot" title="Скопировать HTML"></div>
+    <div class="nav-dot" title="Промпт для ИИ"></div>
+    <div class="nav-dot" title="Tampermonkey"></div>
+    <div class="nav-dot" title="Тестирование"></div>
+    <div class="nav-dot" title="Чек-лист"></div>
+    <div class="nav-dot" title="FAQ"></div>
+</div>
+
+                <div class="theme-toggle">
+                    <button class="theme-btn" data-theme="light">☀️</button>
+                    <button class="theme-btn" data-theme="dark">🌙</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Sidebar overlay (mobile) -->
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <div class="main-container">
+        <!-- Sidebar -->
+        <nav class="sidebar" id="sidebar">
+            
+<div class="sidebar-section">
+    <div class="sidebar-title">Новые скрипты</div>
+    <a href="#step-create" class="nav-link active"><span class="step-num">1</span> Создать задание</a>
+    <a href="#step-devtools" class="nav-link"><span class="step-num">2</span> Открыть DevTools</a>
+    <a href="#step-copy" class="nav-link"><span class="step-num">3</span> Скопировать HTML</a>
+    <a href="#step-prompt" class="nav-link"><span class="step-num">4</span> Промпт для ИИ</a>
+    <a href="#step-tampermonkey" class="nav-link"><span class="step-num">5</span> Вставить в Tampermonkey</a>
+    <a href="#step-test" class="nav-link"><span class="step-num">6</span> Тестирование</a>
+    <a href="#checklist" class="nav-link"><span class="step-num">7</span> Чек-лист</a>
+    <a href="#faq" class="nav-link"><span class="step-num">8</span> FAQ</a>
+</div>
+<div class="sidebar-section">
+    <div class="sidebar-title">Быстрые ссылки</div>
+    <a href="#main-prompt" class="nav-link"><span class="step-num">💬</span> Основной промпт</a>
+    <a href="#fix-prompt" class="nav-link"><span class="step-num">🔧</span> Промпт для исправления</a>
+    <a href="#template" class="nav-link"><span class="step-num">📄</span> Заготовка скрипта</a>
+</div>
+
+        </nav>
+
+        <!-- Content -->
+        <main class="content">
+            
+<div class="hero">
+    <span class="hero-emoji">🔧</span>
+    <div class="hero-text">
+        <h1>Как создать скрипт для нового типа задания</h1>
+        <p>Пошаговая инструкция — программирование не нужно, всё делает ИИ</p>
+    </div>
+</div>
+
+<!-- Intro -->
+<div class="card" style="margin-bottom: 2.5rem;">
+    <div class="card-header">
+        <span class="card-icon">💡</span>
+        <span class="card-title">Суть процесса</span>
+    </div>
+    <p style="color: var(--text-secondary);">У каждого типа задания в LMS своя форма с разными полями. Чтобы создать скрипт автозаполнения для нового типа, нужно:</p>
+    <div class="steps" style="margin-top: 1rem;">
+        <div class="step">
+            <div class="step-title">Открыть форму нужного типа в LMS</div>
+            <p style="color: var(--text-secondary)">Создать пустое задание, чтобы увидеть все поля</p>
+        </div>
+        <div class="step">
+            <div class="step-title">Скопировать HTML-код формы из DevTools</div>
+            <p style="color: var(--text-secondary)">DevTools — встроенный инструмент браузера, показывающий код страницы</p>
+        </div>
+        <div class="step">
+            <div class="step-title">Отправить HTML + свои данные ИИ</div>
+            <p style="color: var(--text-secondary)">ИИ напишет готовый скрипт, который заполняет именно эту форму</p>
+        </div>
+    </div>
+    <p style="color: var(--text-secondary); margin-top: 1rem;">Разберём весь процесс на примере типа задания <strong>Matching</strong> (сопоставление пар).</p>
+</div>
+
+
+<!-- Step 1 -->
+<section class="section" id="step-create">
+    <div class="section-header">
+        <span class="section-number">01</span>
+        <h2>Создайте пустое задание</h2>
+    </div>
+
+    <p>Прежде чем исследовать форму, нужно её открыть и развернуть все поля:</p>
+
+    <div class="card">
+        <div class="card-header">
+            <span class="card-icon">🏗️</span>
+            <span class="card-title">Подготовка формы</span>
+        </div>
+        <div class="steps">
+            <div class="step">
+                <div class="step-title">Создайте новый уровень</div>
+                <p style="color: var(--text-secondary)">Или откройте существующий в нужном курсе</p>
+            </div>
+            <div class="step">
+                <div class="step-title">General → тип: Математика (Math)</div>
+                <p style="color: var(--text-secondary)">На вкладке General установите тип задания</p>
+            </div>
+            <div class="step">
+                <div class="step-title">Вкладка Math → выберите тип механики</div>
+                <p style="color: var(--text-secondary)">В выпадающем списке выберите нужный тип (Matching, Sequencing, Fill in the blanks и т.д.)</p>
+            </div>
+            <div class="step">
+                <div class="step-title">Нажмите «Add pair» / «Add item»</div>
+                <p style="color: var(--text-secondary)">Чтобы на форме появились <strong>все поля</strong> — с кнопками, переключателями и полями ввода</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="info-box warning">
+        <span class="info-box-icon">⚠️</span>
+        <div class="info-box-content">
+            <div class="info-box-title">Зачем добавлять элемент?</div>
+            <p>Если не добавить хотя бы одну пару / один вопрос, часть полей формы будет скрыта. Нам нужно видеть <strong>все</strong> поля, чтобы ИИ мог написать код для каждого из них.</p>
+        </div>
+    </div>
+</section>
+
+
+<!-- Step 2 -->
+<section class="section" id="step-devtools">
+    <div class="section-header">
+        <span class="section-number">02</span>
+        <h2>Откройте DevTools</h2>
+    </div>
+
+    <p>DevTools — это встроенный инструмент браузера, который показывает «внутренности» любой страницы. Нам нужна только одна его функция — <strong>посмотреть код элементов формы</strong>.</p>
+
+    <h3>Как открыть</h3>
+
+    <div class="table-container">
+        <table>
+            <thead>
+                <tr>
+                    <th>Система</th>
+                    <th>Горячие клавиши</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Windows / Linux</td>
+                    <td><span class="kbd">F12</span> или <span class="kbd">Ctrl</span> + <span class="kbd">Shift</span> + <span class="kbd">I</span></td>
+                </tr>
+                <tr>
+                    <td>Mac</td>
+                    <td><span class="kbd">Cmd</span> + <span class="kbd">Option</span> + <span class="kbd">I</span></td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <p>Справа (или снизу) появится панель с кодом страницы.</p>
+
+    <h3>Как найти нужный элемент</h3>
+
+    <div class="card">
+        <div class="card-header">
+            <span class="card-icon">🔍</span>
+            <span class="card-title">Инструмент «Выбрать элемент»</span>
+        </div>
+        <div class="steps">
+            <div class="step">
+                <div class="step-title">Нажмите <span class="kbd">Ctrl</span> + <span class="kbd">Shift</span> + <span class="kbd">C</span></div>
+                <p style="color: var(--text-secondary)">Или кликните иконку со стрелкой на квадрате в левом верхнем углу DevTools</p>
+            </div>
+            <div class="step">
+                <div class="step-title">Наведите мышь на любое поле формы</div>
+                <p style="color: var(--text-secondary)">Оно подсветится синим — это значит, что DevTools его «видит»</p>
+            </div>
+            <div class="step">
+                <div class="step-title">Кликните на поле</div>
+                <p style="color: var(--text-secondary)">В панели DevTools подсветится соответствующий HTML-код</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="info-box tip">
+        <span class="info-box-icon">💡</span>
+        <div class="info-box-content">
+            <div class="info-box-title">Не пугайтесь кода</div>
+            <p>Вам не нужно его понимать. Задача — просто скопировать нужный блок и передать ИИ. Он сам разберётся.</p>
+        </div>
+    </div>
+</section>
+
+
+<!-- Step 3 -->
+<section class="section" id="step-copy">
+    <div class="section-header">
+        <span class="section-number">03</span>
+        <h2>Скопируйте HTML-код формы</h2>
+    </div>
+
+    <p>Теперь нужно скопировать код <strong>всей формы</strong> задания — чтобы передать его ИИ.</p>
+
+    <h3>Как найти блок формы</h3>
+
+    <div class="card">
+        <div class="card-header">
+            <span class="card-icon">📋</span>
+            <span class="card-title">Пошагово</span>
+        </div>
+        <div class="steps">
+            <div class="step">
+                <div class="step-title">Кликните на любое поле формы в режиме выбора</div>
+                <p style="color: var(--text-secondary)">В панели DevTools подсветится его код</p>
+            </div>
+            <div class="step">
+                <div class="step-title">Поднимайтесь вверх по дереву</div>
+                <p style="color: var(--text-secondary)">Кликайте на родительские элементы в DevTools, пока не найдёте блок, который содержит <strong>все поля формы</strong>. Обычно это элемент <code>&lt;div class="el-card__body"&gt;</code> или <code>&lt;form&gt;</code></p>
+            </div>
+            <div class="step">
+                <div class="step-title">Правый клик → Copy → Copy outerHTML</div>
+                <p style="color: var(--text-secondary)">Щёлкните правой кнопкой мыши на этом блоке в панели DevTools и выберите <strong>Copy → Copy outerHTML</strong></p>
+            </div>
+        </div>
+    </div>
+
+    <h3>Пример: что вы увидите для Matching</h3>
+
+    <p>Для типа Matching скопированный код будет содержать такие элементы:</p>
+
+    <div class="table-container">
+        <table>
+            <thead>
+                <tr>
+                    <th>Что видно на странице</th>
+                    <th>Что в коде</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Поле «Description of mechanics»</td>
+                    <td><code>&lt;textarea name="description"&gt;</code></td>
+                </tr>
+                <tr>
+                    <td>Переключатели Bold / Normal / Python</td>
+                    <td><code>&lt;div class="el-radio-group"&gt;</code></td>
+                </tr>
+                <tr>
+                    <td>Поле «Note»</td>
+                    <td><code>&lt;textarea name="note"&gt;</code></td>
+                </tr>
+                <tr>
+                    <td>Тип колонок (Images / Text / Python)</td>
+                    <td>Два блока <code>el-radio-group</code> внутри Columns</td>
+                </tr>
+                <tr>
+                    <td>Размер картинок (static / dynamic)</td>
+                    <td>Ещё один <code>el-radio-group</code></td>
+                </tr>
+                <tr>
+                    <td>Кнопка «Add pair»</td>
+                    <td><code>&lt;button&gt;Add pair&lt;/button&gt;</code></td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="info-box info">
+        <span class="info-box-icon">📝</span>
+        <div class="info-box-content">
+            <div class="info-box-title">Не нужно разбираться в коде!</div>
+            <p>Просто скопируйте весь блок целиком — ИИ сам определит, где какие поля, какие у них типы и как их заполнять.</p>
+        </div>
+    </div>
+</section>
+
+
+<!-- Step 4 -->
+<section class="section" id="step-prompt">
+    <div class="section-header">
+        <span class="section-number">04</span>
+        <h2>Составьте промпт для ИИ</h2>
+    </div>
+
+    <p>Самый важный шаг — правильно попросить ИИ написать скрипт. Ниже — готовый промпт. Вам нужно только вставить <strong>скопированный HTML</strong> и <strong>ваши данные</strong>.</p>
+
+    <h3 id="main-prompt">Основной промпт</h3>
+
+    <div class="accordion">
+        <div class="accordion-item">
+            <div class="accordion-header" onclick="toggleAccordion(this)">
+                <span class="accordion-title">
+                    <span>💬</span>
+                    Промпт для ИИ (нажмите, чтобы развернуть)
+                </span>
+                <span class="accordion-icon">▼</span>
+            </div>
+            <div class="accordion-content">
+                <div class="accordion-body">
+    <div class="code-block editable">
+        <div class="code-header">
+            <span class="code-label">Промпт для ИИ <span class="edit-badge">редактируемый</span></span>
+            <div style="display: flex; gap: 0.5rem;">
+                <button class="copy-btn" onclick="copyCode('p4-mainPrompt', this)">📋 Копировать</button>
+                <button class="copy-btn" onclick="resetPrompt('p4-mainPrompt')">↩️ Сбросить</button>
+            </div>
+        </div>
+        <textarea class="prompt-editor" id="p4-mainPrompt">Напиши Tampermonkey userscript для автозаполнения задания в LMS (lms.alg.academy).
+
+## Тип задания
+[Впишите тип: Matching / Sequencing / Fill in the blanks / и т.д.]
+
+## HTML-код формы
+Вот HTML-код формы этого типа задания, скопированный из DevTools:
+
+---
+[ВСТАВЬТЕ СЮДА СКОПИРОВАННЫЙ HTML-КОД]
+---
+
+## Мои данные для заполнения
+Вот задания, которые нужно заполнить:
+
+---
+[ВСТАВЬТЕ СЮДА СВОИ ЗАДАНИЯ В ЛЮБОМ ВИДЕ — текст, таблица, список]
+---
+
+## Требования к скрипту
+
+1. Скрипт должен работать на странице https://lms.alg.academy/level/*
+2. Структура скрипта:
+   - Массив `questions` с данными заданий в начале файла
+   - Константа `LESSON_TITLE` для названия урока
+   - Функция переключения на вкладку General, установки названия и сохранения
+   - Функция переключения на вкладку Math и сохранения
+   - Функция заполнения формы (на основе HTML-кода выше)
+   - UI-панель с кнопками: «Заполнить задание», «Назад», «Вперёд», «Сохранить форму»
+3. Для установки значений в поля формы:
+   - textarea: устанавливать .value и вызывать dispatchEvent(new Event('input', { bubbles: true }))
+   - radio-кнопки (el-radio-button): находить нужную по тексту и кликать .click()
+   - переключатели (el-switch): проверять класс is-checked, кликать если нужно поменять
+   - чекбоксы (el-checkbox): проверять класс is-checked, кликать input если нужно поменять
+   - выпадающие списки (el-select): кликнуть на input, затем найти нужную опцию и кликнуть
+4. Для поиска кнопки Save на вкладке Math — использовать несколько стратегий поиска (по data-v атрибуту, по тексту Unsaved changes, по содержимому вкладки)
+5. Панель управления — фиксированная в правом верхнем углу, с возможностью свернуть
+
+Верни ТОЛЬКО готовый JavaScript-код скрипта с заголовком ==UserScript==, без пояснений.</textarea>
+    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <h3>Пример заполненного промпта для Matching</h3>
+
+    <div class="accordion">
+        <div class="accordion-item">
+            <div class="accordion-header" onclick="toggleAccordion(this)">
+                <span class="accordion-title">
+                    <span>📄</span> Показать пример (нажмите, чтобы развернуть)
+                </span>
+                <span class="accordion-icon">▼</span>
+            </div>
+            <div class="accordion-content">
+                <div class="accordion-body">
+                    <div class="code-block">
+                        <div class="code-header">
+                            <span class="code-label">Пример промпта для Matching</span>
+                            <button class="copy-btn" onclick="copyCode('p4-matchingExample', this)">📋 Копировать</button>
+                        </div>
+                        <div class="code-content">
+                            <pre id="p4-matchingExample">Напиши Tampermonkey userscript для автозаполнения задания в LMS (lms.alg.academy).
+
+## Тип задания
+Matching (сопоставление пар)
+
+## HTML-код формы
+Вот HTML-код формы этого типа задания, скопированный из DevTools:
+
+---
+&lt;div class="el-card__body"&gt;
+  &lt;form class="el-form el-form--label-left"&gt;
+    &lt;textarea name="description" placeholder="Enter a description"&gt;
+    ...переключатели Bold / Normal / Python...
+    &lt;textarea name="note" placeholder="Enter note"&gt;
+    ...Columns: Images / Text / Python (два блока)...
+    ...Image Size: static / dynamic...
+    &lt;button&gt;Add pair&lt;/button&gt;
+  &lt;/form&gt;
+&lt;/div&gt;
+---
+
+## Мои данные для заполнения
+
+Задание 1: Сопоставь столицы и страны
+Описание: Соедини каждую страну с её столицей
+
+Пары:
+- Франция → Париж
+- Германия → Берлин
+- Италия → Рим
+- Испания → Мадрид
+
+Задание 2: Сопоставь животных и звуки
+Описание: Кто какой звук издаёт?
+
+Пары:
+- Кошка → Мяу
+- Собака → Гав
+- Корова → Му
+
+## Требования к скрипту
+[...те же требования...]</pre>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="info-box tip">
+        <span class="info-box-icon">💡</span>
+        <div class="info-box-content">
+            <div class="info-box-title">Подойдёт любой ИИ</div>
+            <p>ChatGPT (GPT-4), Claude, Gemini — все справятся. Главное — передать полный HTML-код формы и свои данные в любом удобном виде.</p>
+        </div>
+    </div>
+
+    <h3 id="template">Заготовка скрипта</h3>
+
+    <p>Приложите эту заготовку к промпту — в ней уже работает переключение вкладок, сохранение и UI-панель. ИИ допишет только ту часть, которая заполняет поля конкретной формы.</p>
+
+    <div class="info-box info">
+        <span class="info-box-icon">📌</span>
+        <div class="info-box-content">
+            <div class="info-box-title">Зачем нужна заготовка?</div>
+            <p>Код переключения вкладок General / Math, поиска кнопки Save и создания UI-панели <strong>одинаковый для всех типов заданий</strong>. Если отдать ИИ готовый каркас — он не будет изобретать его заново и сосредоточится на заполнении именно вашей формы.</p>
+        </div>
+    </div>
+
+    <div class="accordion">
+        <div class="accordion-item">
+            <div class="accordion-header" onclick="toggleAccordion(this)">
+                <span class="accordion-title">
+                    <span>📄</span> Заготовка скрипта (нажмите, чтобы развернуть)
+                </span>
+                <span class="accordion-icon">▼</span>
+            </div>
+            <div class="accordion-content">
+                <div class="accordion-body">
+                    <div class="code-block">
+                        <div class="code-header">
+                            <span class="code-label">JavaScript — заготовка Tampermonkey</span>
+                            <button class="copy-btn" onclick="copyCode('p4-templateCode', this)">📋 Копировать</button>
+                        </div>
+                        <div class="code-content">
+                            <pre id="p4-templateCode">// ==UserScript==
+// @name         [ИМЯ] Auto-Fill Helper
+// @namespace    http://tampermonkey.net/
+// @version      1.0
+// @description  Автозаполнение заданий в LMS
+// @author       You
+// @match        https://lms.alg.academy/level/*
+// @grant        none
+// ==/UserScript==
+
+(function() {
+    'use strict';
+
+    // ════════════════════════════════════════════
+    // КОНТЕНТ — ЗАМЕНИТЕ НА СВОИ ЗАДАНИЯ
+    // ════════════════════════════════════════════
+
+    const questions = [
+        // TODO: ИИ заполнит массив данными заданий
+    ];
+
+    // ════════════════════════════════════════════
+    // НАСТРОЙКИ
+    // ════════════════════════════════════════════
+
+    const LESSON_TITLE = "Название урока";
+    let currentQuestionIndex = 0;
+
+    // TODO: замените на название вашей механики
+    const MECHANIC_NAME = 'Matching';
+
+    // ════════════════════════════════════════════
+    // РАБОТА С ВКЛАДКАМИ — НЕ МЕНЯТЬ
+    // ════════════════════════════════════════════
+
+    async function switchToGeneralTab() {
+        const tab = document.querySelector('#tab-tab-level-general');
+        if (!tab) { console.error('❌ General не найден'); return false; }
+        tab.click();
+        await new Promise(r =&gt; setTimeout(r, 500));
+        return true;
+    }
+
+    async function switchToMathTab() {
+        const tab = document.querySelector('#tab-tab-level-math');
+        if (!tab) { console.error('❌ Math не найден'); return false; }
+        tab.click();
+        await new Promise(r =&gt; setTimeout(r, 500));
+        return true;
+    }
+
+    async function saveGeneralTab() {
+        const pane = document.querySelector('#pane-tab-level-general');
+        if (!pane) return false;
+        const btn = pane.querySelector('button.el-button.el-button--primary');
+        if (!btn || !btn.textContent.includes('Save')) return false;
+        btn.click();
+        await new Promise(r =&gt; setTimeout(r, 1000));
+        return true;
+    }
+
+    async function saveMathTab() {
+        // Несколько стратегий поиска кнопки Save
+        const strategies = [
+            () =&gt; {
+                const btn = document.querySelector(
+                    'button[data-v-2be4c8c1].el-button--primary');
+                return btn &amp;&amp; btn.textContent.includes('Save') ? btn : null;
+            },
+            () =&gt; {
+                const info = Array.from(
+                    document.querySelectorAll('.level-update__info'))
+                    .find(el =&gt; el.textContent.includes('Unsaved changes'));
+                return info?.closest('.el-card__body')
+                    ?.querySelector('button.el-button--primary');
+            },
+            () =&gt; {
+                const btns = document.querySelector('#pane-tab-level-math')
+                    ?.querySelectorAll('button.el-button--primary');
+                return Array.from(btns || []).find(
+                    b =&gt; b.textContent.includes('Save') &amp;&amp; b.offsetParent);
+            }
+        ];
+
+        let saveBtn = null;
+        for (const s of strategies) {
+            saveBtn = s();
+            if (saveBtn) break;
+        }
+        if (!saveBtn) { console.error('❌ Save не найден'); return false; }
+        saveBtn.click();
+        await new Promise(r =&gt; setTimeout(r, 2000));
+        return true;
+    }
+
+    async function setLessonTitle(title) {
+        await switchToGeneralTab();
+        await new Promise(r =&gt; setTimeout(r, 800));
+        // ... поиск поля Title и установка значения ...
+        await saveGeneralTab();
+        await switchToMathTab();
+        return true;
+    }
+
+    // ════════════════════════════════════════════
+    // TODO: ЗАПОЛНЕНИЕ ФОРМЫ — ЭТУ ЧАСТЬ ДОПИШЕТ ИИ
+    // ════════════════════════════════════════════
+
+    async function fillQuestionForm(question) {
+        console.log('📝 Заполняем: ' + question.title);
+        // TODO: ИИ напишет логику заполнения
+        // на основе HTML-кода вашей формы
+    }
+
+    // ════════════════════════════════════════════
+    // ОСНОВНАЯ ФУНКЦИЯ — НЕ МЕНЯТЬ
+    // ════════════════════════════════════════════
+
+    async function fillCurrentQuestion() {
+        const q = questions[currentQuestionIndex];
+        await setLessonTitle(q.title);
+        await selectMechanic(MECHANIC_NAME);
+        await fillQuestionForm(q);
+        await saveMathTab();
+        alert('✅ Задание ' + (currentQuestionIndex + 1) + ' заполнено!');
+    }
+
+    // ... навигация и UI-панель (код одинаковый) ...
+
+})();</pre>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="info-box warning">
+        <span class="info-box-icon">⚠️</span>
+        <div class="info-box-content">
+            <div class="info-box-title">Как использовать заготовку</div>
+            <p>Скопируйте заготовку и вставьте в промпт <strong>после</strong> HTML-кода формы и ваших данных. Напишите ИИ: «Вот заготовка скрипта. Допиши функцию <code>fillQuestionForm</code>, массив <code>questions</code> и замени <code>MECHANIC_NAME</code> на основе HTML-кода формы и моих данных. Остальной код не меняй.»</p>
+        </div>
+    </div>
+</section>
+
+
+<!-- Step 5 -->
+<section class="section" id="step-tampermonkey">
+    <div class="section-header">
+        <span class="section-number">05</span>
+        <h2>Вставьте скрипт в Tampermonkey</h2>
+    </div>
+
+    <p>ИИ вернёт готовый код. Теперь нужно его установить:</p>
+
+    <div class="info-box warning">
+        <span class="info-box-icon">⚠️</span>
+        <div class="info-box-content">
+            <div class="info-box-title">Язык платформы — английский</div>
+            <p>Скрипт и заготовка написаны для <strong>английской версии</strong> LMS — они ищут кнопки и поля по англоязычным названиям (Save, Title, Math и т.д.). Перед началом работы <strong>переключите язык интерфейса LMS на English</strong> в настройках платформы.</p>
+            <p style="margin-top: 0.5rem;">Если вы хотите использовать скрипт с <strong>русскоязычным</strong> интерфейсом — его придётся переделать, потому что русская и английская версии платформы — это <strong>разные страницы</strong> с другими названиями элементов, кнопок и полей.</p>
+        </div>
+    </div>
+
+    <h3>Разрешите User Scripts в Chrome</h3>
+    <p>Начиная с Chrome Manifest V3, пользовательские скрипты отключены по умолчанию. Без этого шага Tampermonkey не сможет запустить скрипт:</p>
+    <div class="card">
+        <div class="card-header">
+            <span class="card-icon">🔓</span>
+            <span class="card-title">Включение User Scripts</span>
+        </div>
+        <div class="steps">
+            <div class="step">
+                <div class="step-title">Нажмите правой кнопкой мыши на иконку Tampermonkey</div>
+                <p style="color: var(--text-secondary)">Иконка находится в панели расширений Chrome (справа от адресной строки). Если скрыта — нажмите значок «пазла» (🧩)</p>
+            </div>
+            <div class="step">
+                <div class="step-title">Выберите «Manage extension»</div>
+                <p style="color: var(--text-secondary)">Откроется страница настроек расширения</p>
+            </div>
+            <div class="step">
+                <div class="step-title">Включите «Allow User Scripts»</div>
+                <p style="color: var(--text-secondary)">Chrome покажет предупреждение — это нормально. Подтвердите включение</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="info-box error">
+        <span class="info-box-icon">🚫</span>
+        <div class="info-box-content">
+            <div class="info-box-title">Предупреждение Chrome</div>
+            <p>Chrome покажет предупреждение о том, что расширение сможет выполнять непроверенный код — это ожидаемое поведение. Tampermonkey — проверенное расширение, и мы осознанно разрешаем ему выполнять наши скрипты.</p>
+        </div>
+    </div>
+
+    <p>Подробная инструкция по установке Tampermonkey и скриптов — в <a href="part3.html#install">Части 3</a>.</p>
+
+    <h3>Установка скрипта</h3>
+
+    <div class="card">
+        <div class="card-header">
+            <span class="card-icon">🧩</span>
+            <span class="card-title">Установка скрипта</span>
+        </div>
+        <div class="steps">
+            <div class="step">
+                <div class="step-title">Откройте Tampermonkey</div>
+                <p style="color: var(--text-secondary)">Кликните иконку расширения в панели браузера</p>
+            </div>
+            <div class="step">
+                <div class="step-title">«Создать новый скрипт»</div>
+                <p style="color: var(--text-secondary)">Или «Create a new script» в английской версии</p>
+            </div>
+            <div class="step">
+                <div class="step-title">Удалите всё содержимое</div>
+                <p style="color: var(--text-secondary)">Выделите всё (<span class="kbd">Ctrl</span> + <span class="kbd">A</span>) и удалите</p>
+            </div>
+            <div class="step">
+                <div class="step-title">Вставьте код от ИИ</div>
+                <p style="color: var(--text-secondary)"><span class="kbd">Ctrl</span> + <span class="kbd">V</span></p>
+            </div>
+            <div class="step">
+                <div class="step-title">Сохраните</div>
+                <p style="color: var(--text-secondary)"><span class="kbd">Ctrl</span> + <span class="kbd">S</span> — убедитесь, что скрипт <strong>включён</strong> (переключатель в списке скриптов)</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+<!-- Step 6 -->
+<section class="section" id="step-test">
+    <div class="section-header">
+        <span class="section-number">06</span>
+        <h2>Тестирование и отладка</h2>
+    </div>
+
+    <h3>Первый запуск</h3>
+
+    <div class="steps">
+        <div class="step">
+            <div class="step-title">Откройте страницу уровня в LMS</div>
+            <p style="color: var(--text-secondary)">Убедитесь, что на вкладке Math есть хотя бы один пустой элемент</p>
+        </div>
+        <div class="step">
+            <div class="step-title">Обновите страницу — <span class="kbd">F5</span></div>
+            <p style="color: var(--text-secondary)">В правом верхнем углу должна появиться <strong>панель управления</strong> скрипта</p>
+        </div>
+        <div class="step">
+            <div class="step-title">Нажмите «Заполнить задание»</div>
+            <p style="color: var(--text-secondary)">Скрипт заполнит форму и сохранит</p>
+        </div>
+    </div>
+
+    <h3>Если что-то не работает</h3>
+
+    <p>Откройте <strong>Консоль</strong> в DevTools — там будут ошибки:</p>
+
+    <div class="card">
+        <div class="card-header">
+            <span class="card-icon">🐛</span>
+            <span class="card-title">Как посмотреть ошибки</span>
+        </div>
+        <div class="steps">
+            <div class="step">
+                <div class="step-title">Нажмите <span class="kbd">F12</span></div>
+                <p style="color: var(--text-secondary)">Откроется панель DevTools</p>
+            </div>
+            <div class="step">
+                <div class="step-title">Перейдите на вкладку <strong>Console</strong></div>
+                <p style="color: var(--text-secondary)">Она может называться «Консоль» в русской версии</p>
+            </div>
+            <div class="step">
+                <div class="step-title">Посмотрите красные сообщения</div>
+                <p style="color: var(--text-secondary)">Красный текст = ошибка. Скопируйте его целиком</p>
+            </div>
+        </div>
+    </div>
+
+    <h3 id="fix-prompt">Промпт для исправления ошибок</h3>
+
+    <p>Если скрипт не работает — скопируйте ошибку и отправьте ИИ:</p>
+
+    <div class="code-block editable">
+        <div class="code-header">
+            <span class="code-label">Промпт для исправления <span class="edit-badge">редактируемый</span></span>
+            <div style="display: flex; gap: 0.5rem;">
+                <button class="copy-btn" onclick="copyCode('p4-fixPrompt', this)">📋 Копировать</button>
+                <button class="copy-btn" onclick="resetPrompt('p4-fixPrompt')">↩️ Сбросить</button>
+            </div>
+        </div>
+        <textarea class="prompt-editor" id="p4-fixPrompt">Скрипт не работает. Вот ошибка из консоли браузера:
+
+---
+[ВСТАВЬТЕ ТЕКСТ ОШИБКИ]
+---
+
+А вот что я вижу на странице:
+[Опишите: что заполнилось, что не заполнилось, что пошло не так]
+
+Вот HTML проблемного поля (если знаете, какое поле не работает):
+---
+[ВСТАВЬТЕ HTML КОНКРЕТНОГО ПОЛЯ ИЗ DEVTOOLS]
+---
+
+Исправь скрипт.</textarea>
+    </div>
+
+    <h3>Типичные проблемы</h3>
+
+    <div class="table-container">
+        <table>
+            <thead>
+                <tr>
+                    <th>Проблема</th>
+                    <th>Причина</th>
+                    <th>Что сказать ИИ</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Панель не появилась</td>
+                    <td>URL не совпадает с <code>@match</code></td>
+                    <td>«Панель не отображается, проверь @match»</td>
+                </tr>
+                <tr>
+                    <td>Поле не заполняется</td>
+                    <td>Неверный селектор</td>
+                    <td>Скопируйте HTML поля → «Вот код поля, оно не заполняется»</td>
+                </tr>
+                <tr>
+                    <td>Кнопка Save не найдена</td>
+                    <td>Нет блока механики</td>
+                    <td>Добавьте пустой элемент вручную и попробуйте снова</td>
+                </tr>
+                <tr>
+                    <td>Radio-кнопка не переключается</td>
+                    <td>Скрипт кликает не туда</td>
+                    <td>«Radio-кнопка [название] не переключается, вот HTML: [код]»</td>
+                </tr>
+                <tr>
+                    <td>Данные не сохранились</td>
+                    <td>Не сработал Save</td>
+                    <td>«Данные заполняются, но после Save пропадают»</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="info-box info">
+        <span class="info-box-icon">🔁</span>
+        <div class="info-box-content">
+            <div class="info-box-title">Не бойтесь итераций</div>
+            <p>Редко скрипт работает идеально с первого раза. Обычно нужно 1–3 итерации с ИИ: запустили → увидели проблему → скопировали ошибку → ИИ исправил → запустили снова.</p>
+        </div>
+    </div>
+</section>
+
+
+<!-- Checklist -->
+<section class="section" id="checklist">
+    <div class="section-header">
+        <span class="section-number">07</span>
+        <h2>Чек-лист</h2>
+    </div>
+
+    <div class="card">
+        <div class="card-header">
+            <span class="card-icon">✅</span>
+            <span class="card-title">Весь процесс</span>
+        </div>
+        <ul class="checklist">
+            <li>
+                <div class="checkbox" onclick="toggleCheck(this)"></div>
+                <span>Язык платформы LMS переключён на <strong>English</strong></span>
+            </li>
+            <li>
+                <div class="checkbox" onclick="toggleCheck(this)"></div>
+                <span>В Chrome разрешены User Scripts для Tampermonkey (ПКМ → Manage extension → Allow User Scripts)</span>
+            </li>
+            <li>
+                <div class="checkbox" onclick="toggleCheck(this)"></div>
+                <span>Создано пустое задание нужного типа в LMS (Math → механика → Add item)</span>
+            </li>
+            <li>
+                <div class="checkbox" onclick="toggleCheck(this)"></div>
+                <span>Открыт DevTools (<span class="kbd">F12</span>)</span>
+            </li>
+            <li>
+                <div class="checkbox" onclick="toggleCheck(this)"></div>
+                <span>Найден блок формы (<code>el-card__body</code> или <code>form</code>)</span>
+            </li>
+            <li>
+                <div class="checkbox" onclick="toggleCheck(this)"></div>
+                <span>HTML скопирован через <strong>Copy → Copy outerHTML</strong></span>
+            </li>
+            <li>
+                <div class="checkbox" onclick="toggleCheck(this)"></div>
+                <span>Промпт заполнен: HTML + данные + требования → отправлен ИИ</span>
+            </li>
+            <li>
+                <div class="checkbox" onclick="toggleCheck(this)"></div>
+                <span>Код от ИИ вставлен в Tampermonkey и сохранён</span>
+            </li>
+            <li>
+                <div class="checkbox" onclick="toggleCheck(this)"></div>
+                <span>Страница обновлена — панель управления видна</span>
+            </li>
+            <li>
+                <div class="checkbox" onclick="toggleCheck(this)"></div>
+                <span>Нажата кнопка «Заполнить задание» — данные заполнились и сохранились</span>
+            </li>
+        </ul>
+    </div>
+</section>
+
+
+<!-- FAQ -->
+<section class="section" id="faq">
+    <div class="section-header">
+        <span class="section-number">08</span>
+        <h2>FAQ</h2>
+    </div>
+
+    <div class="accordion">
+        <div class="accordion-item">
+            <div class="accordion-header" onclick="toggleAccordion(this)">
+                <span class="accordion-title"><span>❓</span> Нужно ли мне уметь программировать?</span>
+                <span class="accordion-icon">▼</span>
+            </div>
+            <div class="accordion-content">
+                <div class="accordion-body">
+                    <p>Нет. Вы собираете информацию (HTML-код формы + ваши данные) и передаёте ИИ. Он пишет скрипт. Если скрипт не работает — вы копируете ошибку из консоли и снова отправляете ИИ.</p>
+                </div>
+            </div>
+        </div>
+        <div class="accordion-item">
+            <div class="accordion-header" onclick="toggleAccordion(this)">
+                <span class="accordion-title"><span>❓</span> Какой ИИ лучше использовать?</span>
+                <span class="accordion-icon">▼</span>
+            </div>
+            <div class="accordion-content">
+                <div class="accordion-body">
+                    <p>ChatGPT (GPT-4), Claude или Gemini — все справятся. Главное — передать полный HTML-код формы и чёткие данные.</p>
+                </div>
+            </div>
+        </div>
+        <div class="accordion-item">
+            <div class="accordion-header" onclick="toggleAccordion(this)">
+                <span class="accordion-title"><span>❓</span> Как добавить новые задания в готовый скрипт?</span>
+                <span class="accordion-icon">▼</span>
+            </div>
+            <div class="accordion-content">
+                <div class="accordion-body">
+                    <p>Откройте скрипт в Tampermonkey, найдите массив <code>questions</code> в самом начале и добавьте новые элементы по образцу существующих. Или попросите ИИ: «Добавь в этот скрипт новые задания: [ваши данные]» — и вставьте весь текущий скрипт.</p>
+                </div>
+            </div>
+        </div>
+        <div class="accordion-item">
+            <div class="accordion-header" onclick="toggleAccordion(this)">
+                <span class="accordion-title"><span>❓</span> Как скопировать HTML, если я не понимаю, какой блок нужен?</span>
+                <span class="accordion-icon">▼</span>
+            </div>
+            <div class="accordion-content">
+                <div class="accordion-body">
+                    <p>Используйте <span class="kbd">Ctrl</span> + <span class="kbd">Shift</span> + <span class="kbd">C</span>, наведите на <strong>любое поле</strong> формы, а затем в панели DevTools поднимайтесь вверх по дереву (кликая на родительские элементы), пока не увидите блок, который содержит <strong>все поля</strong>. Обычно это <code>&lt;div class="el-card__body"&gt;</code>. Правый клик → Copy → Copy outerHTML.</p>
+                </div>
+            </div>
+        </div>
+        <div class="accordion-item">
+            <div class="accordion-header" onclick="toggleAccordion(this)">
+                <span class="accordion-title"><span>❓</span> Скрипт заполняет поля неправильно — что делать?</span>
+                <span class="accordion-icon">▼</span>
+            </div>
+            <div class="accordion-content">
+                <div class="accordion-body">
+                    <p>Скопируйте HTML конкретного проблемного поля из DevTools и отправьте ИИ: «Вот HTML поля [название]. Скрипт должен поставить значение [значение], но сейчас он [что происходит]. Исправь.»</p>
+                </div>
+            </div>
+        </div>
+        <div class="accordion-item">
+            <div class="accordion-header" onclick="toggleAccordion(this)">
+                <span class="accordion-title"><span>❓</span> Можно ли использовать один скрипт для разных типов заданий?</span>
+                <span class="accordion-icon">▼</span>
+            </div>
+            <div class="accordion-content">
+                <div class="accordion-body">
+                    <p>Лучше делать отдельный скрипт для каждого типа. У разных типов разные поля, и смешивать их в одном скрипте будет сложнее. В Tampermonkey можно держать сколько угодно скриптов и включать/выключать нужный.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+
+            
+            
+            <div class="page-nav">
+                
+                <a href="part3.html">&#8592; Скрипты</a>
+                
+
+                
+                <a href="part5.html">Презентации &#8594;</a>
+                
+            </div>
+            
+            
+        </main>
+    </div>
+
+    <script src="static/js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,2319 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Генератор презентаций — Учебник для методиста</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;500;600;700&family=Source+Sans+3:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="static/css/style.css">
+</head>
+<body data-part="5">
+
+    <!-- Header -->
+    <header class="header">
+        <div class="header-content">
+            <div class="header-left">
+                <button class="menu-toggle" id="menuToggle">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+                </button>
+                <a href="index.html" class="logo" style="text-decoration:none">AI Toolkit</a>
+            </div>
+
+            <div class="header-center">
+                
+                <a href="part1.html" class="part-tab ">
+                    🧭 Стратегия
+                </a>
+                
+                <a href="part2.html" class="part-tab ">
+                    📝 Задания
+                </a>
+                
+                <a href="part3.html" class="part-tab ">
+                    ⚡ Скрипты
+                </a>
+                
+                <a href="part4.html" class="part-tab ">
+                    🔧 Новые скрипты
+                </a>
+                
+                <a href="part5.html" class="part-tab active">
+                    🎨 Презентации
+                </a>
+                
+                <a href="part6.html" class="part-tab ">
+                    🧮 Математика
+                </a>
+                
+            </div>
+
+            <div class="header-right">
+                
+<div class="nav-dots">
+    <div class="nav-dot active"></div>
+    <div class="nav-dot"></div>
+    <div class="nav-dot"></div>
+    <div class="nav-dot"></div>
+</div>
+
+                <div class="theme-toggle">
+                    <button class="theme-btn" data-theme="light">☀️</button>
+                    <button class="theme-btn" data-theme="dark">🌙</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Sidebar overlay (mobile) -->
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <div class="main-container">
+        <!-- Sidebar -->
+        <nav class="sidebar" id="sidebar">
+            
+<div class="sidebar-section">
+    <div class="sidebar-title">Генератор</div>
+    <a href="#intro" class="nav-link">
+        <span class="step-num">1</span> Введение
+    </a>
+    <a href="#setup" class="nav-link">
+        <span class="step-num">2</span> Настройка
+    </a>
+    <a href="#generate" class="nav-link">
+        <span class="step-num">3</span> Создание
+    </a>
+    <a href="#faq" class="nav-link">
+        <span class="step-num">4</span> FAQ
+    </a>
+</div>
+
+        </nav>
+
+        <!-- Content -->
+        <main class="content">
+            
+<!-- Hero -->
+<div class="hero">
+    <span class="hero-emoji">🎨</span>
+    <div class="hero-text">
+        <h1>Генератор презентаций</h1>
+        <p>Создавайте Google Slides из плана урока за 5 минут</p>
+    </div>
+</div>
+
+<!-- ═══════════════════════ Section 1: Intro ═══════════════════════ -->
+<section class="section" id="intro">
+    <div class="section-header">
+        <span class="section-number">01</span>
+        <h2>Введение</h2>
+    </div>
+
+    <p>Этот инструмент автоматически создает презентации Google Slides из текстового плана урока. Вы даете ИИ план — он генерирует код — скрипт создает готовую презентацию.</p>
+</section>
+
+<!-- ═══════════════════════ Section 2: Setup ═══════════════════════ -->
+<section class="section" id="setup">
+    <div class="section-header">
+        <span class="section-number">02</span>
+        <h2>Настройка (один раз)</h2>
+    </div>
+
+    <div class="steps">
+        <div class="step">
+            <div class="step-title">1. Создайте проект</div>
+            <p>Откройте <a href="https://script.google.com" target="_blank">script.google.com</a> → <strong>Новый проект</strong> → назовите его «Генератор»</p>
+        </div>
+        <div class="step">
+            <div class="step-title">2. Включите Google Slides API</div>
+            <p>В меню скрипта: <strong>Resources → Advanced Google services</strong> → найдите <strong>Google Slides API</strong> → включите переключатель → нажмите <strong>OK</strong></p>
+        </div>
+        <div class="step">
+            <div class="step-title">3. Вставьте код шаблона</div>
+            <p>Удалите стандартный код в редакторе. Выберите нужный шаблон ниже, скопируйте код и вставьте его:</p>
+        </div>
+    </div>
+
+    <!-- Generator v2.1 (Old template) -->
+    <div class="accordion">
+        <div class="accordion-item">
+            <div class="accordion-header" onclick="toggleAccordion(this)">
+                <span class="accordion-title">
+                    <span>📄</span>
+                    <span>Код для старого шаблона (v2.1)</span>
+                </span>
+                <span class="accordion-icon">▼</span>
+            </div>
+            <div class="accordion-content">
+                <div class="accordion-body">
+                    <div class="code-block">
+                        <div class="code-header">
+                            <span class="code-label">JavaScript (Google Apps Script)</span>
+                            <button class="copy-btn" onclick="copyCode('generatorCode', this)">📋 Копировать код</button>
+                        </div>
+                        <div class="code-content">
+                            <pre id="generatorCode">// ============================================================================
+// ГЕНЕРАТОР ПРЕЗЕНТАЦИЙ v2.1 — СТАРЫЙ ШАБЛОН (с таблицами)
+// ============================================================================
+//
+// Как использовать:
+// 1. Скопируйте этот код в Google Apps Script (script.google.com)
+// 2. Включите Advanced Slides Service:
+//    Resources → Advanced Google services → Google Slides API → ON
+// 3. Отредактируйте PRESENTATION_DATA с вашим контентом
+// 4. Запустите функцию createPresentation()
+//
+// ============================================================================
+
+// ============================================================================
+// 1. КОНФИГУРАЦИЯ
+// ============================================================================
+
+var TEMPLATE_ID = '18csCra81AAUNSZjxaZrYORVLZvkLumoxF0mp34sIcms';
+
+var SLIDE_WIDTH = 720;   // 10 дюймов в точках
+var SLIDE_HEIGHT = 405;  // 5.625 дюймов в точках
+
+// Дефолтные значения для emoji-элементов
+var DEFAULT_EMOJI_LEFT = 400;
+var DEFAULT_EMOJI_TOP = 100;
+var DEFAULT_EMOJI_WIDTH = 150;
+var DEFAULT_EMOJI_HEIGHT = 150;
+var DEFAULT_EMOJI_FONT_SIZE = 200;
+
+// Дефолтные стили таблиц
+var DEFAULT_TABLE_STYLE = {
+  headerColor: '#4A86C8',
+  headerFontColor: '#FFFFFF',
+  borderColor: '#CCCCCC',
+  borderWidth: 1,
+  alternateRowColor: '#F3F3F3',
+  fontSize: 10,
+  headerFontSize: 11,
+  fontFamily: 'Arial',
+  bodyFontColor: '#333333'
+};
+
+// ============================================================================
+// 2. LAYOUT_MAP — МАППИНГ АЛИАСОВ НА ID ЛЕЙАУТОВ
+// ============================================================================
+
+var LAYOUT_MAP = {
+  // ═══════════════════════════════════════════════════════════════════════════
+  // ТИТУЛЬНЫЙ СЛАЙД
+  // ═══════════════════════════════════════════════════════════════════════════
+  'title_cover': 'ge1a20d20e3_0_192',
+
+  // ═══════════════════════════════════════════════════════════════════════════
+  // ПОВТОРЕНИЕ
+  // ═══════════════════════════════════════════════════════════════════════════
+  'separator_review': 'ge1e92f1330_0_70',
+  'review_content': 'ge1a20d20e3_0_271',
+
+  // ═══════════════════════════════════════════════════════════════════════════
+  // ОБСУЖДЕНИЕ
+  // ═══════════════════════════════════════════════════════════════════════════
+  'separator_discussion': 'ge1e92f1330_0_115',
+  'discussion_slide': 'ge1a20d20e3_0_197',
+  'discussion_content': 'ge1e92f1330_7_27',
+
+  // ═══════════════════════════════════════════════════════════════════════════
+  // НОВАЯ ТЕМА / ТЕОРИЯ
+  // ═══════════════════════════════════════════════════════════════════════════
+  'separator_topic': 'ge1e92f1330_0_95',
+  'topic_content': 'ge1e92f1330_7_37',
+
+  // ═══════════════════════════════════════════════════════════════════════════
+  // ДЕМОНСТРАЦИЯ
+  // ═══════════════════════════════════════════════════════════════════════════
+  'separator_demo': 'ge1e92f1330_3_16',
+  'demo_content': 'g10244634ba1_0_4',
+
+  // ═══════════════════════════════════════════════════════════════════════════
+  // ПРАКТИКА
+  // ═══════════════════════════════════════════════════════════════════════════
+  'separator_practice': 'ge1e92f1330_0_156',
+  'practice_content': 'ge1e92f1330_7_47',
+
+  // ═══════════════════════════════════════════════════════════════════════════
+  // ЗАВЕРШЕНИЕ УРОКА
+  // ═══════════════════════════════════════════════════════════════════════════
+  'separator_finish': 'ge1e92f1330_0_227',
+  'finish_content': 'ge1e92f1330_7_57',
+
+  // ═══════════════════════════════════════════════════════════════════════════
+  // ПЕРЕРЫВ / ФИЗКУЛЬТМИНУТКА
+  // ═══════════════════════════════════════════════════════════════════════════
+  'separator_break': 'ge1e92f1330_0_207',
+  'break_content': 'ge116c576cb_0_24'
+};
+
+// ============================================================================
+// 3. ИНФОРМАЦИЯ О ПЛЕЙСХОЛДЕРАХ
+// ============================================================================
+
+var LAYOUT_PLACEHOLDERS = {
+  'title_cover':           ['title', 'subtitle'],
+
+  'separator_review':      ['title', 'subtitle'],
+  'review_content':        ['subtitle'],
+
+  'separator_discussion':  ['title', 'subtitle'],
+  'discussion_slide':      ['subtitle'],
+  'discussion_content':    ['title', 'body', 'subtitle'],
+
+  'separator_topic':       ['title', 'subtitle'],
+  'topic_content':         ['title', 'body', 'subtitle'],
+
+  'separator_demo':        ['title', 'subtitle'],
+  'demo_content':          ['title', 'body', 'subtitle'],
+
+  'separator_practice':    ['title', 'subtitle'],
+  'practice_content':      ['title', 'body', 'subtitle'],
+
+  'separator_finish':      ['title', 'subtitle'],
+  'finish_content':        ['title', 'body', 'subtitle'],
+
+  'separator_break':       ['title', 'subtitle'],
+  'break_content':         ['title', 'body']
+};
+
+// ============================================================================
+// 4. ОБРАТНЫЙ МАППИНГ ID → АЛИАС (для утилит)
+// ============================================================================
+
+var LAYOUT_ID_TO_ALIAS = {};
+(function() {
+  var keys = Object.keys(LAYOUT_MAP);
+  for (var i = 0; i < keys.length; i++) {
+    LAYOUT_ID_TO_ALIAS[LAYOUT_MAP[keys[i]]] = keys[i];
+  }
+})();
+
+// ============================================================================
+// 5. ТЕСТОВЫЕ ДАННЫЕ ПРЕЗЕНТАЦИИ — ЗАМЕНИТЕ НА СВОИ
+// ============================================================================
+
+var PRESENTATION_DATA = {
+  "title": "Тестовая презентация — все лейауты + таблицы",
+  "slides": [
+    {
+      "layout": "title_cover",
+      "content": {
+        "title": "Тестовый урок: Digital Literacy 2.0",
+        "subtitle": "Презентация для проверки генератора"
+      }
+    },
+    {
+      "layout": "separator_review",
+      "content": {
+        "title": "Повторение",
+        "subtitle": "Вспомним прошлый урок"
+      }
+    },
+    {
+      "layout": "review_content",
+      "content": {
+        "subtitle": "Что мы изучали на прошлом уроке?"
+      }
+    },
+    {
+      "layout": "separator_discussion",
+      "content": {
+        "title": "Обсуждение",
+        "subtitle": "Поговорим о важном"
+      }
+    },
+    {
+      "layout": "discussion_content",
+      "content": {
+        "title": "Зачем нужна цифровая грамотность?",
+        "body": "**Вопрос для обсуждения:**\n\nКак вы думаете, почему важно уметь пользоваться компьютером не только для игр?\n\n*Подсказка:* подумайте о школе, работе и ~~развлечениях~~ учёбе",
+        "subtitle": "Обсуждение"
+      }
+    },
+    {
+      "layout": "separator_topic",
+      "content": {
+        "title": "Новая тема",
+        "subtitle": "Графический редактор"
+      }
+    },
+    {
+      "layout": "topic_content",
+      "content": {
+        "title": "Знакомство с Sumo Paint",
+        "body": "**Sumo Paint** — онлайн графический редактор\n\n**Что можно делать:**\n• Рисовать кистями и фигурами\n• Работать со слоями\n• Экспортировать в PNG",
+        "subtitle": "Новая тема"
+      },
+      "elements": [
+        {
+          "type": "emoji",
+          "value": "🎨",
+          "fontSize": 72
+        }
+      ]
+    },
+    {
+      "layout": "separator_break",
+      "content": {
+        "title": "Перерыв",
+        "subtitle": "5 минут"
+      }
+    },
+    {
+      "layout": "separator_finish",
+      "content": {
+        "title": "Завершение урока",
+        "subtitle": "Подведём итоги"
+      }
+    },
+    {
+      "layout": "finish_content",
+      "content": {
+        "title": "Что мы сегодня узнали?",
+        "body": "✅ Познакомились с **Sumo Paint**\n✅ Изучили основные __инструменты__\n✅ Создали собственный рисунок\n\n🏠 **Домашнее задание:** нарисовать портрет любимого персонажа",
+        "subtitle": "Завершение"
+      }
+    }
+  ]
+};
+
+// ============================================================================
+// 6. ГЛАВНАЯ ФУНКЦИЯ
+// ============================================================================
+
+function createPresentation() {
+  Logger.log('════════════════════════════════════════════════════════════');
+  Logger.log('ГЕНЕРАТОР ПРЕЗЕНТАЦИЙ v2.1 — СТАРЫЙ ШАБЛОН');
+  Logger.log('════════════════════════════════════════════════════════════');
+
+  // Валидация данных
+  var validation = validatePresentationData(PRESENTATION_DATA);
+  if (!validation.valid) {
+    Logger.log('❌ ОШИБКА ВАЛИДАЦИИ:');
+    for (var i = 0; i < validation.errors.length; i++) {
+      Logger.log('   • ' + validation.errors[i]);
+    }
+    return null;
+  }
+  if (validation.warnings.length > 0) {
+    Logger.log('⚠ ПРЕДУПРЕЖДЕНИЯ:');
+    for (var i = 0; i < validation.warnings.length; i++) {
+      Logger.log('   • ' + validation.warnings[i]);
+    }
+  }
+  Logger.log('✓ Валидация пройдена');
+
+  // Копируем шаблон
+  Logger.log('→ Копирую шаблон...');
+  var templateFile = DriveApp.getFileById(TEMPLATE_ID);
+  var newFile = templateFile.makeCopy(PRESENTATION_DATA.title || 'Новая презентация');
+  var presentationId = newFile.getId();
+  var presentation = SlidesApp.openById(presentationId);
+  Logger.log('✓ Шаблон скопирован: ' + presentationId);
+
+  // Удаляем все существующие слайды
+  Logger.log('→ Очищаю слайды...');
+  var existingSlides = presentation.getSlides();
+  for (var i = existingSlides.length - 1; i >= 0; i--) {
+    existingSlides[i].remove();
+  }
+  Logger.log('✓ Удалено слайдов: ' + existingSlides.length);
+
+  // Получаем лейауты
+  var layoutsMap = getLayoutsMap(presentation);
+
+  // Очередь таблиц для второго прохода
+  var tableStyleQueue = [];
+
+  // ── ПРОХОД 1: Создание слайдов ──
+  Logger.log('→ Создаю слайды...');
+  var slidesData = PRESENTATION_DATA.slides;
+
+  for (var s = 0; s < slidesData.length; s++) {
+    var slideData = slidesData[s];
+    var slideNum = s + 1;
+
+    Logger.log('  Слайд ' + slideNum + '/' + slidesData.length + ': ' + slideData.layout);
+
+    // Получаем layout
+    var layoutId = LAYOUT_MAP[slideData.layout];
+    if (!layoutId) {
+      Logger.log('    ⚠ Алиас лейаута не найден: ' + slideData.layout);
+      continue;
+    }
+
+    var layout = layoutsMap[layoutId];
+    if (!layout) {
+      Logger.log('    ⚠ Лейаут не найден по ID: ' + layoutId);
+      Logger.log('    Доступные ID: ' + Object.keys(layoutsMap).join(', '));
+      continue;
+    }
+
+    // Создаём слайд
+    var slide = presentation.appendSlide(layout);
+
+    // Заполняем плейсхолдеры
+    if (slideData.content) {
+      fillPlaceholders(slide, slideData.content);
+    }
+
+    // Добавляем элементы
+    if (slideData.elements && slideData.elements.length > 0) {
+      for (var e = 0; e < slideData.elements.length; e++) {
+        var elem = slideData.elements[e];
+        if (elem.type === 'emoji') {
+          addEmojiElement(slide, elem);
+        } else if (elem.type === 'table') {
+          var tableInfo = addTableElement(slide, elem);
+          if (tableInfo) {
+            tableStyleQueue.push(tableInfo);
+          }
+        }
+      }
+    }
+  }
+
+  Logger.log('✓ Создано слайдов: ' + slidesData.length);
+
+  // ── Сохраняем перед вторым проходом ──
+  presentation.saveAndClose();
+
+  // ── ПРОХОД 2: Стилизация таблиц через Advanced Slides Service ──
+  if (tableStyleQueue.length > 0) {
+    Logger.log('→ Стилизация таблиц (' + tableStyleQueue.length + ' шт.)...');
+    var requests = buildTableStylingRequests(tableStyleQueue);
+    if (requests.length > 0) {
+      try {
+        Slides.Presentations.batchUpdate({ requests: requests }, presentationId);
+        Logger.log('✓ Таблицы стилизованы: ' + requests.length + ' запросов');
+      } catch (e) {
+        Logger.log('⚠ Ошибка стилизации таблиц: ' + e.message);
+        Logger.log('  Таблицы созданы, но без расширенного форматирования.');
+        Logger.log('  Убедитесь, что Advanced Slides Service включён.');
+      }
+    }
+  }
+
+  // Результат
+  var url = 'https://docs.google.com/presentation/d/' + presentationId;
+  Logger.log('════════════════════════════════════════════════════════════');
+  Logger.log('✅ ГОТОВО!');
+  Logger.log('════════════════════════════════════════════════════════════');
+  Logger.log('Презентация: ' + url);
+  Logger.log('════════════════════════════════════════════════════════════');
+
+  return {
+    url: url,
+    id: presentationId,
+    slidesCount: slidesData.length
+  };
+}
+
+// ============================================================================
+// 7. ВАЛИДАЦИЯ
+// ============================================================================
+
+function validatePresentationData(data) {
+  var errors = [];
+  var warnings = [];
+
+  if (!data) {
+    errors.push('Данные презентации отсутствуют');
+    return { valid: false, errors: errors, warnings: warnings };
+  }
+
+  if (!data.slides || !Array.isArray(data.slides)) {
+    errors.push('Отсутствует массив slides');
+    return { valid: false, errors: errors, warnings: warnings };
+  }
+
+  if (data.slides.length === 0) {
+    errors.push('Массив slides пустой');
+    return { valid: false, errors: errors, warnings: warnings };
+  }
+
+  for (var i = 0; i < data.slides.length; i++) {
+    var slide = data.slides[i];
+    var slideNum = i + 1;
+
+    if (!slide.layout) {
+      errors.push('Слайд ' + slideNum + ': отсутствует layout');
+      continue;
+    }
+
+    if (!LAYOUT_MAP[slide.layout]) {
+      errors.push('Слайд ' + slideNum + ': неизвестный layout "' + slide.layout + '"');
+      continue;
+    }
+
+    if (slide.content) {
+      var allowedFields = LAYOUT_PLACEHOLDERS[slide.layout] || [];
+
+      var contentKeys = Object.keys(slide.content);
+      for (var k = 0; k < contentKeys.length; k++) {
+        var key = contentKeys[k];
+        if (allowedFields.indexOf(key) === -1) {
+          warnings.push('Слайд ' + slideNum + ': поле "' + key + '" не поддерживается лейаутом "' + slide.layout + '". Доступные: ' + allowedFields.join(', '));
+        }
+      }
+    }
+
+    if (slide.elements && Array.isArray(slide.elements)) {
+      for (var e = 0; e < slide.elements.length; e++) {
+        var elem = slide.elements[e];
+        var elemNum = e + 1;
+
+        if (!elem.type) {
+          errors.push('Слайд ' + slideNum + ', элемент ' + elemNum + ': отсутствует type');
+          continue;
+        }
+
+        if (elem.type === 'emoji') {
+          if (!elem.value) {
+            errors.push('Слайд ' + slideNum + ', элемент ' + elemNum + ': emoji без value');
+          }
+        } else if (elem.type === 'table') {
+          if (!elem.headers || !Array.isArray(elem.headers)) {
+            errors.push('Слайд ' + slideNum + ', элемент ' + elemNum + ': таблица без headers');
+          }
+          if (!elem.rows || !Array.isArray(elem.rows)) {
+            errors.push('Слайд ' + slideNum + ', элемент ' + elemNum + ': таблица без rows');
+          }
+          if (elem.headers && elem.rows) {
+            for (var r = 0; r < elem.rows.length; r++) {
+              if (!Array.isArray(elem.rows[r])) {
+                errors.push('Слайд ' + slideNum + ', элемент ' + elemNum + ': row[' + r + '] не массив');
+              } else if (elem.rows[r].length !== elem.headers.length) {
+                warnings.push('Слайд ' + slideNum + ', элемент ' + elemNum + ': row[' + r + '] имеет ' + elem.rows[r].length + ' ячеек, ожидается ' + elem.headers.length);
+              }
+            }
+          }
+          if (elem.left === undefined || elem.top === undefined || elem.width === undefined || elem.height === undefined) {
+            warnings.push('Слайд ' + slideNum + ', элемент ' + elemNum + ': таблица без позиции/размера — используются дефолтные');
+          }
+        } else {
+          warnings.push('Слайд ' + slideNum + ', элемент ' + elemNum + ': неизвестный тип "' + elem.type + '"');
+        }
+      }
+    }
+  }
+
+  return {
+    valid: errors.length === 0,
+    errors: errors,
+    warnings: warnings
+  };
+}
+
+// ============================================================================
+// 8. РАБОТА С ЛЕЙАУТАМИ
+// ============================================================================
+
+function getLayoutsMap(presentation) {
+  var layouts = {};
+  var masters = presentation.getMasters();
+
+  for (var m = 0; m < masters.length; m++) {
+    var masterLayouts = masters[m].getLayouts();
+    for (var l = 0; l < masterLayouts.length; l++) {
+      var layout = masterLayouts[l];
+      layouts[layout.getObjectId()] = layout;
+    }
+  }
+
+  return layouts;
+}
+
+/**
+ * Вспомогательная функция: список лейаутов шаблона с ID и плейсхолдерами.
+ * Запустите для проверки что Object ID совпадают с LAYOUT_MAP.
+ */
+function listLayoutsWithIds() {
+  var presentation = SlidesApp.openById(TEMPLATE_ID);
+  var masters = presentation.getMasters();
+
+  Logger.log('═══════════════════════════════════════════════════════════');
+  Logger.log('СПИСОК ЛЕЙАУТОВ ШАБЛОНА');
+  Logger.log('═══════════════════════════════════════════════════════════');
+
+  for (var m = 0; m < masters.length; m++) {
+    var layouts = masters[m].getLayouts();
+    Logger.log('\nМастер ' + (m + 1) + ' (' + layouts.length + ' лейаутов):');
+
+    for (var l = 0; l < layouts.length; l++) {
+      var layout = layouts[l];
+      var objectId = layout.getObjectId();
+      var name = layout.getLayoutName();
+      var alias = LAYOUT_ID_TO_ALIAS[objectId] || '(не используется)';
+
+      var placeholders = [];
+      var elements = layout.getPageElements();
+      for (var e = 0; e < elements.length; e++) {
+        if (elements[e].getPageElementType() === SlidesApp.PageElementType.SHAPE) {
+          try {
+            var shape = elements[e].asShape();
+            var phType = shape.getPlaceholderType();
+            if (phType && phType !== SlidesApp.PlaceholderType.NONE) {
+              var phIndex = shape.getPlaceholderIndex();
+              placeholders.push(phType.toString() + ':' + phIndex);
+            }
+          } catch (err) {}
+        }
+      }
+
+      Logger.log('  [' + alias + '] "' + name + '" → ' + objectId);
+      if (placeholders.length > 0) {
+        Logger.log('    PH: ' + placeholders.join(', '));
+      }
+    }
+  }
+
+  Logger.log('\n═══════════════════════════════════════════════════════════');
+}
+
+// ============================================================================
+// 9. ЗАПОЛНЕНИЕ ПЛЕЙСХОЛДЕРОВ
+// ============================================================================
+
+function fillPlaceholders(slide, content) {
+  var elements = slide.getPageElements();
+
+  for (var i = 0; i < elements.length; i++) {
+    var element = elements[i];
+
+    if (element.getPageElementType() !== SlidesApp.PageElementType.SHAPE) {
+      continue;
+    }
+
+    try {
+      var shape = element.asShape();
+      var placeholderType = shape.getPlaceholderType();
+
+      if (!placeholderType || placeholderType === SlidesApp.PlaceholderType.NONE) {
+        continue;
+      }
+
+      var text = null;
+
+      // TITLE / CENTERED_TITLE → content.title
+      if (placeholderType === SlidesApp.PlaceholderType.TITLE ||
+          placeholderType === SlidesApp.PlaceholderType.CENTERED_TITLE) {
+        text = content.title;
+      }
+      // SUBTITLE → content.subtitle
+      else if (placeholderType === SlidesApp.PlaceholderType.SUBTITLE) {
+        text = content.subtitle;
+      }
+      // BODY → content.body
+      else if (placeholderType === SlidesApp.PlaceholderType.BODY) {
+        text = content.body;
+      }
+
+      if (text !== null && text !== undefined) {
+        setFormattedText(shape, text);
+      }
+
+    } catch (e) {
+      Logger.log('    ⚠ Ошибка заполнения плейсхолдера: ' + e.message);
+    }
+  }
+}
+
+// ============================================================================
+// 10. ФОРМАТИРОВАНИЕ ТЕКСТА
+// ============================================================================
+
+function setFormattedText(shape, text) {
+  var parsed = parseFormatting(text);
+  var textRange = shape.getText();
+  textRange.setText(parsed.plainText);
+
+  for (var i = 0; i < parsed.formats.length; i++) {
+    var format = parsed.formats[i];
+
+    try {
+      var range = textRange.getRange(format.start, format.end);
+      var style = range.getTextStyle();
+
+      if (format.bold) style.setBold(true);
+      if (format.italic) style.setItalic(true);
+      if (format.strikethrough) style.setStrikethrough(true);
+      if (format.underline) style.setUnderline(true);
+      if (format.monospace) style.setFontFamily('Courier New');
+      if (format.link) {
+        style.setLinkUrl(format.link);
+        style.setForegroundColor('#1155CC');
+        style.setUnderline(true);
+      }
+    } catch (e) {
+      Logger.log('    ⚠ Ошибка форматирования: ' + e.message);
+    }
+  }
+}
+
+function parseFormatting(text) {
+  var formats = [];
+  var plainText = '';
+  var i = 0;
+
+  while (i < text.length) {
+    var matched = false;
+
+    if (text[i] === '[') {
+      var linkMatch = text.substring(i).match(/^\[([^\]]+)\]\(([^)]+)\)/);
+      if (linkMatch) {
+        var start = plainText.length;
+        formats.push({ start: start, end: start + linkMatch[1].length, link: linkMatch[2] });
+        plainText += linkMatch[1];
+        i += linkMatch[0].length;
+        matched = true;
+      }
+    }
+
+    if (!matched && text.substring(i, i + 3) === '***') {
+      var endIdx = text.indexOf('***', i + 3);
+      if (endIdx !== -1) {
+        var content = text.substring(i + 3, endIdx);
+        var start = plainText.length;
+        formats.push({ start: start, end: start + content.length, bold: true, italic: true });
+        plainText += content;
+        i = endIdx + 3;
+        matched = true;
+      }
+    }
+
+    if (!matched && text.substring(i, i + 2) === '**') {
+      var endIdx = text.indexOf('**', i + 2);
+      if (endIdx !== -1) {
+        var content = text.substring(i + 2, endIdx);
+        var start = plainText.length;
+        formats.push({ start: start, end: start + content.length, bold: true });
+        plainText += content;
+        i = endIdx + 2;
+        matched = true;
+      }
+    }
+
+    if (!matched && text[i] === '*' && text[i + 1] !== '*') {
+      var endIdx = -1;
+      for (var j = i + 1; j < text.length; j++) {
+        if (text[j] === '*' && text[j - 1] !== '*' && text[j + 1] !== '*') {
+          endIdx = j;
+          break;
+        }
+      }
+      if (endIdx !== -1) {
+        var content = text.substring(i + 1, endIdx);
+        var start = plainText.length;
+        formats.push({ start: start, end: start + content.length, italic: true });
+        plainText += content;
+        i = endIdx + 1;
+        matched = true;
+      }
+    }
+
+    if (!matched && text.substring(i, i + 2) === '~~') {
+      var endIdx = text.indexOf('~~', i + 2);
+      if (endIdx !== -1) {
+        var content = text.substring(i + 2, endIdx);
+        var start = plainText.length;
+        formats.push({ start: start, end: start + content.length, strikethrough: true });
+        plainText += content;
+        i = endIdx + 2;
+        matched = true;
+      }
+    }
+
+    if (!matched && text.substring(i, i + 2) === '__') {
+      var endIdx = text.indexOf('__', i + 2);
+      if (endIdx !== -1) {
+        var content = text.substring(i + 2, endIdx);
+        var start = plainText.length;
+        formats.push({ start: start, end: start + content.length, underline: true });
+        plainText += content;
+        i = endIdx + 2;
+        matched = true;
+      }
+    }
+
+    if (!matched && text[i] === '`') {
+      var endIdx = text.indexOf('`', i + 1);
+      if (endIdx !== -1) {
+        var content = text.substring(i + 1, endIdx);
+        var start = plainText.length;
+        formats.push({ start: start, end: start + content.length, monospace: true });
+        plainText += content;
+        i = endIdx + 1;
+        matched = true;
+      }
+    }
+
+    if (!matched) {
+      plainText += text[i];
+      i++;
+    }
+  }
+
+  return { plainText: plainText, formats: formats };
+}
+
+// ============================================================================
+// 11. ДОБАВЛЕНИЕ ЭЛЕМЕНТОВ
+// ============================================================================
+
+function addEmojiElement(slide, elem) {
+  var left = elem.left !== undefined ? elem.left : DEFAULT_EMOJI_LEFT;
+  var top = elem.top !== undefined ? elem.top : DEFAULT_EMOJI_TOP;
+  var width = elem.width !== undefined ? elem.width : DEFAULT_EMOJI_WIDTH;
+  var height = elem.height !== undefined ? elem.height : DEFAULT_EMOJI_HEIGHT;
+  var fontSize = elem.fontSize !== undefined ? elem.fontSize : DEFAULT_EMOJI_FONT_SIZE;
+
+  try {
+    var textBox = slide.insertTextBox(elem.value, left, top, width, height);
+    textBox.getText().getTextStyle().setFontSize(fontSize);
+    textBox.getText().getParagraphStyle().setParagraphAlignment(SlidesApp.ParagraphAlignment.CENTER);
+  } catch (e) {
+    Logger.log('    ⚠ Ошибка добавления emoji: ' + e.message);
+  }
+}
+
+/**
+ * Создаёт таблицу на слайде (Проход 1).
+ * Возвращает объект с информацией для стилизации в Проходе 2.
+ */
+function addTableElement(slide, elem) {
+  var numCols = elem.headers ? elem.headers.length : 0;
+  var numDataRows = elem.rows ? elem.rows.length : 0;
+  var numRows = numDataRows + 1;
+
+  if (numCols === 0 || numRows < 2) {
+    Logger.log('    ⚠ Таблица пустая: headers=' + numCols + ', rows=' + numDataRows);
+    return null;
+  }
+
+  var left = elem.left !== undefined ? elem.left : 40;
+  var top = elem.top !== undefined ? elem.top : 80;
+  var width = elem.width !== undefined ? elem.width : 640;
+  var height = elem.height !== undefined ? elem.height : 250;
+
+  var style = {};
+  var defaultKeys = Object.keys(DEFAULT_TABLE_STYLE);
+  for (var d = 0; d < defaultKeys.length; d++) {
+    style[defaultKeys[d]] = DEFAULT_TABLE_STYLE[defaultKeys[d]];
+  }
+  if (elem.style) {
+    var customKeys = Object.keys(elem.style);
+    for (var c = 0; c < customKeys.length; c++) {
+      style[customKeys[c]] = elem.style[customKeys[c]];
+    }
+  }
+
+  try {
+    var table = slide.insertTable(numRows, numCols, left, top, width, height);
+    var tableObjectId = table.getObjectId();
+
+    for (var c = 0; c < numCols; c++) {
+      var headerCell = table.getCell(0, c);
+      headerCell.getText().setText(elem.headers[c] || '');
+      headerCell.getFill().setSolidFill(style.headerColor);
+    }
+
+    for (var r = 0; r < numDataRows; r++) {
+      var row = elem.rows[r];
+      for (var c = 0; c < numCols; c++) {
+        var cell = table.getCell(r + 1, c);
+        cell.getText().setText(row[c] !== undefined ? String(row[c]) : '');
+
+        if (style.alternateRowColor && r % 2 === 1) {
+          cell.getFill().setSolidFill(style.alternateRowColor);
+        }
+      }
+    }
+
+    Logger.log('    ✓ Таблица создана: ' + numRows + '×' + numCols + ' (id: ' + tableObjectId + ')');
+
+    return {
+      objectId: tableObjectId,
+      style: style,
+      numRows: numRows,
+      numCols: numCols
+    };
+
+  } catch (e) {
+    Logger.log('    ⚠ Ошибка создания таблицы: ' + e.message);
+    return null;
+  }
+}
+
+// ============================================================================
+// 12. СТИЛИЗАЦИЯ ТАБЛИЦ — ADVANCED SLIDES SERVICE (ПРОХОД 2)
+// ============================================================================
+
+function buildTableStylingRequests(tableStyleQueue) {
+  var requests = [];
+
+  for (var t = 0; t < tableStyleQueue.length; t++) {
+    var info = tableStyleQueue[t];
+    var tableId = info.objectId;
+    var style = info.style;
+    var numRows = info.numRows;
+    var numCols = info.numCols;
+
+    for (var c = 0; c < numCols; c++) {
+      requests.push({
+        updateTextStyle: {
+          objectId: tableId,
+          cellLocation: { rowIndex: 0, columnIndex: c },
+          textRange: { type: 'ALL' },
+          style: {
+            bold: true,
+            fontFamily: style.fontFamily,
+            fontSize: { magnitude: style.headerFontSize, unit: 'PT' },
+            foregroundColor: {
+              opaqueColor: { rgbColor: hexToRgb(style.headerFontColor) }
+            }
+          },
+          fields: 'bold,fontFamily,fontSize,foregroundColor'
+        }
+      });
+    }
+
+    for (var r = 1; r < numRows; r++) {
+      for (var c = 0; c < numCols; c++) {
+        requests.push({
+          updateTextStyle: {
+            objectId: tableId,
+            cellLocation: { rowIndex: r, columnIndex: c },
+            textRange: { type: 'ALL' },
+            style: {
+              fontFamily: style.fontFamily,
+              fontSize: { magnitude: style.fontSize, unit: 'PT' },
+              foregroundColor: {
+                opaqueColor: { rgbColor: hexToRgb(style.bodyFontColor) }
+              }
+            },
+            fields: 'fontFamily,fontSize,foregroundColor'
+          }
+        });
+      }
+    }
+
+    var borderPositions = ['ALL'];
+    for (var b = 0; b < borderPositions.length; b++) {
+      requests.push({
+        updateTableBorderProperties: {
+          objectId: tableId,
+          borderPosition: borderPositions[b],
+          tableBorderProperties: {
+            tableBorderFill: {
+              solidFill: {
+                color: { rgbColor: hexToRgb(style.borderColor) },
+                alpha: 1.0
+              }
+            },
+            weight: { magnitude: style.borderWidth, unit: 'PT' },
+            dashStyle: 'SOLID'
+          },
+          fields: 'tableBorderFill.solidFill,weight,dashStyle'
+        }
+      });
+    }
+  }
+
+  return requests;
+}
+
+// ============================================================================
+// 13. УТИЛИТЫ
+// ============================================================================
+
+function hexToRgb(hex) {
+  hex = hex.replace('#', '');
+  return {
+    red:   parseInt(hex.substring(0, 2), 16) / 255,
+    green: parseInt(hex.substring(2, 4), 16) / 255,
+    blue:  parseInt(hex.substring(4, 6), 16) / 255
+  };
+}</pre>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Generator v2.0 (New template) -->
+    <div class="accordion">
+        <div class="accordion-item">
+            <div class="accordion-header" onclick="toggleAccordion(this)">
+                <span class="accordion-title">
+                    <span>📄</span>
+                    <span>Код для шаблона Цифровые навыки (v2.0)</span>
+                </span>
+                <span class="accordion-icon">▼</span>
+            </div>
+            <div class="accordion-content">
+                <div class="accordion-body">
+                    <div class="code-block">
+                        <div class="code-header">
+                            <span class="code-label">JavaScript (Google Apps Script)</span>
+                            <button class="copy-btn" onclick="copyCode('generatorCodeV2', this)">📋 Копировать код</button>
+                        </div>
+                        <div class="code-content">
+                            <pre id="generatorCodeV2">// ============================================================================
+// ГЕНЕРАТОР ПРЕЗЕНТАЦИЙ v2.0 — НОВЫЙ ШАБЛОН
+// ============================================================================
+//
+// Как использовать:
+// 1. Скопируйте этот код в Google Apps Script (script.google.com)
+// 2. Включите Advanced Slides Service:
+//    Resources → Advanced Google services → Google Slides API → ON
+// 3. Отредактируйте PRESENTATION_DATA с вашим контентом
+// 4. Запустите функцию createPresentation()
+//
+// ============================================================================
+// ============================================================================
+// 1. КОНФИГУРАЦИЯ
+// ============================================================================
+var TEMPLATE_ID = '1-2OwxoOPIrdFRGCpBmdTlKC4kfvpuOgKIWVPO7cquRs';
+var SLIDE_WIDTH = 720;   // 10 дюймов в точках
+var SLIDE_HEIGHT = 405;  // 5.625 дюймов в точках
+// Дефолтные значения для emoji-элементов
+var DEFAULT_EMOJI_LEFT = 400;
+var DEFAULT_EMOJI_TOP = 100;
+var DEFAULT_EMOJI_WIDTH = 150;
+var DEFAULT_EMOJI_HEIGHT = 150;
+var DEFAULT_EMOJI_FONT_SIZE = 200;
+// Дефолтные стили таблиц
+var DEFAULT_TABLE_STYLE = {
+  headerColor: '#4A86C8',
+  headerFontColor: '#FFFFFF',
+  borderColor: '#CCCCCC',
+  borderWidth: 1,
+  alternateRowColor: '#F3F3F3',
+  fontSize: 10,
+  headerFontSize: 11,
+  fontFamily: 'Arial',
+  bodyFontColor: '#333333'
+};
+// Оранжевый прямоугольник для separator_platform
+// ⚠️ Подберите top и height по вашему шаблону!
+var ORANGE_RECT_CONFIG = {
+  color: '#F4811F',
+  left: 0,
+  top: 370,
+  width: 720,
+  height: 35
+};
+// ============================================================================
+// 2. LAYOUT_MAP — МАППИНГ АЛИАСОВ НА ID ЛЕЙАУТОВ
+// ============================================================================
+var LAYOUT_MAP = {
+  // ═══════════════════════════════════════════════════════════════════════════
+  // ОБЛОЖКА
+  // ═══════════════════════════════════════════════════════════════════════════
+  'cover': 'g797bb97d23_3_13',
+  // ═══════════════════════════════════════════════════════════════════════════
+  // ПОВТОРЕНИЕ
+  // ═══════════════════════════════════════════════════════════════════════════
+  'separator_review': 'gc873bc74e7_0_444',
+  'review_grid':      'gc873bc74e7_0_19',
+  'review_1col':      'gc873bc74e7_0_148',
+  'review_2col':      'gc873bc74e7_0_365',
+  // ═══════════════════════════════════════════════════════════════════════════
+  // ОБСУЖДЕНИЕ
+  // ═══════════════════════════════════════════════════════════════════════════
+  'separator_discussion': 'g797bb97d23_3_60',
+  'discussion_grid':      'gc873bc74e7_0_35',
+  'discussion_1col':      'gc873bc74e7_0_164',
+  'discussion_2col':      'gc873bc74e7_0_383',
+  // ═══════════════════════════════════════════════════════════════════════════
+  // НОВАЯ ТЕМА
+  // ═══════════════════════════════════════════════════════════════════════════
+  'separator_topic': 'g797bb97d23_3_82',
+  'topic_grid':      'gc873bc74e7_0_483',
+  'topic_1col':      'gc873bc74e7_0_180',
+  'topic_2col':      'gc873bc74e7_0_308',
+  // ═══════════════════════════════════════════════════════════════════════════
+  // РАБОТА НА ПЛАТФОРМЕ
+  // ═══════════════════════════════════════════════════════════════════════════
+  'separator_platform': 'g797bb97d23_3_104',
+  'platform_grid':      'gc873bc74e7_0_97',
+  'platform_1col':      'gc873bc74e7_0_196',
+  'platform_2col':      'gc873bc74e7_0_399',
+  // ═══════════════════════════════════════════════════════════════════════════
+  // ЗАВЕРШЕНИЕ УРОКА
+  // ═══════════════════════════════════════════════════════════════════════════
+  'separator_finish': 'g797bb97d23_3_136',
+  'finish_grid':      'gc873bc74e7_0_119',
+  'finish_1col':      'gc873bc74e7_0_212',
+  'finish_2col':      'gc873bc74e7_0_415',
+  // ═══════════════════════════════════════════════════════════════════════════
+  // ОТДЕЛЬНЫЕ РАЗДЕЛИТЕЛИ
+  // ═══════════════════════════════════════════════════════════════════════════
+  'separator_break':    'gd2464112dc_0_8',
+  'separator_exercise': 'gd65ec0f6d3_0_8'
+};
+// ============================================================================
+// 3. ИНФОРМАЦИЯ О ПЛЕЙСХОЛДЕРАХ
+// ============================================================================
+var LAYOUT_PLACEHOLDERS = {
+  'cover':                ['title', 'subtitle'],
+  'separator_review':     ['title', 'subtitle'],
+  'review_grid':          ['title', 'subtitle', 'body'],
+  'review_1col':          ['title', 'subtitle', 'body'],
+  'review_2col':          ['title', 'subtitle', 'body', 'body2'],
+  'separator_discussion': ['title', 'subtitle'],
+  'discussion_grid':      ['title', 'subtitle', 'body'],
+  'discussion_1col':      ['title', 'subtitle', 'body'],
+  'discussion_2col':      ['title', 'subtitle', 'body', 'body2'],
+  'separator_topic':      ['title', 'subtitle'],
+  'topic_grid':           ['title', 'subtitle', 'body'],
+  'topic_1col':           ['title', 'subtitle', 'body'],
+  'topic_2col':           ['title', 'subtitle', 'body', 'body2'],
+  'separator_platform':   ['title', 'subtitle'],
+  'platform_grid':        ['title', 'subtitle', 'body'],
+  'platform_1col':        ['title', 'subtitle', 'body'],
+  'platform_2col':        ['title', 'subtitle', 'body', 'body2'],
+  'separator_finish':     ['title', 'subtitle'],
+  'finish_grid':          ['title', 'subtitle', 'body'],
+  'finish_1col':          ['title', 'subtitle', 'body'],
+  'finish_2col':          ['title', 'subtitle', 'body', 'body2'],
+  'separator_break':      ['title', 'subtitle'],
+  'separator_exercise':   ['title', 'subtitle']
+};
+// ============================================================================
+// 4. ОБРАТНЫЙ МАППИНГ ID → АЛИАС (для утилит)
+// ============================================================================
+var LAYOUT_ID_TO_ALIAS = {};
+(function() {
+  var keys = Object.keys(LAYOUT_MAP);
+  for (var i = 0; i < keys.length; i++) {
+    LAYOUT_ID_TO_ALIAS[LAYOUT_MAP[keys[i]]] = keys[i];
+  }
+})();
+// ============================================================================
+// 5. ТЕСТОВЫЕ ДАННЫЕ ПРЕЗЕНТАЦИИ — ЗАМЕНИТЕ НА СВОИ
+// ============================================================================
+var PRESENTATION_DATA = {
+  "title": "Тестовая презентация — все лейауты",
+  "slides": [
+    // ─── Обложка ───
+    {
+      "layout": "cover",
+      "content": {
+        "title": "Тестовый урок: Digital Literacy 2.0",
+        "subtitle": "Презентация для проверки генератора"
+      }
+    },
+    // ─── Повторение ───
+    {
+      "layout": "separator_review",
+      "content": {
+        "title": "Повторение",
+        "subtitle": "Вспомним прошлый урок"
+      }
+    },
+    {
+      "layout": "review_1col",
+      "content": {
+        "title": "Что мы изучали?",
+        "subtitle": "Повторение",
+        "body": "На прошлом уроке мы:\n\n• Научились работать с **мышью** и **клавиатурой**\n• Создали первый документ в *WPS Writer*\n• Попробовали `горячие клавиши`"
+      }
+    },
+    {
+      "layout": "review_2col",
+      "content": {
+        "title": "Сравнение: до и после курса",
+        "subtitle": "Повторение",
+        "body": "**До курса:**\n\n• Не умеет печатать\n• Боится компьютера\n• Только играет в игры",
+        "body2": "**После курса:**\n\n• Печатает уверенно\n• Создаёт презентации\n• Использует ИИ для учёбы"
+      }
+    },
+    {
+      "layout": "review_grid",
+      "content": {
+        "title": "Результаты модуля 1",
+        "subtitle": "Повторение"
+      },
+      "elements": [
+        {
+          "type": "table",
+          "headers": ["Навык", "Уровень", "Статус"],
+          "rows": [
+            ["Работа с мышью", "Базовый", "✅ Освоен"],
+            ["Клавиатура", "Начальный", "⏳ В процессе"],
+            ["Файлы и папки", "Базовый", "✅ Освоен"]
+          ],
+          "left": 40,
+          "top": 80,
+          "width": 640,
+          "height": 200,
+          "style": {
+            "headerColor": "#4A86C8",
+            "headerFontColor": "#FFFFFF",
+            "borderColor": "#DDDDDD",
+            "alternateRowColor": "#F5F5F5",
+            "fontSize": 10,
+            "headerFontSize": 11
+          }
+        }
+      ]
+    },
+    // ─── Обсуждение ───
+    {
+      "layout": "separator_discussion",
+      "content": {
+        "title": "Обсуждение",
+        "subtitle": "Поговорим о важном"
+      }
+    },
+    {
+      "layout": "discussion_1col",
+      "content": {
+        "title": "Зачем нужна цифровая грамотность?",
+        "subtitle": "Обсуждение",
+        "body": "**Вопрос для обсуждения:**\n\nКак вы думаете, почему важно уметь пользоваться компьютером не только для игр?\n\n*Подсказка:* подумайте о школе, работе и ~~развлечениях~~ учёбе"
+      }
+    },
+    // ─── Новая тема ───
+    {
+      "layout": "separator_topic",
+      "content": {
+        "title": "Новая тема",
+        "subtitle": "Графический редактор"
+      }
+    },
+    {
+      "layout": "topic_1col",
+      "content": {
+        "title": "Знакомство с Sumo Paint",
+        "subtitle": "Новая тема",
+        "body": "🎨 **Sumo Paint** — онлайн графический редактор\n\n**Что можно делать:**\n• Рисовать кистями и фигурами\n• Работать со слоями\n• Экспортировать в PNG\n\n🎯 **Результат:** создание собственных рисунков"
+      },
+      "elements": [
+        {
+          "type": "emoji",
+          "value": "🎨",
+          "fontSize": 72
+        }
+      ]
+    },
+    {
+      "layout": "topic_2col",
+      "content": {
+        "title": "Инструменты редактора",
+        "subtitle": "Новая тема",
+        "body": "**Рисование:**\n\n• Кисть\n• Карандаш\n• Линия\n• Заливка",
+        "body2": "**Фигуры:**\n\n• Прямоугольник\n• Круг\n• Звезда\n• Стрелка"
+      }
+    },
+    // ─── Работа на платформе ───
+    {
+      "layout": "separator_platform",
+      "content": {
+        "title": "Работа на платформе",
+        "subtitle": "Практическое задание"
+      }
+    },
+    {
+      "layout": "platform_1col",
+      "content": {
+        "title": "Задание: нарисуй карту",
+        "subtitle": "Работа на платформе",
+        "body": "📋 **Инструкция:**\n\n1. Откройте Sumo Paint\n2. Создайте новый холст 800×600\n3. Нарисуйте карту с 3 локациями\n4. Добавьте подписи к каждой локации\n5. Экспортируйте в PNG"
+      }
+    },
+    // ─── Перерыв ───
+    {
+      "layout": "separator_break",
+      "content": {
+        "title": "Перерыв",
+        "subtitle": "5 минут"
+      }
+    },
+    // ─── Физкультминутка ───
+    {
+      "layout": "separator_exercise",
+      "content": {
+        "title": "Физкультминутка",
+        "subtitle": "Разомнёмся!"
+      }
+    },
+    // ─── Завершение ───
+    {
+      "layout": "separator_finish",
+      "content": {
+        "title": "Завершение урока",
+        "subtitle": "Подведём итоги"
+      }
+    },
+    {
+      "layout": "finish_1col",
+      "content": {
+        "title": "Что мы сегодня узнали?",
+        "subtitle": "Завершение",
+        "body": "✅ Познакомились с **Sumo Paint**\n✅ Изучили основные __инструменты__\n✅ Создали собственный рисунок\n\n🏠 **Домашнее задание:** нарисовать портрет любимого персонажа"
+      }
+    }
+  ]
+};
+// ============================================================================
+// 6. ГЛАВНАЯ ФУНКЦИЯ
+// ============================================================================
+function createPresentation() {
+  Logger.log('════════════════════════════════════════════════════════════');
+  Logger.log('ГЕНЕРАТОР ПРЕЗЕНТАЦИЙ v2.0 — НОВЫЙ ШАБЛОН');
+  Logger.log('════════════════════════════════════════════════════════════');
+  // Валидация данных
+  var validation = validatePresentationData(PRESENTATION_DATA);
+  if (!validation.valid) {
+    Logger.log('❌ ОШИБКА ВАЛИДАЦИИ:');
+    for (var i = 0; i < validation.errors.length; i++) {
+      Logger.log('   • ' + validation.errors[i]);
+    }
+    return null;
+  }
+  if (validation.warnings.length > 0) {
+    Logger.log('⚠ ПРЕДУПРЕЖДЕНИЯ:');
+    for (var i = 0; i < validation.warnings.length; i++) {
+      Logger.log('   • ' + validation.warnings[i]);
+    }
+  }
+  Logger.log('✓ Валидация пройдена');
+  // Копируем шаблон
+  Logger.log('→ Копирую шаблон...');
+  var templateFile = DriveApp.getFileById(TEMPLATE_ID);
+  var newFile = templateFile.makeCopy(PRESENTATION_DATA.title || 'Новая презентация');
+  var presentationId = newFile.getId();
+  var presentation = SlidesApp.openById(presentationId);
+  Logger.log('✓ Шаблон скопирован: ' + presentationId);
+  // Удаляем все существующие слайды
+  Logger.log('→ Очищаю слайды...');
+  var existingSlides = presentation.getSlides();
+  for (var i = existingSlides.length - 1; i >= 0; i--) {
+    existingSlides[i].remove();
+  }
+  Logger.log('✓ Удалено слайдов: ' + existingSlides.length);
+  // Получаем лейауты
+  var layoutsMap = getLayoutsMap(presentation);
+  // Очередь таблиц для второго прохода
+  var tableStyleQueue = [];
+  // ── ПРОХОД 1: Создание слайдов ──
+  Logger.log('→ Создаю слайды...');
+  var slidesData = PRESENTATION_DATA.slides;
+  for (var s = 0; s < slidesData.length; s++) {
+    var slideData = slidesData[s];
+    var slideNum = s + 1;
+    Logger.log('  Слайд ' + slideNum + '/' + slidesData.length + ': ' + slideData.layout);
+    // Получаем layout
+    var layoutId = LAYOUT_MAP[slideData.layout];
+    if (!layoutId) {
+      Logger.log('    ⚠ Алиас лейаута не найден: ' + slideData.layout);
+      continue;
+    }
+    var layout = layoutsMap[layoutId];
+    if (!layout) {
+      Logger.log('    ⚠ Лейаут не найден по ID: ' + layoutId);
+      Logger.log('    Доступные ID: ' + Object.keys(layoutsMap).join(', '));
+      continue;
+    }
+    // Создаём слайд
+    var slide = presentation.appendSlide(layout);
+    // Заполняем плейсхолдеры
+    if (slideData.content) {
+      fillPlaceholders(slide, slideData.content, slideData.layout);
+    }
+    // Добавляем элементы
+    if (slideData.elements && slideData.elements.length > 0) {
+      for (var e = 0; e < slideData.elements.length; e++) {
+        var elem = slideData.elements[e];
+        if (elem.type === 'emoji') {
+          addEmojiElement(slide, elem);
+        } else if (elem.type === 'table') {
+          var tableInfo = addTableElement(slide, elem);
+          if (tableInfo) {
+            tableStyleQueue.push(tableInfo);
+          }
+        }
+      }
+    }
+    // Оранжевый прямоугольник для separator_platform
+    if (slideData.layout === 'separator_platform') {
+      addOrangeRectangleOverlay(slide);
+    }
+  }
+  Logger.log('✓ Создано слайдов: ' + slidesData.length);
+  // ── Сохраняем перед вторым проходом ──
+  presentation.saveAndClose();
+  // ── ПРОХОД 2: Стилизация таблиц через Advanced Slides Service ──
+  if (tableStyleQueue.length > 0) {
+    Logger.log('→ Стилизация таблиц (' + tableStyleQueue.length + ' шт.)...');
+    var requests = buildTableStylingRequests(tableStyleQueue);
+    if (requests.length > 0) {
+      try {
+        Slides.Presentations.batchUpdate({ requests: requests }, presentationId);
+        Logger.log('✓ Таблицы стилизованы: ' + requests.length + ' запросов');
+      } catch (e) {
+        Logger.log('⚠ Ошибка стилизации таблиц: ' + e.message);
+        Logger.log('  Таблицы созданы, но без расширенного форматирования.');
+        Logger.log('  Убедитесь, что Advanced Slides Service включён.');
+      }
+    }
+  }
+  // Результат
+  var url = 'https://docs.google.com/presentation/d/' + presentationId;
+  Logger.log('════════════════════════════════════════════════════════════');
+  Logger.log('✅ ГОТОВО!');
+  Logger.log('════════════════════════════════════════════════════════════');
+  Logger.log('Презентация: ' + url);
+  Logger.log('════════════════════════════════════════════════════════════');
+  return {
+    url: url,
+    id: presentationId,
+    slidesCount: slidesData.length
+  };
+}
+// ============================================================================
+// 7. ВАЛИДАЦИЯ
+// ============================================================================
+function validatePresentationData(data) {
+  var errors = [];
+  var warnings = [];
+  if (!data) {
+    errors.push('Данные презентации отсутствуют');
+    return { valid: false, errors: errors, warnings: warnings };
+  }
+  if (!data.slides || !Array.isArray(data.slides)) {
+    errors.push('Отсутствует массив slides');
+    return { valid: false, errors: errors, warnings: warnings };
+  }
+  if (data.slides.length === 0) {
+    errors.push('Массив slides пустой');
+    return { valid: false, errors: errors, warnings: warnings };
+  }
+  for (var i = 0; i < data.slides.length; i++) {
+    var slide = data.slides[i];
+    var slideNum = i + 1;
+    // Проверка layout
+    if (!slide.layout) {
+      errors.push('Слайд ' + slideNum + ': отсутствует layout');
+      continue;
+    }
+    if (!LAYOUT_MAP[slide.layout]) {
+      errors.push('Слайд ' + slideNum + ': неизвестный layout "' + slide.layout + '"');
+      continue;
+    }
+    // Проверка content
+    if (slide.content) {
+      var allowedFields = LAYOUT_PLACEHOLDERS[slide.layout] || [];
+      var contentKeys = Object.keys(slide.content);
+      for (var k = 0; k < contentKeys.length; k++) {
+        var key = contentKeys[k];
+        if (allowedFields.indexOf(key) === -1) {
+          warnings.push('Слайд ' + slideNum + ': поле "' + key + '" не поддерживается лейаутом "' + slide.layout + '". Доступные: ' + allowedFields.join(', '));
+        }
+      }
+      // body2 только для 2col
+      if (slide.content.body2 && slide.layout.indexOf('_2col') === -1) {
+        warnings.push('Слайд ' + slideNum + ': body2 указан, но лейаут "' + slide.layout + '" не двухколоночный');
+      }
+    }
+    // Проверка elements
+    if (slide.elements && Array.isArray(slide.elements)) {
+      for (var e = 0; e < slide.elements.length; e++) {
+        var elem = slide.elements[e];
+        var elemNum = e + 1;
+        if (!elem.type) {
+          errors.push('Слайд ' + slideNum + ', элемент ' + elemNum + ': отсутствует type');
+          continue;
+        }
+        if (elem.type === 'emoji') {
+          if (!elem.value) {
+            errors.push('Слайд ' + slideNum + ', элемент ' + elemNum + ': emoji без value');
+          }
+        } else if (elem.type === 'table') {
+          if (!elem.headers || !Array.isArray(elem.headers)) {
+            errors.push('Слайд ' + slideNum + ', элемент ' + elemNum + ': таблица без headers');
+          }
+          if (!elem.rows || !Array.isArray(elem.rows)) {
+            errors.push('Слайд ' + slideNum + ', элемент ' + elemNum + ': таблица без rows');
+          }
+          if (elem.headers && elem.rows) {
+            for (var r = 0; r < elem.rows.length; r++) {
+              if (!Array.isArray(elem.rows[r])) {
+                errors.push('Слайд ' + slideNum + ', элемент ' + elemNum + ': row[' + r + '] не массив');
+              } else if (elem.rows[r].length !== elem.headers.length) {
+                warnings.push('Слайд ' + slideNum + ', элемент ' + elemNum + ': row[' + r + '] имеет ' + elem.rows[r].length + ' ячеек, ожидается ' + elem.headers.length);
+              }
+            }
+          }
+          if (elem.left === undefined || elem.top === undefined || elem.width === undefined || elem.height === undefined) {
+            warnings.push('Слайд ' + slideNum + ', элемент ' + elemNum + ': таблица без позиции/размера — используются дефолтные');
+          }
+        } else {
+          warnings.push('Слайд ' + slideNum + ', элемент ' + elemNum + ': неизвестный тип "' + elem.type + '"');
+        }
+      }
+    }
+  }
+  return {
+    valid: errors.length === 0,
+    errors: errors,
+    warnings: warnings
+  };
+}
+// ============================================================================
+// 8. РАБОТА С ЛЕЙАУТАМИ
+// ============================================================================
+function getLayoutsMap(presentation) {
+  var layouts = {};
+  var masters = presentation.getMasters();
+  for (var m = 0; m < masters.length; m++) {
+    var masterLayouts = masters[m].getLayouts();
+    for (var l = 0; l < masterLayouts.length; l++) {
+      var layout = masterLayouts[l];
+      layouts[layout.getObjectId()] = layout;
+    }
+  }
+  return layouts;
+}
+/**
+ * Вспомогательная функция: список лейаутов шаблона с ID и плейсхолдерами.
+ * Запустите для проверки что Object ID совпадают с LAYOUT_MAP.
+ */
+function listLayoutsWithIds() {
+  var presentation = SlidesApp.openById(TEMPLATE_ID);
+  var masters = presentation.getMasters();
+  Logger.log('═══════════════════════════════════════════════════════════');
+  Logger.log('СПИСОК ЛЕЙАУТОВ ШАБЛОНА');
+  Logger.log('═══════════════════════════════════════════════════════════');
+  for (var m = 0; m < masters.length; m++) {
+    var layouts = masters[m].getLayouts();
+    Logger.log('\nМастер ' + (m + 1) + ' (' + layouts.length + ' лейаутов):');
+    for (var l = 0; l < layouts.length; l++) {
+      var layout = layouts[l];
+      var objectId = layout.getObjectId();
+      var name = layout.getLayoutName();
+      var alias = LAYOUT_ID_TO_ALIAS[objectId] || '(не используется)';
+      // Получаем плейсхолдеры
+      var placeholders = [];
+      var elements = layout.getPageElements();
+      for (var e = 0; e < elements.length; e++) {
+        if (elements[e].getPageElementType() === SlidesApp.PageElementType.SHAPE) {
+          try {
+            var shape = elements[e].asShape();
+            var phType = shape.getPlaceholderType();
+            if (phType && phType !== SlidesApp.PlaceholderType.NONE) {
+              var phIndex = shape.getPlaceholderIndex();
+              placeholders.push(phType.toString() + ':' + phIndex);
+            }
+          } catch (err) {}
+        }
+      }
+      Logger.log('  [' + alias + '] "' + name + '" → ' + objectId);
+      if (placeholders.length > 0) {
+        Logger.log('    PH: ' + placeholders.join(', '));
+      }
+    }
+  }
+  Logger.log('\n═══════════════════════════════════════════════════════════');
+}
+// ============================================================================
+// 9. ЗАПОЛНЕНИЕ ПЛЕЙСХОЛДЕРОВ
+// ============================================================================
+function fillPlaceholders(slide, content, layoutAlias) {
+  var elements = slide.getPageElements();
+  for (var i = 0; i < elements.length; i++) {
+    var element = elements[i];
+    if (element.getPageElementType() !== SlidesApp.PageElementType.SHAPE) {
+      continue;
+    }
+    try {
+      var shape = element.asShape();
+      var placeholderType = shape.getPlaceholderType();
+      if (!placeholderType || placeholderType === SlidesApp.PlaceholderType.NONE) {
+        continue;
+      }
+      var placeholderIndex = shape.getPlaceholderIndex();
+      var text = null;
+      // TITLE / CENTERED_TITLE → content.title
+      if (placeholderType === SlidesApp.PlaceholderType.TITLE ||
+          placeholderType === SlidesApp.PlaceholderType.CENTERED_TITLE) {
+        text = content.title;
+      }
+      // SUBTITLE → content.subtitle
+      else if (placeholderType === SlidesApp.PlaceholderType.SUBTITLE) {
+        text = content.subtitle;
+      }
+      // BODY:0 → content.body, BODY:1 → content.body2
+      else if (placeholderType === SlidesApp.PlaceholderType.BODY) {
+        if (placeholderIndex === 0) {
+          text = content.body;
+        } else if (placeholderIndex === 1) {
+          text = content.body2;
+        }
+      }
+      if (text !== null && text !== undefined) {
+        setFormattedText(shape, text);
+      }
+    } catch (e) {
+      Logger.log('    ⚠ Ошибка заполнения плейсхолдера: ' + e.message);
+    }
+  }
+}
+// ============================================================================
+// 10. ФОРМАТИРОВАНИЕ ТЕКСТА
+// ============================================================================
+function setFormattedText(shape, text) {
+  var parsed = parseFormatting(text);
+  var textRange = shape.getText();
+  textRange.setText(parsed.plainText);
+  for (var i = 0; i < parsed.formats.length; i++) {
+    var format = parsed.formats[i];
+    try {
+      var range = textRange.getRange(format.start, format.end);
+      var style = range.getTextStyle();
+      if (format.bold) style.setBold(true);
+      if (format.italic) style.setItalic(true);
+      if (format.strikethrough) style.setStrikethrough(true);
+      if (format.underline) style.setUnderline(true);
+      if (format.monospace) style.setFontFamily('Courier New');
+      if (format.link) {
+        style.setLinkUrl(format.link);
+        style.setForegroundColor('#1155CC');
+        style.setUnderline(true);
+      }
+    } catch (e) {
+      Logger.log('    ⚠ Ошибка форматирования: ' + e.message);
+    }
+  }
+}
+function parseFormatting(text) {
+  var formats = [];
+  var plainText = '';
+  var i = 0;
+  while (i < text.length) {
+    var matched = false;
+    // [ссылка](url)
+    if (text[i] === '[') {
+      var linkMatch = text.substring(i).match(/^\[([^\]]+)\]\(([^)]+)\)/);
+      if (linkMatch) {
+        var start = plainText.length;
+        formats.push({ start: start, end: start + linkMatch[1].length, link: linkMatch[2] });
+        plainText += linkMatch[1];
+        i += linkMatch[0].length;
+        matched = true;
+      }
+    }
+    // ***жирный курсив***
+    if (!matched && text.substring(i, i + 3) === '***') {
+      var endIdx = text.indexOf('***', i + 3);
+      if (endIdx !== -1) {
+        var content = text.substring(i + 3, endIdx);
+        var start = plainText.length;
+        formats.push({ start: start, end: start + content.length, bold: true, italic: true });
+        plainText += content;
+        i = endIdx + 3;
+        matched = true;
+      }
+    }
+    // **жирный**
+    if (!matched && text.substring(i, i + 2) === '**') {
+      var endIdx = text.indexOf('**', i + 2);
+      if (endIdx !== -1) {
+        var content = text.substring(i + 2, endIdx);
+        var start = plainText.length;
+        formats.push({ start: start, end: start + content.length, bold: true });
+        plainText += content;
+        i = endIdx + 2;
+        matched = true;
+      }
+    }
+    // *курсив*
+    if (!matched && text[i] === '*' && text[i + 1] !== '*') {
+      var endIdx = -1;
+      for (var j = i + 1; j < text.length; j++) {
+        if (text[j] === '*' && text[j - 1] !== '*' && text[j + 1] !== '*') {
+          endIdx = j;
+          break;
+        }
+      }
+      if (endIdx !== -1) {
+        var content = text.substring(i + 1, endIdx);
+        var start = plainText.length;
+        formats.push({ start: start, end: start + content.length, italic: true });
+        plainText += content;
+        i = endIdx + 1;
+        matched = true;
+      }
+    }
+    // ~~зачёркнутый~~
+    if (!matched && text.substring(i, i + 2) === '~~') {
+      var endIdx = text.indexOf('~~', i + 2);
+      if (endIdx !== -1) {
+        var content = text.substring(i + 2, endIdx);
+        var start = plainText.length;
+        formats.push({ start: start, end: start + content.length, strikethrough: true });
+        plainText += content;
+        i = endIdx + 2;
+        matched = true;
+      }
+    }
+    // __подчёркнутый__
+    if (!matched && text.substring(i, i + 2) === '__') {
+      var endIdx = text.indexOf('__', i + 2);
+      if (endIdx !== -1) {
+        var content = text.substring(i + 2, endIdx);
+        var start = plainText.length;
+        formats.push({ start: start, end: start + content.length, underline: true });
+        plainText += content;
+        i = endIdx + 2;
+        matched = true;
+      }
+    }
+    // `моноширинный`
+    if (!matched && text[i] === '`') {
+      var endIdx = text.indexOf('`', i + 1);
+      if (endIdx !== -1) {
+        var content = text.substring(i + 1, endIdx);
+        var start = plainText.length;
+        formats.push({ start: start, end: start + content.length, monospace: true });
+        plainText += content;
+        i = endIdx + 1;
+        matched = true;
+      }
+    }
+    if (!matched) {
+      plainText += text[i];
+      i++;
+    }
+  }
+  return { plainText: plainText, formats: formats };
+}
+// ============================================================================
+// 11. ДОБАВЛЕНИЕ ЭЛЕМЕНТОВ
+// ============================================================================
+function addEmojiElement(slide, elem) {
+  var left = elem.left !== undefined ? elem.left : DEFAULT_EMOJI_LEFT;
+  var top = elem.top !== undefined ? elem.top : DEFAULT_EMOJI_TOP;
+  var width = elem.width !== undefined ? elem.width : DEFAULT_EMOJI_WIDTH;
+  var height = elem.height !== undefined ? elem.height : DEFAULT_EMOJI_HEIGHT;
+  var fontSize = elem.fontSize !== undefined ? elem.fontSize : DEFAULT_EMOJI_FONT_SIZE;
+  try {
+    var textBox = slide.insertTextBox(elem.value, left, top, width, height);
+    textBox.getText().getTextStyle().setFontSize(fontSize);
+    textBox.getText().getParagraphStyle().setParagraphAlignment(SlidesApp.ParagraphAlignment.CENTER);
+  } catch (e) {
+    Logger.log('    ⚠ Ошибка добавления emoji: ' + e.message);
+  }
+}
+/**
+ * Создаёт таблицу на слайде (Проход 1).
+ * Возвращает объект с информацией для стилизации в Проходе 2.
+ */
+function addTableElement(slide, elem) {
+  var numCols = elem.headers ? elem.headers.length : 0;
+  var numDataRows = elem.rows ? elem.rows.length : 0;
+  var numRows = numDataRows + 1; // +1 для заголовков
+  if (numCols === 0 || numRows < 2) {
+    Logger.log('    ⚠ Таблица пустая: headers=' + numCols + ', rows=' + numDataRows);
+    return null;
+  }
+  var left = elem.left !== undefined ? elem.left : 40;
+  var top = elem.top !== undefined ? elem.top : 80;
+  var width = elem.width !== undefined ? elem.width : 640;
+  var height = elem.height !== undefined ? elem.height : 250;
+  // Объединяем стиль с дефолтным
+  var style = {};
+  var defaultKeys = Object.keys(DEFAULT_TABLE_STYLE);
+  for (var d = 0; d < defaultKeys.length; d++) {
+    style[defaultKeys[d]] = DEFAULT_TABLE_STYLE[defaultKeys[d]];
+  }
+  if (elem.style) {
+    var customKeys = Object.keys(elem.style);
+    for (var c = 0; c < customKeys.length; c++) {
+      style[customKeys[c]] = elem.style[customKeys[c]];
+    }
+  }
+  try {
+    // Создаём таблицу
+    var table = slide.insertTable(numRows, numCols, left, top, width, height);
+    var tableObjectId = table.getObjectId();
+    // Заполняем заголовки (строка 0)
+    for (var c = 0; c < numCols; c++) {
+      var headerCell = table.getCell(0, c);
+      headerCell.getText().setText(elem.headers[c] || '');
+      headerCell.getFill().setSolidFill(style.headerColor);
+    }
+    // Заполняем данные (строки 1..N)
+    for (var r = 0; r < numDataRows; r++) {
+      var row = elem.rows[r];
+      for (var c = 0; c < numCols; c++) {
+        var cell = table.getCell(r + 1, c);
+        cell.getText().setText(row[c] !== undefined ? String(row[c]) : '');
+        // Чередующиеся строки
+        if (style.alternateRowColor && r % 2 === 1) {
+          cell.getFill().setSolidFill(style.alternateRowColor);
+        }
+      }
+    }
+    Logger.log('    ✓ Таблица создана: ' + numRows + '×' + numCols + ' (id: ' + tableObjectId + ')');
+    return {
+      objectId: tableObjectId,
+      style: style,
+      numRows: numRows,
+      numCols: numCols
+    };
+  } catch (e) {
+    Logger.log('    ⚠ Ошибка создания таблицы: ' + e.message);
+    return null;
+  }
+}
+// ============================================================================
+// 12. СТИЛИЗАЦИЯ ТАБЛИЦ — ADVANCED SLIDES SERVICE (ПРОХОД 2)
+// ============================================================================
+/**
+ * Собирает массив запросов для Slides.Presentations.batchUpdate()
+ * для стилизации всех таблиц (границы, шрифты).
+ */
+function buildTableStylingRequests(tableStyleQueue) {
+  var requests = [];
+  for (var t = 0; t < tableStyleQueue.length; t++) {
+    var info = tableStyleQueue[t];
+    var tableId = info.objectId;
+    var style = info.style;
+    var numRows = info.numRows;
+    var numCols = info.numCols;
+    // ── Шрифт заголовков ──
+    for (var c = 0; c < numCols; c++) {
+      requests.push({
+        updateTextStyle: {
+          objectId: tableId,
+          cellLocation: { rowIndex: 0, columnIndex: c },
+          textRange: { type: 'ALL' },
+          style: {
+            bold: true,
+            fontFamily: style.fontFamily,
+            fontSize: { magnitude: style.headerFontSize, unit: 'PT' },
+            foregroundColor: {
+              opaqueColor: { rgbColor: hexToRgb(style.headerFontColor) }
+            }
+          },
+          fields: 'bold,fontFamily,fontSize,foregroundColor'
+        }
+      });
+    }
+    // ── Шрифт данных ──
+    for (var r = 1; r < numRows; r++) {
+      for (var c = 0; c < numCols; c++) {
+        requests.push({
+          updateTextStyle: {
+            objectId: tableId,
+            cellLocation: { rowIndex: r, columnIndex: c },
+            textRange: { type: 'ALL' },
+            style: {
+              fontFamily: style.fontFamily,
+              fontSize: { magnitude: style.fontSize, unit: 'PT' },
+              foregroundColor: {
+                opaqueColor: { rgbColor: hexToRgb(style.bodyFontColor) }
+              }
+            },
+            fields: 'fontFamily,fontSize,foregroundColor'
+          }
+        });
+      }
+    }
+    // ── Границы таблицы ──
+    var borderPositions = ['ALL'];
+    for (var b = 0; b < borderPositions.length; b++) {
+      requests.push({
+        updateTableBorderProperties: {
+          objectId: tableId,
+          borderPosition: borderPositions[b],
+          tableBorderProperties: {
+            tableBorderFill: {
+              solidFill: {
+                color: { rgbColor: hexToRgb(style.borderColor) },
+                alpha: 1.0
+              }
+            },
+            weight: { magnitude: style.borderWidth, unit: 'PT' },
+            dashStyle: 'SOLID'
+          },
+          fields: 'tableBorderFill.solidFill,weight,dashStyle'
+        }
+      });
+    }
+  }
+  return requests;
+}
+// ============================================================================
+// 13. ОРАНЖЕВЫЙ ПРЯМОУГОЛЬНИК ДЛЯ separator_platform
+// ============================================================================
+function addOrangeRectangleOverlay(slide) {
+  try {
+    var shape = slide.insertShape(
+      SlidesApp.ShapeType.RECTANGLE,
+      ORANGE_RECT_CONFIG.left,
+      ORANGE_RECT_CONFIG.top,
+      ORANGE_RECT_CONFIG.width,
+      ORANGE_RECT_CONFIG.height
+    );
+    shape.getFill().setSolidFill(ORANGE_RECT_CONFIG.color);
+    shape.getBorder().setTransparent();
+    Logger.log('    ✓ Оранжевый прямоугольник добавлен');
+  } catch (e) {
+    Logger.log('    ⚠ Ошибка добавления оранжевого прямоугольника: ' + e.message);
+  }
+}
+// ============================================================================
+// 14. УТИЛИТЫ
+// ============================================================================
+/**
+ * Конвертирует hex-цвет в объект {red, green, blue} (0-1)
+ * для Slides REST API.
+ */
+function hexToRgb(hex) {
+  hex = hex.replace('#', '');
+  return {
+    red:   parseInt(hex.substring(0, 2), 16) / 255,
+    green: parseInt(hex.substring(2, 4), 16) / 255,
+    blue:  parseInt(hex.substring(4, 6), 16) / 255
+  };
+}</pre>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ═══════════════════════ Section 3: Generate ═══════════════════════ -->
+<section class="section" id="generate">
+    <div class="section-header">
+        <span class="section-number">03</span>
+        <h2>Создание презентации</h2>
+    </div>
+
+    <div class="steps">
+        <div class="step">
+            <div class="step-title">1. Откройте Gemini</div>
+            <p>Перейдите на <a href="https://gemini.google.com" target="_blank">gemini.google.com</a></p>
+        </div>
+        <div class="step">
+            <div class="step-title">2. Отправьте промпт с планом урока</div>
+            <p>Скопируйте промпт ниже, вставьте свой план урока в конце и отправьте в Gemini</p>
+        </div>
+        <div class="step">
+            <div class="step-title">3. Скопируйте ответ Gemini</div>
+            <p>Gemini выдаст код, начинающийся с <code>var PRESENTATION_DATA = {</code> — скопируйте его целиком</p>
+        </div>
+        <div class="step">
+            <div class="step-title">4. Вставьте код в скрипт</div>
+            <p>Вернитесь в Apps Script. Найдите строку <code>var PRESENTATION_DATA = { ... };</code> (тестовые данные) и замените её целиком на код от Gemini</p>
+        </div>
+        <div class="step">
+            <div class="step-title">5. Запустите</div>
+            <p>Нажмите <strong>&#9654; Run</strong> → выберите <code>createPresentation</code> → при первом запуске разрешите доступ к Google Drive и Slides</p>
+        </div>
+        <div class="step">
+            <div class="step-title">6. Откройте презентацию</div>
+            <p>Откройте «Журнал выполнения» (<strong>Ctrl+Enter</strong>) — в логах появится ссылка на готовую презентацию</p>
+        </div>
+    </div>
+
+    <div class="info-box tip" style="margin-top: 1.5rem;">
+        <span class="info-box-icon">&#9432;</span>
+        <div class="info-box-content">
+            <strong>Для шаблона «Цифровые навыки»:</strong> добавьте в начало промпта фразу: «Используй лейауты нового шаблона: cover, separator_review, review_1col, review_2col, review_grid, separator_discussion, discussion_1col, discussion_2col, discussion_grid, separator_topic, topic_1col, topic_2col, topic_grid, separator_platform, platform_1col, platform_2col, platform_grid, separator_break, separator_exercise, separator_finish, finish_1col, finish_2col, finish_grid»
+        </div>
+    </div>
+
+    <!-- Combined prompt -->
+    <div class="accordion" style="margin-top: 1.5rem;">
+        <div class="accordion-item">
+            <div class="accordion-header" onclick="toggleAccordion(this)">
+                <span class="accordion-title">
+                    <span>💬</span>
+                    <span>Промпт для Gemini</span>
+                </span>
+                <span class="accordion-icon">▼</span>
+            </div>
+            <div class="accordion-content">
+                <div class="accordion-body">
+                    <div class="code-block">
+                        <div class="code-header">
+                            <span class="code-label">Промпт</span>
+                            <button class="copy-btn" onclick="copyPrompt('combinedPrompt', this)">📋 Копировать</button>
+                            <button class="copy-btn" onclick="resetPrompt('combinedPrompt')" style="margin-left: 0.5rem;">🔄 Сбросить</button>
+                        </div>
+                        <textarea id="combinedPrompt" class="prompt-editor" spellcheck="false"># Роль
+Ты — генератор JSON-кода для автоматического создания презентаций Google Slides. Тебе дают план урока, и ты должен выдать готовый JavaScript-код с данными презентации.
+
+# Контекст
+Урок длится 90 минут. Аудитория: школьники. Формат: онлайн или офлайн. Презентация — основной инструмент учителя на уроке.
+
+# Задача
+Проанализируй план урока и создай полный код `var PRESENTATION_DATA = { ... };` с массивом слайдов.
+
+# Доступные лейауты (старый шаблон v2.1)
+
+| Лейаут | Назначение | title | body | subtitle |
+|--------|-----------|-------|------|----------|
+| title_cover | Титульный слайд | ✅ | ❌ | ✅ |
+| separator_discussion | Разделитель обсуждения | ✅ | ❌ | ✅ |
+| discussion_slide | Слайд обсуждения (простой) | ❌ | ❌ | ✅ |
+| discussion_content | Слайд обсуждения (полный) | ✅ | ✅ | ✅ |
+| separator_topic | Разделитель темы | ✅ | ❌ | ✅ |
+| topic_content | Контентный слайд темы | ✅ | ✅ | ✅ |
+| separator_demo | Разделитель демонстрации | ✅ | ❌ | ✅ |
+| demo_content | Слайд демонстрации | ✅ | ✅ | ✅ |
+| separator_practice | Разделитель практики | ✅ | ❌ | ✅ |
+| practice_content | Слайд практики | ✅ | ✅ | ✅ |
+| separator_review | Разделитель повторения | ✅ | ❌ | ✅ |
+| review_content | Слайд повторения | ❌ | ❌ | ✅ |
+| separator_break | Разделитель перерыва | ✅ | ❌ | ✅ |
+| break_content | Слайд перерыва | ✅ | ✅ | ❌ |
+| separator_finish | Разделитель завершения | ✅ | ❌ | ✅ |
+| finish_content | Слайд завершения | ✅ | ✅ | ✅ |
+
+## КРИТИЧЕСКИЕ ОГРАНИЧЕНИЯ
+1. break_content — НЕ имеет поля subtitle! Никогда не добавляй subtitle к этому лейауту.
+2. discussion_slide — имеет ТОЛЬКО поле subtitle! Не добавляй title или body.
+3. review_content — имеет ТОЛЬКО поле subtitle! Не добавляй title или body.
+4. Разделители (separator_*) — НЕ имеют поля body! Только title и subtitle.
+5. Используй ТОЛЬКО лейауты из таблицы выше. Других не существует.
+
+## Рекомендуемые связки «разделитель → контент»
+
+| Этап | Разделитель | Контент |
+|------|------------|---------|
+| 🎬 Титульный слайд | — | title_cover |
+| 💬 Обсуждение | separator_discussion | discussion_content |
+| 📖 Теория | separator_topic | topic_content |
+| 👀 Демонстрация | separator_demo | demo_content |
+| 💻 Практика | separator_practice | practice_content |
+| 🔄 Повторение | separator_review | review_content |
+| 🏃 Перерыв | separator_break | break_content |
+| 🏁 Завершение | separator_finish | finish_content |
+
+# Правила преобразования плана в слайды
+
+## Структура этапов
+Каждый этап урока = группа слайдов:
+1. Слайд-разделитель (один на этап, не на каждый слайд!)
+2. Слайды с контентом (один или несколько)
+
+## Рекомендуемая последовательность
+1. title_cover — Титульный слайд
+2. separator_review → review_content — Повторение
+3. separator_discussion → discussion_content — Обсуждение
+4. separator_topic → topic_content (xN) — Тема
+5. separator_demo → demo_content — Демонстрация
+6. separator_practice → practice_content (xN) — Практика
+7. separator_break → break_content — Перерыв (в середине урока)
+8. separator_topic → topic_content (xN) — Тема 2 (если есть)
+9. separator_finish → finish_content — Завершение
+
+## Обязательные слайды (добавь, даже если их нет в плане)
+1. Титульный слайд — название урока, модуль, номер урока
+2. Приветствие и техническая проверка — в начале урока
+3. Перерыв — в середине урока (5 минут)
+4. Завершение — итоги, домашнее задание (если есть), анонс следующего урока
+
+## Выбор типа этапа
+- Объяснение нового → separator_topic + topic_content
+- Вопросы ученикам, рефлексия → separator_discussion + discussion_content
+- Показ экрана, инструкция → separator_demo + demo_content
+- Самостоятельная работа → separator_practice + practice_content
+- Повторение, викторина → separator_review + review_content
+- Перерыв, разминка → separator_break + break_content
+- Итоги, ДЗ → separator_finish + finish_content
+
+## Что включать в контент слайдов
+- Задачи для учителя → визуальные блоки
+- Ключевые тезисы для учеников
+- Примеры (промпты, формулы) — наглядно
+- Пошаговые инструкции
+- Вопросы для обсуждения
+- Объяснения терминов
+
+## Что НЕ включать
+- Внутренние советы для учителя
+- Методические заметки
+- Ссылки только для преподавателя
+
+# Форматирование текста в полях
+
+| Синтаксис | Результат |
+|-----------|-----------|
+| **текст** | Жирный |
+| *текст* | Курсив |
+| ***текст*** | Жирный курсив |
+| ~~текст~~ | Зачёркнутый |
+| __текст__ | Подчёркнутый |
+| `текст` | Моноширинный |
+| \n | Перенос строки |
+| \n\n | Пустая строка |
+| • | Буллет для списков |
+| [текст](url) | Ссылка |
+
+## Правила форматирования
+- Между буллетами — \n (одинарный перенос)
+- Между блоками текста — \n\n (двойной перенос)
+- Маркеры **жирного** и *курсива* без пробелов внутри
+
+# Эмодзи-элементы
+
+К контентным слайдам можно добавить декоративный эмодзи:
+
+```javascript
+"elements": [
+  {
+    "type": "emoji",
+    "value": "🧠"
+  }
+]
+```
+
+Добавляй эмодзи к контентным слайдам. Не добавляй к разделителям и title_cover.
+
+# Структура JSON
+
+```javascript
+var PRESENTATION_DATA = {
+  "title": "Название для Google Drive",
+  "slides": [
+    {
+      "layout": "название_лейаута",
+      "content": {
+        "title": "Заголовок",
+        "body": "Текст с **форматированием**\n\n• Пункт 1\n• Пункт 2",
+        "subtitle": "Название секции"
+      },
+      "elements": [
+        {
+          "type": "emoji",
+          "value": "🎯"
+        }
+      ]
+    }
+  ]
+};
+```
+
+# Правила генерации
+
+1. РАЗДЕЛИТЕЛИ: Один разделитель на этап (не на каждый слайд!)
+2. SUBTITLE: В разделителе и контентном слайде одного этапа — одинаковое название секции
+3. TITLE в разделителях: Краткое название этапа
+4. ЭМОДЗИ: Добавляй к контентным слайдам. Не к разделителям и title_cover
+5. JSON-СИНТАКСИС:
+   - Все строки в двойных кавычках
+   - Запятая после каждого элемента, кроме последнего
+   - Нет trailing comma перед закрывающей скобкой
+6. Один слайд = одна мысль
+7. Минимум текста, максимум визуала
+
+# Формат вывода
+
+Выведи ТОЛЬКО код JavaScript, начиная с `var PRESENTATION_DATA = {` и заканчивая `};`
+
+Без пояснений, без markdown-блоков кода, только чистый код.
+
+# План урока для обработки:
+[ВСТАВЬ ПЛАН УРОКА СЮДА]</textarea>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ═══════════════════════ Section 4: FAQ ═══════════════════════ -->
+<section class="section" id="faq">
+    <div class="section-header">
+        <span class="section-number">04</span>
+        <h2>Частые проблемы</h2>
+    </div>
+
+    <div class="accordion">
+        <div class="accordion-item">
+            <div class="accordion-header" onclick="toggleAccordion(this)">
+                <span class="accordion-title">
+                    <span>&#10060;</span>
+                    SyntaxError: Unexpected token
+                </span>
+                <span class="accordion-icon">▼</span>
+            </div>
+            <div class="accordion-content">
+                <div class="accordion-body">
+                    <p><strong>Причина:</strong> Ошибка в синтаксисе JSON — пропущенная запятая или кавычка.</p>
+                    <p><strong>Решение:</strong></p>
+                    <ul>
+                        <li>Проверьте, что после каждого объекта <code>{ }</code> в массиве стоит запятая (кроме последнего)</li>
+                        <li>Все строки должны быть в двойных кавычках: <code>"text"</code>, не <code>'text'</code></li>
+                        <li>Используйте <a href="https://jsonlint.com" target="_blank">jsonlint.com</a> для проверки</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        <div class="accordion-item">
+            <div class="accordion-header" onclick="toggleAccordion(this)">
+                <span class="accordion-title">
+                    <span>&#10060;</span>
+                    Slides is not defined
+                </span>
+                <span class="accordion-icon">▼</span>
+            </div>
+            <div class="accordion-content">
+                <div class="accordion-body">
+                    <p><strong>Причина:</strong> Не включён Google Slides API.</p>
+                    <p><strong>Решение:</strong> В меню скрипта: <strong>Resources → Advanced Google services</strong> → включите <strong>Google Slides API</strong> → нажмите <strong>OK</strong>.</p>
+                </div>
+            </div>
+        </div>
+        <div class="accordion-item">
+            <div class="accordion-header" onclick="toggleAccordion(this)">
+                <span class="accordion-title">
+                    <span>&#10060;</span>
+                    Ошибка доступа к шаблону
+                </span>
+                <span class="accordion-icon">▼</span>
+            </div>
+            <div class="accordion-content">
+                <div class="accordion-body">
+                    <p><strong>Причина:</strong> Нет доступа к файлу шаблона презентации на Google Drive.</p>
+                    <p><strong>Решение:</strong> Убедитесь, что у вас есть доступ к шаблону. <code>TEMPLATE_ID</code> в коде должен соответствовать ID вашего шаблона. Если нет доступа — попросите ссылку у ведущего.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+            
+            
+            <div class="page-nav">
+                
+                <a href="part4.html">&#8592; Новые скрипты</a>
+                
+
+                
+                <a href="part6.html">Математика &#8594;</a>
+                
+            </div>
+            
+            
+        </main>
+    </div>
+
+    <script src="static/js/main.js"></script>
+</body>
+</html>

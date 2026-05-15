@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Генерация заданий с ИИ — Учебник для методиста</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;500;600;700&family=Source+Sans+3:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="static/css/style.css">
+</head>
+<body data-part="2">
+
+    <!-- Header -->
+    <header class="header">
+        <div class="header-content">
+            <div class="header-left">
+                <button class="menu-toggle" id="menuToggle">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+                </button>
+                <a href="index.html" class="logo" style="text-decoration:none">AI Toolkit</a>
+            </div>
+
+            <div class="header-center">
+                
+                <a href="part1.html" class="part-tab ">
+                    🧭 Стратегия
+                </a>
+                
+                <a href="part2.html" class="part-tab active">
+                    📝 Задания
+                </a>
+                
+                <a href="part3.html" class="part-tab ">
+                    ⚡ Скрипты
+                </a>
+                
+                <a href="part4.html" class="part-tab ">
+                    🔧 Новые скрипты
+                </a>
+                
+                <a href="part5.html" class="part-tab ">
+                    🎨 Презентации
+                </a>
+                
+                <a href="part6.html" class="part-tab ">
+                    🧮 Математика
+                </a>
+                
+            </div>
+
+            <div class="header-right">
+                
+<div class="nav-dots">
+    <div class="nav-dot active"></div>
+    <div class="nav-dot"></div>
+    <div class="nav-dot"></div>
+    <div class="nav-dot"></div>
+    <div class="nav-dot"></div>
+    <div class="nav-dot"></div>
+</div>
+
+                <div class="theme-toggle">
+                    <button class="theme-btn" data-theme="light">☀️</button>
+                    <button class="theme-btn" data-theme="dark">🌙</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Sidebar overlay (mobile) -->
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <div class="main-container">
+        <!-- Sidebar -->
+        <nav class="sidebar" id="sidebar">
+            
+<div class="sidebar-section">
+    <div class="sidebar-title">Задания</div>
+    <a href="#intro" class="nav-link">
+        <span class="step-num">0</span> Введение
+    </a>
+    <a href="#block0" class="nav-link">
+        <span class="step-num">1</span> Тех. онбординг
+    </a>
+    <a href="#block1" class="nav-link">
+        <span class="step-num">2</span> Генерация пакета
+    </a>
+    <a href="#block2" class="nav-link">
+        <span class="step-num">3</span> Редактура (PRO)
+    </a>
+    <a href="#block3" class="nav-link">
+        <span class="step-num">4</span> Финал
+    </a>
+    <a href="#homework" class="nav-link">
+        <span class="step-num">🏠</span> Лаб. работа
+    </a>
+</div>
+
+        </nav>
+
+        <!-- Content -->
+        <main class="content">
+            
+
+<!-- Hero -->
+<section id="intro" class="section">
+    <div class="hero">
+        <div class="hero-emoji">📝</div>
+        <div class="hero-text">
+            <h1>Генерация заданий: От идеи до реализации</h1>
+            <p>Технический воркшоп по созданию пакетов заданий для LMS с помощью ИИ</p>
+        </div>
+    </div>
+
+    <div class="key-thought">
+        <strong>Главная идея:</strong> Мы можем генерировать сотни форматов. Но здесь мы сознательно <strong>сужаем воронку</strong>: берём только те идеи, которые ложатся в наши технические шаблоны.
+        <br><br>
+        <em>*В этом гиде мы используем механику «Математика» и «Тесты» как пример, но этот подход применим к любой механике платформы.</em>
+    </div>
+</section>
+
+<!-- БЛОК 0: Технический онбординг -->
+<section id="block0" class="section">
+    <div class="section-header">
+        <span class="section-number">0</span>
+        <h2>Технический онбординг (Context Loading)</h2>
+    </div>
+
+    <p>Фундамент. ИИ может придумать задание «Сними видео в TikTok», но наша платформа этого не умеет. Мы начинаем с загрузки Технического ТЗ, чтобы <strong>ограничить фантазию ИИ</strong> возможностями нашего конструктора.</p>
+
+    <table class="matrix-table">
+        <thead>
+            <tr><th>👤 Человек (Технолог)</th><th>🤖 ИИ (Разработчик)</th></tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>Задаёт ограничения. Определяет, какие типы механик доступны.</td>
+                <td>Запоминает синтаксис. Фиксирует правила оформления переменных <code>{{A}}</code> и формул JS.</td>
+            </tr>
+            <tr>
+                <td>Предоставляет контекст. Загружает тему урока и возраст.</td>
+                <td>Подтверждает готовность. Фиксирует контекст и ждёт следующего шага.</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <div class="code-block">
+        <div class="code-header">
+            <span class="code-label">ПРОМПТ №0: ЗАГРУЗКА ТЕХНИЧЕСКОГО ТЗ</span>
+            <button class="copy-btn" onclick="copyCode('p2-prompt0', this)">📋 Копировать</button>
+        </div>
+        <div class="code-content">
+            <pre id="p2-prompt0">Ты — методист-разработчик образовательной платформы.
+Твоя задача — создавать контент для заданий, строго соблюдая технические требования.
+
+Изучи правила механики "Математика":
+
+1. ПЕРЕМЕННЫЕ:
+   - Все числа и слова, которые должны меняться при каждой попытке, пиши в двойных фигурных скобках: {{A}}, {{B}}.
+
+2. ТИПЫ ЗАДАНИЙ:
+   - Single Choice (Тест): Один правильный ответ, 3 дистрактора.
+   - Input V2 (Ввод): Поле для ввода ответа. Требует формулу проверки на JS.
+   - Matching (Сопоставление): Пары "Ключ — Значение".
+   - Categorization (Категоризация): Распределение объектов по корзинам.
+
+3. ЛОГИКА ПРОВЕРКИ (Value Logic для Input V2):
+   - Ты должен написать JS-код для проверки ответа. Переменная ответа ученика всегда называется input1.
+   - Для точных чисел: input1 == A + B
+   - Для диапазона (погрешности): input1 >= (A/B) - 0.1 && input1 <= (A/B) + 0.1
+   - Для текста: input1 == "ответ"
+
+Просто подтверди, что понял технические требования. Не генерируй пока ничего.</pre>
+        </div>
+    </div>
+</section>
+
+<!-- БЛОК 1: Генерация пакета -->
+<section id="block1" class="section">
+    <div class="section-header">
+        <span class="section-number">1</span>
+        <h2>Генерация пакета заданий (All-in-One)</h2>
+    </div>
+
+    <p>Массовое производство. Мы не будем генерировать по одной задачке. Мы скормим ИИ наш Драфт/МУ урока и попросим создать сразу весь пул заданий всех типов, включая сложную булеву логику.</p>
+
+    <div class="code-block">
+        <div class="code-header">
+            <span class="code-label">ПРОМПТ №1: ГЕНЕРАЦИЯ ПОЛНОГО ПАКЕТА</span>
+            <button class="copy-btn" onclick="copyCode('p2-prompt1', this)">📋 Копировать</button>
+        </div>
+        <div class="code-content">
+            <pre id="p2-prompt1">Используя контекст урока (Драфт/МУ), создай пакет из 4 заданий разных типов.
+
+ВВОДНЫЕ ДАННЫЕ (ДРАФТ УРОКА):
+[ВСТАВИТЬ ТЕКСТ ДРАФТА ИЛИ МУ]
+
+ЗАДАНИЕ: Создай 4 задачи, соблюдая тех. требования (переменные и JS):
+
+1. Классический тест (Single Choice):
+   - Задача: Проверить ключевой термин или факт из урока.
+   - Структура: Вопрос | Правильный ответ | 3 Дистрактора (ошибочных ответа).
+
+2. Сопоставление (Matching):
+   - Задача: Связать понятия и определения (или Процесс и Результат).
+   - Структура: Таблица из 4 пар.
+
+3. Категоризация (Categorization):
+   - Задача: Распределить объекты по 2 группам (например: "Верно/Неверно" или "Тип А/Тип Б").
+   - Структура: Названия групп | Список элементов для каждой (по 3-4 шт).
+
+4. Заполни пропуски (Input V2) — СЛОЖНОЕ:
+   - Задача: Практическое вычисление или ввод термина.
+   - Текст задания: Напиши текст с переменными {{A}}, {{B}} и местом для ответа {{input1}}.
+   - Переменные: Придумай значения для A и B (например, диапазон 10-100).
+   - Логика проверки (Value Logic): Напиши формулу JS для проверки (например, input1 == A * B).
+
+Важно: Тексты должны быть короткими, без "воды", понятными для ученика.</pre>
+        </div>
+    </div>
+</section>
+
+<!-- БЛОК 2: Редактура -->
+<section id="block2" class="section">
+    <div class="section-header">
+        <span class="section-number">2</span>
+        <h2>Редактура и Библиотека шаблонов (Refining)</h2>
+    </div>
+
+    <p>Тонкая настройка. Первая генерация — это черновик. Используйте эти инструменты, чтобы довести задания до стандарта качества.</p>
+
+    <h3>Часть А: Топ-5 уточнений для исправления заданий</h3>
+    <div class="info-box info">
+        <span class="info-box-icon">🛠</span>
+        <div class="info-box-content">
+            <p>Если ИИ сгенерировал неудачное задание — скопируйте нужный промпт и отправьте ИИ.</p>
+        </div>
+    </div>
+
+    <div class="table-container">
+        <table class="ref-table">
+            <thead>
+                <tr>
+                    <th style="width: 30%">Проблема</th>
+                    <th>Промпт для исправления</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>1. Глупые дистракторы</strong><br>(Очевидно неверные)</td>
+                    <td>
+                        <span class="prompt-text">
+                            "Дистракторы слишком лёгкие. Перепиши их, используя 'Логику типичных ошибок': ошибка в вычислениях, путаница в терминах, визуальное сходство."
+                            <button class="ref-copy" onclick="copyText(this)">Copy</button>
+                        </span>
+                    </td>
+                </tr>
+                <tr>
+                    <td><strong>2. Скучный язык</strong><br>(Сухой текст)</td>
+                    <td>
+                        <span class="prompt-text">
+                            "Текст сухой. Перепиши условие задачи в формате сторителлинга. Добавь персонажа [ИМЯ], который решает эту проблему в реальной жизни."
+                            <button class="ref-copy" onclick="copyText(this)">Copy</button>
+                        </span>
+                    </td>
+                </tr>
+                <tr>
+                    <td><strong>3. Неоднозначность</strong><br>(Можно поспорить)</td>
+                    <td>
+                        <span class="prompt-text">
+                            "В задании есть спорные моменты. Убедись, что каждый элемент однозначно попадает только в одну группу. Замени спорные элементы."
+                            <button class="ref-copy" onclick="copyText(this)">Copy</button>
+                        </span>
+                    </td>
+                </tr>
+                <tr>
+                    <td><strong>4. Слишком просто</strong><br>(Уровень 'Вспомнить')</td>
+                    <td>
+                        <span class="prompt-text">
+                            "Это задание на простое знание. Подними уровень: пусть ученик не назовёт определение, а найдёт ошибку в утверждении или сравнит два метода."
+                            <button class="ref-copy" onclick="copyText(this)">Copy</button>
+                        </span>
+                    </td>
+                </tr>
+                <tr>
+                    <td><strong>5. Непонятная инструкция</strong><br>(Что делать?)</td>
+                    <td>
+                        <span class="prompt-text">
+                            "Инструкция размыта. Перепиши её, используя повелительное наклонение: 'Найди', 'Вычисли', 'Выбери'. Ученик должен сразу понять действие."
+                            <button class="ref-copy" onclick="copyText(this)">Copy</button>
+                        </span>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <h3>Часть Б: Готовые шаблоны (Сразу чистовик)</h3>
+    <div class="info-box info">
+        <span class="info-box-icon">💎</span>
+        <div class="info-box-content">
+            <p>Используйте эти шаблоны, если нужно точечно создать одно задание конкретного типа с максимальным качеством.</p>
+        </div>
+    </div>
+
+    <div class="code-block">
+        <div class="code-header">
+            <span class="code-label">1. ШАБЛОН: ТЕСТ (SINGLE CHOICE)</span>
+            <button class="copy-btn" onclick="copyCode('p2-tpl-test', this)">📋 Копировать</button>
+        </div>
+        <div class="code-content">
+            <pre id="p2-tpl-test">Создай тест по теме [ТЕМА].
+Главное требование — Правдоподобные ошибки (Distractors).
+
+1. Вопрос: Должен проверять понимание сути, а не зубрёжку.
+2. Правильный ответ: Чёткий и однозначный.
+3. Дистракторы (3 шт): Не должны быть случайными числами/словами. Они должны соответствовать типичным ошибкам мышления ученика (забыл перенести запятую, перепутал плюс и минус, выбрал похожее слово).
+
+ВЫВОД: Таблица [Вопрос | Ответ | Дистракторы | Комментарий: какую ошибку ловит каждый дистрактор].</pre>
+        </div>
+    </div>
+
+    <div class="code-block">
+        <div class="code-header">
+            <span class="code-label">2. ШАБЛОН: ВВОД (INPUT V2) — ТЕХНИЧЕСКИЙ</span>
+            <button class="copy-btn" onclick="copyCode('p2-tpl-input', this)">📋 Копировать</button>
+        </div>
+        <div class="code-content">
+            <pre id="p2-tpl-input">Создай задание Input V2 по теме [ТЕМА].
+
+1. Переменные: Используй {{A}} (диапазон 5-20) и {{B}} (диапазон 2-10).
+2. Сюжет: Прикладная задача (покупка в магазине / крафт в игре).
+3. Value Logic (JS): Напиши надёжный код проверки.
+   - Учти, что ученик может использовать запятую вместо точки.
+   - Учти погрешность вычислений (epsilon).
+   - Формат кода: (parseFloat(input1.replace(',','.')) >= expected - 0.1) && (parseFloat(input1.replace(',','.')) <= expected + 0.1)
+
+Выведи текст задачи и готовый код проверки.</pre>
+        </div>
+    </div>
+
+    <div class="code-block">
+        <div class="code-header">
+            <span class="code-label">3. ШАБЛОН: СОПОСТАВЛЕНИЕ (MATCHING)</span>
+            <button class="copy-btn" onclick="copyCode('p2-tpl-matching', this)">📋 Копировать</button>
+        </div>
+        <div class="code-content">
+            <pre id="p2-tpl-matching">Создай задание на Сопоставление.
+Тема: [ТЕМА].
+
+Принцип: Не делай простые пары "Термин — Определение".
+Сделай сложные связи:
+- "Ошибка в коде — Способ исправления"
+- "Бытовая ситуация — Математическая модель"
+- "Входные данные — Результат работы алгоритма"
+
+Сделай 5 пар. Убедись, что связи уникальны и не пересекаются (к одному ключу подходит только одно значение).</pre>
+        </div>
+    </div>
+</section>
+
+<!-- БЛОК 3: Финализация -->
+<section id="block3" class="section">
+    <div class="section-header">
+        <span class="section-number">3</span>
+        <h2>Финализация и Сборка</h2>
+    </div>
+
+    <p>Итоговый чек-лист. Проверяем перед загрузкой в конструктор.</p>
+
+    <div class="info-box tip">
+        <span class="info-box-icon">✅</span>
+        <div class="info-box-content">
+            <p><strong>Синтаксис:</strong> Переменные в <code>{{двойных скобках}}</code>?</p>
+            <p><strong>Логика:</strong> Формула JS написана верно (<code>==</code> вместо <code>=</code>, учтены типы данных)?</p>
+            <p><strong>Методика:</strong> Дистракторы реалистичные? (Нельзя угадать методом исключения).</p>
+            <p><strong>Контент:</strong> Задание соответствует ОРам урока?</p>
+        </div>
+    </div>
+</section>
+
+<!-- ЛАБОРАТОРНАЯ РАБОТА -->
+<section id="homework" class="section">
+    <div class="section-header">
+        <span class="section-number">🏠</span>
+        <h2>Лабораторная работа: Новые горизонты</h2>
+    </div>
+
+    <p>Ваша задача — применить полученный метод к <strong>совершенно новой механике</strong>, которую мы не разбирали (например, «Упорядочивание», «Танграм» или «Выпадающий список»).</p>
+
+    <div class="table-container">
+        <table class="matrix-table">
+            <thead>
+                <tr>
+                    <th style="width: 15%;">Этап</th>
+                    <th style="width: 40%;">Действие методиста</th>
+                    <th>Результат</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>1. Выбор</strong></td>
+                    <td>Откройте документацию платформы и выберите одну механику, отличную от «Математики» и «Теста».</td>
+                    <td>Выбрана механика (например, <em>Ordering / Упорядочивание</em>).</td>
+                </tr>
+                <tr>
+                    <td><strong>2. Онбординг</strong></td>
+                    <td>Напишите <strong>Промпт №0</strong> для этой механики. Объясните ИИ правила: как обозначать элементы, какой формат правильного ответа.</td>
+                    <td>ИИ отвечает: <em>"Понял правила механики Ordering".</em></td>
+                </tr>
+                <tr>
+                    <td><strong>3. Генерация</strong></td>
+                    <td>Сгенерируйте 3 задания по теме вашего урока, используя эту новую механику.</td>
+                    <td>Готовый список заданий.</td>
+                </tr>
+                <tr>
+                    <td><strong>4. Редактура</strong></td>
+                    <td>Проверьте результат. Если ИИ ошибся в формате, используйте уточняющий промпт из Таблицы, чтобы исправить структуру.</td>
+                    <td>Чистовой вариант для загрузки.</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</section>
+
+
+
+            
+            
+            <div class="page-nav">
+                
+                <a href="part1.html">&#8592; Стратегия</a>
+                
+
+                
+                <a href="part3.html">Скрипты &#8594;</a>
+                
+            </div>
+            
+            
+        </main>
+    </div>
+
+    <script src="static/js/main.js"></script>
+</body>
+</html>
