@@ -1,23 +1,4 @@
 // ============================================================
-// Theme
-// ============================================================
-const html = document.documentElement;
-const savedTheme = localStorage.getItem('textbook-theme') || 'light';
-setTheme(savedTheme);
-
-function setTheme(theme) {
-    html.setAttribute('data-theme', theme);
-    localStorage.setItem('textbook-theme', theme);
-    document.querySelectorAll('.theme-btn').forEach(btn =>
-        btn.classList.toggle('active', btn.dataset.theme === theme)
-    );
-}
-
-document.querySelectorAll('.theme-btn').forEach(btn =>
-    btn.addEventListener('click', () => setTheme(btn.dataset.theme))
-);
-
-// ============================================================
 // Mobile menu
 // ============================================================
 const menuToggle = document.getElementById('menuToggle');
@@ -73,8 +54,8 @@ function showCopySuccess(btn) {
 
 function showCopyError(btn) {
     const orig = btn.innerHTML;
-    btn.style.background = 'var(--error)';
-    btn.style.borderColor = 'var(--error)';
+    btn.style.background = 'var(--danger)';
+    btn.style.borderColor = 'var(--danger)';
     btn.style.color = 'white';
     btn.innerHTML = '✗ Ошибка';
     setTimeout(() => {
